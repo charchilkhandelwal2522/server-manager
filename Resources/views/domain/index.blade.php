@@ -62,7 +62,7 @@
                     <option value="all">@lang('app.all')</option>
                     <option value="active">@lang('app.active')</option>
                     <option value="inactive">@lang('app.inactive')</option>
-                    <option value="expired">@lang('app.expired')</option>
+                    <option value="expired">@lang('servermanager::app.expired')</option>
                 </select>
             </div>
         </div>

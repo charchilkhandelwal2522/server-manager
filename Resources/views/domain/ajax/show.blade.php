@@ -129,7 +129,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="mb-0">@lang('servermanager::app.domain.liveDnsRecords')</h6>
                     <button type="button" class="btn btn-sm btn-primary" id="refresh-dns-btn">
-                        <i class="fa fa-refresh mr-1"></i>@lang('app.refresh')
+                        <i class="fa fa-refresh mr-1"></i>@lang('servermanager::app.refresh')
                     </button>
                 </div>
 
