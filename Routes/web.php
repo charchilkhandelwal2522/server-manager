@@ -64,6 +64,12 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
         return response()->json($result);
     })->name('server-manager.test-dns-simple');
 
+    Route::get('server-manager/test-dns-service', function() {
+        $dnsService = new \Modules\ServerManager\Services\DnsLookupService();
+        $result = $dnsService->getFormattedDnsRecords('google.com');
+        return response()->json($result);
+    })->name('server-manager.test-dns-service');
+
     // Main Server Manager routes
     Route::get('server-manager', [ServerManagerController::class, 'index'])->name('server-manager.index');
     Route::get('server-manager/statistics', [ServerManagerController::class, 'getStatistics'])->name('server-manager.statistics');

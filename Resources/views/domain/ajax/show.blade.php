@@ -406,5 +406,127 @@
                 }
             });
         }
+        // Function to fetch DNS records
+        function fetchDnsRecords() {
+            const domainId = {{ $domain->id }};
+
+            // Show loading state
+            $('#dns-loading').show();
+            $('#dns-content').hide();
+            $('#dns-error').hide();
+            $('#dns-fallback').hide();
+
+            $.ajax({
+                url: "{{ route('server-manager.domain.dns-details', $domain->id) }}",
+                type: 'GET',
+                success: function(response) {
+                    $('#dns-loading').hide();
+
+                    if (response.status === 'success' && response.data.success) {
+                        displayDnsData(response.data);
+                        $('#dns-content').show();
+                    } else {
+                        showDnsError(response.data?.error || 'Failed to fetch DNS records');
+                    }
+                },
+                error: function(xhr) {
+                    $('#dns-loading').hide();
+                    showDnsError('Network error occurred while fetching DNS records');
+                }
+            });
+        }
+
+        // Function to display DNS data
+        function displayDnsData(data) {
+            // Update summary cards
+            $('#total-records').text(data.summary?.total_records || 0);
+            $('#nameserver-count').text(data.summary?.nameserver_count || 0);
+            $('#mail-server-count').text(data.summary?.mail_server_count || 0);
+            $('#ip-count').text(data.summary?.ip_count || 0);
+
+            // Update timestamp
+            if (data.timestamp) {
+                const timestamp = new Date(data.timestamp);
+                $('#dns-timestamp').text(timestamp.toLocaleString());
+            }
+
+            // Display DNS records
+            displayDnsRecords(data.records);
+        }
+
+        // Function to display DNS records
+        function displayDnsRecords(records) {
+            const container = $('#dns-records-container');
+            container.empty();
+
+            if (!records || Object.keys(records).length === 0) {
+                container.html('<div class="alert alert-info">No DNS records found for this domain.</div>');
+                return;
+            }
+
+            // Define record type order and colors
+            const recordOrder = ['A', 'AAAA', 'CNAME', 'MX', 'NS', 'TXT', 'SOA'];
+            const recordColors = {
+                'A': 'primary',
+                'AAAA': 'info',
+                'CNAME': 'secondary',
+                'MX': 'success',
+                'NS': 'warning',
+                'TXT': 'dark',
+                'SOA': 'danger'
+            };
+
+            recordOrder.forEach(recordType => {
+                if (records[recordType] && records[recordType].length > 0) {
+                    const color = recordColors[recordType] || 'primary';
+                    const recordsHtml = records[recordType].map(record => {
+                        return `
+                            <div class="dns-record-item border-bottom py-2">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <span class="badge badge-${color}">${record.type}</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>${record.name || '@'}</strong>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <code class="text-break">${record.formatted_data || record.data}</code>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <small class="text-muted">TTL: ${record.ttl}</small>
+                                    </div>
+                                </div>
+                            </div>`;
+                    }).join('');
+
+                    container.append(`
+                        <div class="mb-4">
+                            <h6 class="text-${color} mb-3">
+                                <i class="fa fa-server mr-2"></i>${recordType} Records (${records[recordType].length})
+                            </h6>
+                            ${recordsHtml}
+                        </div>
+                    `);
+                }
+            });
+        }
+
+        // Function to show DNS error
+        function showDnsError(message) {
+            $('#dns-error-message').text(message);
+            $('#dns-error').show();
+            $('#dns-fallback').show();
+        }
+
+        // Initialize DNS lookup on page load
+        $(document).ready(function() {
+            // Fetch DNS records when page loads
+            fetchDnsRecords();
+
+            // Handle refresh button click
+            $('#refresh-dns-btn').click(function() {
+                fetchDnsRecords();
+            });
+        });
     });
 </script>
