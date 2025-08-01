@@ -17,18 +17,24 @@ class DomainExport implements FromCollection, WithHeadings, WithMapping, ShouldA
     protected $startDate;
     protected $endDate;
     protected $exportAll;
+    protected $dateFilter;
 
-    public function __construct($startDate = null, $endDate = null, $exportAll = false)
+    public function __construct($startDate = null, $endDate = null, $exportAll = false, $dateFilter = null)
     {
         $this->startDate = $startDate;
         $this->endDate = $endDate;
         $this->exportAll = $exportAll;
+        $this->dateFilter = $dateFilter;
 
         $query = ServerDomain::where('company_id', company()->id)
             ->with(['assignedTo', 'createdBy', 'updatedBy', 'hosting', 'project', 'client']);
 
         if (!$this->exportAll && $this->startDate && $this->endDate) {
-            $query->whereBetween('created_at', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            if ($this->dateFilter == 'created_at') {
+                $query->whereBetween('created_at', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            } else if ($this->dateFilter == 'expiry_date') {
+                $query->whereBetween('expiry_date', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            }
         }
 
         $this->domains = $query->get();

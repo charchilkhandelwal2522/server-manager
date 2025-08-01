@@ -245,6 +245,10 @@
                     $('#datatableRange').data('daterangepicker').setEndDate("{{ request('end') }}");
                 @endif
 
+                @if(request('date_filter_on'))
+                    $('#date_filter_on').val("{{ request('date_filter_on') }}");
+                @endif
+
                 var dateRangePicker = $('#datatableRange').data('daterangepicker');
 
                 let startDate = $('#datatableRange').val();
@@ -260,9 +264,10 @@
 
                 startDate = encodeURIComponent(startDate);
                 endDate = encodeURIComponent(endDate);
+                let dateFilterOn = $('#date_filter_on').val();
 
                 var url = "{{ route('server-manager.domain.export_all') }}";
-                string = `?startDate=${startDate}&endDate=${endDate}`;
+                string = `?startDate=${startDate}&endDate=${endDate}&dateFilterOn=${dateFilterOn}`;
                 url += string;
                 window.location.href = url;
 

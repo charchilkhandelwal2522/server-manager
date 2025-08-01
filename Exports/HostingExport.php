@@ -16,19 +16,25 @@ class HostingExport implements FromCollection, WithHeadings, WithMapping, Should
     protected $hostings;
     protected $startDate;
     protected $endDate;
+    protected $dateFilter;
     protected $exportAll;
 
-    public function __construct($startDate = null, $endDate = null, $exportAll = false)
+    public function __construct($startDate = null, $endDate = null, $exportAll = false, $dateFilter = null)
     {
         $this->startDate = $startDate;
         $this->endDate = $endDate;
         $this->exportAll = $exportAll;
+        $this->dateFilter = $dateFilter;
 
         $query = ServerHosting::where('company_id', company()->id)
             ->with(['assignedTo', 'createdBy', 'updatedBy', 'project', 'client', 'clientDetails']);
 
         if (!$this->exportAll && $this->startDate && $this->endDate) {
-            $query->whereBetween('created_at', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            if ($this->dateFilter == 'purchase_date') {
+                $query->whereBetween('purchase_date', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            } else if ($this->dateFilter == 'renewal_date') {
+                $query->whereBetween('renewal_date', [$this->startDate->startOfDay(), $this->endDate->endOfDay()]);
+            }
         }
 
         $this->hostings = $query->get();

@@ -321,6 +321,11 @@ class HostingController extends AccountBaseController
 
         $startDate = $request->query('startDate', 'null');
         $endDate = $request->query('endDate', 'null');
+        $dateFilterOn = $request->query('dateFilterOn', 'null');
+
+        if($dateFilterOn == "null"){
+            $dateFilterOn = null;
+        }
 
         $exportAll = false;
         if($startDate == "null" && $endDate == "null"){
@@ -337,6 +342,6 @@ class HostingController extends AccountBaseController
             $dateRange = $startDate->format('d-m-Y') . '_To_' . $endDate->format('d-m-Y');
         }
 
-        return Excel::download(new HostingExport($startDate, $endDate, $exportAll), 'Hosting_From_' . $dateRange . '.xlsx');
+        return Excel::download(new HostingExport($startDate, $endDate, $exportAll, $dateFilterOn), 'Hosting_From_' . $dateRange . '.xlsx');
     }
 }
