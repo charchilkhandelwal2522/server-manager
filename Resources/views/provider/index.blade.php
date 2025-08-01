@@ -247,36 +247,60 @@
             }
         });
 
-        $('#quick-action-apply').click(function() {
-            const actionValue = $('#quick-action-type').val();
-            const actionChosen = $('#quick-action-apply').data('action-type');
-            var updateData = {};
-            updateData.status = actionChosen;
+        const applyQuickAction = () => {
+            var rowdIds = $("#domain-table input:checkbox:checked").map(function() {
+                return $(this).val();
+            }).get();
 
-            if (actionValue == 'change-status') {
-                updateData.status = $('#change-status-action select[name=status]').val();
-            }
+            var url = "{{ route('server-manager.provider.apply_quick_action') }}?row_ids=" + rowdIds;
 
-            $.ajax({
-                url: "{{ route('server-manager.provider.apply_quick_action') }}",
-                type: 'POST',
-                data: updateData,
+            $.easyAjax({
+                url: url,
+                container: '#quick-action-form',
+                type: "POST",
+                disableButton: true,
+                buttonSelector: "#quick-action-apply",
+                data: $('#quick-action-form').serialize(),
                 success: function(response) {
                     if (response.status == 'success') {
                         showTable();
                         resetActionButtons();
-                        Swal.fire({
-                            icon: 'success',
-                            text: response.message,
-                            toast: true,
-                            position: 'top-end',
-                            timer: 3000,
-                            timerProgressBar: true,
-                            showConfirmButton: false,
-                        });
+                        deSelectAll();
+                        $('#quick-action-form').hide();
                     }
                 }
-            });
+            })
+        };
+
+        $('#quick-action-apply').click(function() {
+            const actionValue = $('#quick-action-type').val();
+            if (actionValue == 'delete') {
+                Swal.fire({
+                    title: "@lang('messages.sweetAlertTitle')",
+                    text: "@lang('messages.recoverRecord')",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    focusConfirm: false,
+                    confirmButtonText: "@lang('messages.confirmDelete')",
+                    cancelButtonText: "@lang('app.cancel')",
+                    customClass: {
+                        confirmButton: 'btn btn-primary mr-3',
+                        cancelButton: 'btn btn-secondary'
+                    },
+                    showClass: {
+                        popup: 'swal2-noanimation',
+                        backdrop: 'swal2-noanimation'
+                    },
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        applyQuickAction();
+                    }
+                });
+
+            } else {
+                applyQuickAction();
+            }
         });
 
         $('body').on('click', '.delete-table-row', function() {
@@ -330,12 +354,6 @@
                 }
             });
         });
-
-        const resetActionButtons = () => {
-            $('#quick-action-type').val('');
-            $('#quick-action-apply').attr('disabled', true);
-            $('.quick-action-field').addClass('d-none');
-        }
 
         $('body').on('click', '.show-table-row', function() {
             var id = $(this).data('provider-id');

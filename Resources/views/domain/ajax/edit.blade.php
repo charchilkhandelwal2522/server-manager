@@ -317,59 +317,6 @@
     </div>
 </div>
 
-<!-- Add Provider Modal -->
-<div class="modal fade" id="add-provider-modal" tabindex="-1" role="dialog" aria-labelledby="addProviderModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="addProviderModalLabel">@lang('servermanager::app.provider.addProvider')</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <form id="add-provider-form">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="provider_name" class="f-14 text-dark-grey mb-12 text-capitalize">
-                            @lang('servermanager::app.provider.name') <span class="text-danger">*</span>
-                        </label>
-                        <input type="text" class="form-control height-35 f-14" id="provider_name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="provider_url" class="f-14 text-dark-grey mb-12 text-capitalize">
-                            @lang('servermanager::app.provider.url')
-                        </label>
-                        <input type="url" class="form-control height-35 f-14" id="provider_url" name="url" placeholder="https://example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="provider_type" class="f-14 text-dark-grey mb-12 text-capitalize">
-                            @lang('servermanager::app.provider.type') <span class="text-danger">*</span>
-                        </label>
-                        <select class="form-control height-35 f-14" id="provider_type" name="type" required>
-                            <option value="">@lang('app.selectType')</option>
-                            <option value="domain">@lang('servermanager::app.provider.domain')</option>
-                            <option value="hosting">@lang('servermanager::app.provider.hosting')</option>
-                            <option value="both">@lang('servermanager::app.provider.both')</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="provider_description" class="f-14 text-dark-grey mb-12 text-capitalize">
-                            @lang('servermanager::app.provider.description')
-                        </label>
-                        <textarea class="form-control f-14" id="provider_description" name="description" rows="3" placeholder="@lang('servermanager::placeholders.description')"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">@lang('app.cancel')</button>
-                    <button type="submit" class="btn btn-primary" id="save-provider-btn">
-                        <i class="fa fa-check mr-1"></i>@lang('app.save')
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
 <script>
     $(document).ready(function() {
         $('.custom-date-picker').each(function(ind, el) {
