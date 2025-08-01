@@ -155,80 +155,84 @@ class DnsLookupService
                 }
             }
 
-            // Fallback to PHP's built-in DNS functions
-            return $this->queryDNSFallback($domain, $type);
+            // If Google DNS API fails, try Cloudflare DNS API
+            return $this->queryCloudflareDNS($domain, $type);
         } catch (Exception $e) {
-            Log::warning("Failed to query DNS for {$domain} type {$type}: " . $e->getMessage());
-            return $this->queryDNSFallback($domain, $type);
+            Log::warning("Google DNS API failed for {$domain} type {$type}: " . $e->getMessage());
+            return $this->queryCloudflareDNS($domain, $type);
         }
     }
 
     /**
-     * Fallback DNS query using PHP's built-in functions
+     * Query DNS using Cloudflare DNS API
      */
-    protected function queryDNSFallback($domain, $type)
+    protected function queryCloudflareDNS($domain, $type)
     {
         try {
-            $dnsType = $this->getDnsTypeConstant($type);
-            $records = dns_get_record($domain, $dnsType);
-
-            return array_map(function($record) use ($type, $domain) {
-                return [
-                    'name' => $record['host'] ?? $domain,
+            $response = Http::timeout(10)
+                ->withHeaders([
+                    'Accept' => 'application/dns-json',
+                ])
+                ->get('https://cloudflare-dns.com/dns-query', [
+                    'name' => $domain,
                     'type' => $type,
-                    'ttl' => $record['ttl'] ?? 300,
-                    'data' => $this->formatRecordDataForType($record, $type),
-                ];
-            }, $records);
+                ]);
+
+            if ($response->successful()) {
+                $data = $response->json();
+
+                if (isset($data['Answer'])) {
+                    return array_map(function($answer) {
+                        return [
+                            'name' => $answer['name'],
+                            'type' => $answer['type'],
+                            'ttl' => $answer['TTL'],
+                            'data' => $answer['data'],
+                        ];
+                    }, $data['Answer']);
+                }
+            }
+
+            // If Cloudflare fails, try OpenDNS API
+            return $this->queryOpenDNS($domain, $type);
         } catch (Exception $e) {
-            Log::warning("Fallback DNS query failed for {$domain} type {$type}: " . $e->getMessage());
-            return [];
+            Log::warning("Cloudflare DNS API failed for {$domain} type {$type}: " . $e->getMessage());
+            return $this->queryOpenDNS($domain, $type);
         }
     }
 
     /**
-     * Get DNS type constant for PHP's dns_get_record function
+     * Query DNS using OpenDNS API
      */
-    protected function getDnsTypeConstant($type)
+    protected function queryOpenDNS($domain, $type)
     {
-        $typeMap = [
-            'A' => DNS_A,
-            'AAAA' => DNS_AAAA,
-            'CNAME' => DNS_CNAME,
-            'MX' => DNS_MX,
-            'TXT' => DNS_TXT,
-            'NS' => DNS_NS,
-            'SOA' => DNS_SOA,
-            'PTR' => DNS_PTR,
-        ];
+        try {
+            $response = Http::timeout(10)->get('https://dns.opendns.com/resolve', [
+                'name' => $domain,
+                'type' => $type,
+            ]);
 
-        return $typeMap[$type] ?? DNS_ANY;
-    }
+            if ($response->successful()) {
+                $data = $response->json();
 
-    /**
-     * Format record data for specific DNS types
-     */
-    protected function formatRecordDataForType($record, $type)
-    {
-        switch ($type) {
-            case 'A':
-                return $record['ip'] ?? '';
-            case 'AAAA':
-                return $record['ipv6'] ?? '';
-            case 'CNAME':
-                return $record['target'] ?? '';
-            case 'MX':
-                return ($record['pri'] ?? '') . ' ' . ($record['target'] ?? '');
-            case 'TXT':
-                return $record['txt'] ?? '';
-            case 'NS':
-                return $record['target'] ?? '';
-            case 'SOA':
-                return $record['mname'] ?? '';
-            case 'PTR':
-                return $record['target'] ?? '';
-            default:
-                return json_encode($record);
+                if (isset($data['Answer'])) {
+                    return array_map(function($answer) {
+                        return [
+                            'name' => $answer['name'],
+                            'type' => $answer['type'],
+                            'ttl' => $answer['TTL'],
+                            'data' => $answer['data'],
+                        ];
+                    }, $data['Answer']);
+                }
+            }
+
+            // If all APIs fail, return empty array
+            Log::error("All DNS APIs failed for {$domain} type {$type}");
+            return [];
+        } catch (Exception $e) {
+            Log::error("OpenDNS API failed for {$domain} type {$type}: " . $e->getMessage());
+            return [];
         }
     }
 
