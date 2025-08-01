@@ -1,25 +1,39 @@
 # Server Manager Module
 
-A comprehensive server management module for Worksuite CRM that combines hosting and domain management functionality in a single, powerful module.
+A comprehensive server management module for Worksuite CRM that combines hosting, domain, and provider management functionality with advanced DNS monitoring and server type categorization.
 
-## Features
+## 🚀 Features
 
-### Hosting Management
+### 🌐 Domain Management
+- **Complete Domain Tracking**: Monitor domain registration, expiry dates, and renewal status
+- **Live DNS Monitoring**: Real-time DNS record fetching and health checks
+- **Provider Integration**: Link domains to providers with automatic URL population
+- **DNS Health Checks**: Comprehensive DNS validation and issue detection
+- **WHOIS Protection**: Track WHOIS protection status and registrar information
+- **Auto-renewal Settings**: Manage domain auto-renewal preferences
+- **Domain-Hosting Linking**: Link domains to their associated hosting services
+- **DNS Record Types**: Support for A, AAAA, MX, CNAME, TXT, NS, SOA records
+- **DNS Caching**: 1-hour cache for improved performance and reduced API calls
+
+### 🖥️ Hosting Management
 - **Complete Hosting Tracking**: Manage all your hosting services in one place
-- **Provider Management**: Track hosting providers, server types, and configurations
+- **Provider Integration**: Link hosting to providers with automatic URL population
+- **Server Type Classification**: 45+ predefined server types (Shared, VPS, Dedicated, Cloud, etc.)
 - **Access Credentials**: Securely store and manage FTP, database, and control panel credentials
 - **SSL Certificate Tracking**: Monitor SSL certificate expiry dates
 - **Backup Management**: Track backup schedules and last backup dates
 - **Cost Management**: Monitor monthly and annual hosting costs
 - **Renewal Tracking**: Get alerts for upcoming hosting renewals
+- **Server Location**: Track server locations and IP addresses
 
-### Domain Management
-- **Domain Registration Tracking**: Monitor domain registration and expiry dates
-- **Registrar Management**: Track domain registrars and provider information
-- **DNS Management**: Store and manage DNS records and nameservers
-- **WHOIS Protection**: Track WHOIS protection status
-- **Auto-renewal Settings**: Manage domain auto-renewal preferences
-- **Domain-Hosting Linking**: Link domains to their associated hosting services
+### 🏢 Provider Management
+- **Comprehensive Provider Database**: 93+ pre-seeded providers across categories
+- **Provider Categories**: Domain, Hosting, DNS & CDN, Cloud Hosting, Email Hosting
+- **Provider Types**: Domain-only, Hosting-only, or Both services
+- **Quick Provider Addition**: Add new providers directly from domain/hosting forms
+- **Provider Integration**: Automatic URL population when selecting providers
+- **Provider Status Management**: Active/Inactive status tracking
+- **Provider Search**: Search providers by name, URL, or description
 
 ### Dashboard & Analytics
 - **Comprehensive Dashboard**: Overview of all hosting and domain statistics
