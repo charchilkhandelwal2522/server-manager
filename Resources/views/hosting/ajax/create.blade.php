@@ -1,0 +1,556 @@
+@php
+    $addHostingPermission = user()->permission('add_hosting');
+@endphp
+
+<div class="row">
+    <div class="col-sm-12">
+        <x-form id="save-hosting-data-form">
+            @include('sections.password-autocomplete-hide')
+
+            <div class="add-client bg-white rounded">
+                <h4 class="mb-0 p-20 f-21 font-weight-normal border-bottom-grey">
+                    @lang('servermanager::app.hosting.addHosting')</h4>
+                <div class="row p-20">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="name" :fieldLabel="__('servermanager::app.hosting.name')" fieldName="name"
+                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.hostingName')">
+                                </x-forms.text>
+                            </div>
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.text fieldId="domain_name" :fieldLabel="__('servermanager::app.hosting.domainName')" fieldName="domain_name"
+                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.domainName')">
+                                </x-forms.text>
+                            </div> --}}
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="form-group my-3">
+                                    <label for="hosting_provider" class="f-14 text-dark-grey mb-12 text-capitalize">
+                                        @lang('servermanager::app.hosting.provider') <span class="text-danger">*</span>
+                                    </label>
+                                    <x-forms.input-group>
+                                        <select class="form-control height-35 f-14" id="hosting_provider" name="hosting_provider" required>
+                                            <option value="" disabled selected>--</option>
+                                            @foreach($providers as $provider)
+                                                <option value="{{ $provider->id }}" data-url="{{ $provider->url }}">{{ $provider->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <x-slot name="append">
+                                            <button id="hosting-provider-setting-add" type="button"
+                                                class="btn btn-outline-secondary border-grey">@lang('app.add')</button>
+                                        </x-slot>
+                                    </x-forms.input-group>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="provider_url" :fieldLabel="__('servermanager::app.hosting.providerUrl')" fieldName="provider_url"
+                                              :fieldPlaceholder="__('servermanager::placeholders.providerUrl')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.select fieldId="server_type" :fieldLabel="__('servermanager::app.hosting.serverType')" fieldName="server_type"
+                                                fieldRequired="true">
+                                    <option value="">@lang('app.selectServerType')</option>
+                                    @foreach ($serverTypes as $serverType)
+                                        <option value="{{ $serverType->id }}">{{ $serverType->name }}</option>
+                                    @endforeach
+                                </x-forms.select>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="server_location" :fieldLabel="__('servermanager::app.hosting.serverLocation')" fieldName="server_location"
+                                              :fieldPlaceholder="__('placeholders.serverLocation')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="ip_address" :fieldLabel="__('servermanager::app.hosting.ipAddress')" fieldName="ip_address"
+                                              :fieldPlaceholder="__('placeholders.ipAddress')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="cpanel_url" :fieldLabel="__('servermanager::app.hosting.cpanelUrl')" fieldName="cpanel_url"
+                                              :fieldPlaceholder="__('servermanager::placeholders.cpanelUrl')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.text fieldId="username" :fieldLabel="__('servermanager::app.hosting.username')" fieldName="username"
+                                              :fieldPlaceholder="__('servermanager::placeholders.username')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="form-group my-3">
+                                    <label for="password" class="f-14 text-dark-grey mb-12 text-capitalize">
+                                        @lang('servermanager::app.hosting.password')
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control height-35 f-14"
+                                               id="password" name="password"
+                                               placeholder="@lang('servermanager::placeholders.password')">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary border-grey height-35"
+                                                    type="button" id="toggle-password">
+                                                <i class="fa fa-eye" id="password-eye-icon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- <hr>@lang('app.billingInformation')<hr> --}}
+
+                            {{-- <h4 class="mb-0 p-20 f-21 font-weight-normal  border-top-grey">
+                                @lang('modules.client.companyDetails')</h4> --}}
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.datepicker fieldId="purchase_date" :fieldLabel="__('servermanager::app.hosting.purchaseDate')" fieldName="purchase_date"
+                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.purchaseDate')">
+                                </x-forms.datepicker>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.datepicker fieldId="renewal_date" :fieldLabel="__('servermanager::app.hosting.expiryDate')" fieldName="renewal_date"
+                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.renewalDate')">
+                                </x-forms.datepicker>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle" fieldRequired="true">
+                                    <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
+                                    <option value="monthly">@lang('app.monthly')</option>
+                                    <option value="quarterly">@lang('app.quarterly')</option>
+                                    <option value="semi_annually">@lang('app.semiAnnually')</option>
+                                    <option value="annually">@lang('app.annually')</option>
+                                    <option value="biennially">@lang('app.biennially')</option>
+                                </x-forms.select>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.number fieldId="annual_cost" :fieldLabel="__('servermanager::app.hosting.price')" fieldName="annual_cost"
+                                                :fieldPlaceholder="__('placeholders.annualCost')" fieldValue="0">
+                                </x-forms.number>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.select fieldId="project" :fieldLabel="__('servermanager::app.hosting.project')" fieldName="project">
+                                    <option value="">@lang('servermanager::app.hosting.selectProject')</option>
+                                    @foreach($projects as $project)
+                                        <option value="{{ $project->id }}">{{ $project->project_name }}</option>
+                                    @endforeach
+                                </x-forms.select>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.select fieldId="client" :fieldLabel="__('servermanager::app.hosting.client')" fieldName="client">
+                                    <option value="">@lang('servermanager::app.hosting.selectClient')</option>
+                                    @foreach($clients as $client)
+                                        <option value="{{ $client->id }}">{{ $client->company_name ?: $client->user->name }}</option>
+                                    @endforeach
+                                </x-forms.select>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
+                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="active">@lang('app.active')</option>
+                                    <option value="inactive">@lang('app.inactive')</option>
+                                    <option value="expired">@lang('servermanager::app.expired')</option>
+                                    <option value="suspended">@lang('servermanager::app.suspended')</option>
+                                    <option value="cancelled">@lang('servermanager::app.cancelled')</option>
+                                    <option value="pending">@lang('servermanager::app.pending')</option>
+                                </x-forms.select>
+                            </div>
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.select fieldId="assigned_to" :fieldLabel="__('app.assignedTo')" fieldName="assigned_to">
+                                    <option value="">@lang('app.selectEmployee')</option>
+                                    @foreach($users as $user)
+                                        <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                    @endforeach
+                                </x-forms.select>
+                            </div> --}}
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.text fieldId="disk_space" :fieldLabel="__('servermanager::app.hosting.diskSpace')" fieldName="disk_space"
+                                              :fieldPlaceholder="__('placeholders.diskSpace')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <x-forms.text fieldId="bandwidth" :fieldLabel="__('servermanager::app.hosting.bandwidth')" fieldName="bandwidth"
+                                              :fieldPlaceholder="__('placeholders.bandwidth')">
+                                </x-forms.text>
+                            </div> --}}
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.text fieldId="control_panel" :fieldLabel="__('servermanager::app.hosting.controlPanel')" fieldName="control_panel"
+                                              :fieldPlaceholder="__('placeholders.controlPanel')">
+                                </x-forms.text>
+                            </div> --}}
+
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.number fieldId="database_limit" :fieldLabel="__('servermanager::app.hosting.databaseLimit')" fieldName="database_limit"
+                                                :fieldPlaceholder="__('placeholders.databaseLimit')" fieldValue="0">
+                                </x-forms.number>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <x-forms.number fieldId="email_limit" :fieldLabel="__('servermanager::app.hosting.emailLimit')" fieldName="email_limit"
+                                                :fieldPlaceholder="__('placeholders.emailLimit')" fieldValue="0">
+                                </x-forms.number>
+                            </div> --}}
+
+                        </div>
+
+                        <div class="row">
+
+
+                            <div class="col-lg-4 col-md-6">
+                                <x-forms.text fieldId="ftp_username" :fieldLabel="__('servermanager::app.hosting.ftpUsername')" fieldName="ftp_username"
+                                              :fieldPlaceholder="__('placeholders.ftpUsername')">
+                                </x-forms.text>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group my-3">
+                                    <label for="ftp_password" class="f-14 text-dark-grey mb-12 text-capitalize">
+                                        @lang('servermanager::app.hosting.ftpPassword')
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control height-35 f-14"
+                                               id="ftp_password" name="ftp_password"
+                                               placeholder="@lang('placeholders.ftpPassword')">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary border-grey height-35"
+                                                    type="button" id="toggle-ftp-password">
+                                                <i class="fa fa-eye" id="ftp-password-eye-icon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-lg-2 col-md-6">
+                                <x-forms.checkbox fieldId="ssl_certificate" :fieldLabel="__('servermanager::app.hosting.sslCertificate')" fieldName="ssl_certificate"
+                                                  fieldValue="1">
+                                </x-forms.checkbox>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-2 col-md-6 my-3">
+                                <x-forms.checkbox fieldId="expiry_notification" :fieldLabel="__('servermanager::app.hosting.expiryNotification')" fieldName="expiry_notification"
+                                                  fieldValue="1" checked="true">
+                                </x-forms.checkbox>
+                            </div>
+
+                            <div class="col-lg-10" id="notification-settings" style="display: none;">
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6">
+                                        <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.hosting.notificationDaysBefore')" fieldName="notification_days_before"
+                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" fieldValue="7">
+                                        </x-forms.number>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <x-forms.select fieldId="notification_time_unit" :fieldLabel="__('servermanager::app.hosting.notificationTimeUnit')" fieldName="notification_time_unit">
+                                            <option value="days">@lang('servermanager::app.hosting.days')</option>
+                                            <option value="weeks">@lang('servermanager::app.hosting.weeks')</option>
+                                            <option value="months">@lang('servermanager::app.hosting.months')</option>
+                                        </x-forms.select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- <div class="col-lg-6 col-md-6">
+                                <x-forms.checkbox fieldId="backup_enabled" :fieldLabel="__('servermanager::app.hosting.backupEnabled')" fieldName="backup_enabled"
+                                                  fieldValue="1">
+                                </x-forms.checkbox>
+                            </div> --}}
+
+                            <div class="col-lg-12">
+                                <x-forms.textarea fieldId="notes" :fieldLabel="__('servermanager::app.hosting.description')" fieldName="notes"
+                                                  :fieldPlaceholder="__('placeholders.notes')">
+                                </x-forms.textarea>
+                            </div>
+
+                    </div>
+                </div>
+
+                <x-form-actions>
+                    <x-forms.button-primary id="save-hosting-form" class="mr-3" icon="check">@lang('app.save')
+                    </x-forms.button-primary>
+                    <x-forms.button-cancel :link="route('server-manager.hosting.index')" class="border-0">@lang('app.cancel')
+                    </x-forms.button-cancel>
+                </x-form-actions>
+            </div>
+        </x-form>
+    </div>
+</div>
+
+<!-- Add Provider Modal -->
+<div class="modal fade" id="add-provider-modal" tabindex="-1" role="dialog" aria-labelledby="addProviderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProviderModalLabel">@lang('servermanager::app.provider.addProvider')</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-provider-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="provider_name" class="f-14 text-dark-grey mb-12 text-capitalize">
+                            @lang('servermanager::app.provider.name') <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control height-35 f-14" id="provider_name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="provider_url" class="f-14 text-dark-grey mb-12 text-capitalize">
+                            @lang('servermanager::app.provider.url')
+                        </label>
+                        <input type="url" class="form-control height-35 f-14" id="provider_url" name="url" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="provider_type" class="f-14 text-dark-grey mb-12 text-capitalize">
+                            @lang('servermanager::app.provider.type') <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-control height-35 f-14" id="provider_type" name="type" required>
+                            <option value="">@lang('app.selectType')</option>
+                            <option value="domain">@lang('servermanager::app.provider.domain')</option>
+                            <option value="hosting">@lang('servermanager::app.provider.hosting')</option>
+                            <option value="both">@lang('servermanager::app.provider.both')</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="provider_description" class="f-14 text-dark-grey mb-12 text-capitalize">
+                            @lang('servermanager::app.provider.description')
+                        </label>
+                        <textarea class="form-control f-14" id="provider_description" name="description" rows="3" placeholder="@lang('servermanager::placeholders.description')"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">@lang('app.cancel')</button>
+                    <button type="submit" class="btn btn-primary" id="save-provider-btn">
+                        <i class="fa fa-check mr-1"></i>@lang('app.save')
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('.custom-date-picker').each(function(ind, el) {
+            datepicker(el, {
+                position: 'bl',
+                ...datepickerConfig
+            });
+        });
+
+        datepicker('#purchase_date', {
+            position: 'bl',
+            ...datepickerConfig
+        });
+
+        datepicker('#renewal_date', {
+            position: 'bl',
+            ...datepickerConfig
+        });
+
+        $('#hosting-provider-setting-add').click(function() {
+            const url = "{{ route('server-manager.provider.create') }}?model=true";
+            $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
+            $.ajaxModal(MODAL_LG, url);
+        });
+
+        $('#save-hosting-form').click(function() {
+            const url = "{{ route('server-manager.hosting.store') }}";
+
+            $.easyAjax({
+                url: url,
+                container: '#save-hosting-data-form',
+                type: "POST",
+                disableButton: true,
+                blockUI: true,
+                buttonSelector: "#save-hosting-form",
+                data: $('#save-hosting-data-form').serialize(),
+                success: function(response) {
+                    if (response.status == 'success') {
+                        if ($(MODAL_XL).hasClass('show')) {
+                            $(MODAL_XL).modal('hide');
+                            window.location.reload();
+                        } else {
+                            window.location.href = response.redirectUrl;
+                        }
+                    }
+                }
+            });
+        });
+
+        // Handle expiry notification checkbox
+        $('#expiry_notification').change(function() {
+            if ($(this).is(':checked')) {
+                $('#notification-settings').show();
+            } else {
+                $('#notification-settings').hide();
+            }
+        });
+
+        // Show notification settings if checkbox is already checked
+        if ($('#expiry_notification').is(':checked')) {
+            $('#notification-settings').show();
+        }
+
+        // Password toggle functionality
+        $('#toggle-password').click(function() {
+            const passwordField = $('#password');
+            const eyeIcon = $('#password-eye-icon');
+
+            if (passwordField.attr('type') === 'password') {
+                passwordField.attr('type', 'text');
+                eyeIcon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                passwordField.attr('type', 'password');
+                eyeIcon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+
+        $('#toggle-ftp-password').click(function() {
+            const ftpPasswordField = $('#ftp_password');
+            const eyeIcon = $('#ftp-password-eye-icon');
+
+            if (ftpPasswordField.attr('type') === 'password') {
+                ftpPasswordField.attr('type', 'text');
+                eyeIcon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                ftpPasswordField.attr('type', 'password');
+                eyeIcon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+
+                // Provider selection handler
+        $('#hosting_provider').change(function() {
+            const selectedProviderId = $(this).val();
+            const providerUrlField = $('#provider_url');
+
+            if (selectedProviderId) {
+                // Find the selected option and get the provider URL
+                const selectedOption = $(this).find('option:selected');
+                const providerUrl = selectedOption.data('url');
+
+                if (providerUrl) {
+                    providerUrlField.val(providerUrl);
+                } else {
+                    // If no URL in data attribute, fetch from server
+                    $.ajax({
+                        url: "{{ route('server-manager.provider.get-url') }}",
+                        type: 'GET',
+                        data: { provider_id: selectedProviderId },
+                        success: function(response) {
+                            if (response.status === 'success' && response.url) {
+                                providerUrlField.val(response.url);
+                            }
+                        },
+                        error: function() {
+                            console.log('Could not fetch provider URL');
+                        }
+                    });
+                }
+            } else {
+                providerUrlField.val('');
+            }
+        });
+
+        // Add Provider Button Click Handler
+        $('#add-provider-btn').click(function() {
+            $('#add-provider-modal').modal('show');
+        });
+
+        // Add Provider Form Submit Handler
+        $('#add-provider-form').submit(function(e) {
+            e.preventDefault();
+
+            const formData = $(this).serialize();
+            const saveBtn = $('#save-provider-btn');
+            const originalText = saveBtn.html();
+
+            saveBtn.html('<i class="fa fa-spinner fa-spin mr-1"></i>@lang("app.saving")');
+            saveBtn.prop('disabled', true);
+
+            $.ajax({
+                url: "{{ route('server-manager.provider.store') }}",
+                type: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        // Add new provider to dropdown
+                        const newOption = new Option(response.data.name, response.data.id, false, true);
+                        newOption.setAttribute('data-url', response.data.url);
+                        $('#hosting_provider').append(newOption);
+
+                        // Select the new provider
+                        $('#hosting_provider').val(response.data.id).trigger('change');
+
+                        // Close modal and reset form
+                        $('#add-provider-modal').modal('hide');
+                        $('#add-provider-form')[0].reset();
+
+                        // Show success message
+                        Swal.fire({
+                            icon: 'success',
+                            text: response.message,
+                            toast: true,
+                            position: 'top-end',
+                            timer: 3000,
+                            showConfirmButton: false
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    let errorMessage = '@lang("messages.somethingWentWrong")';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+
+                    Swal.fire({
+                        icon: 'error',
+                        text: errorMessage,
+                        toast: true,
+                        position: 'top-end',
+                        timer: 3000,
+                        showConfirmButton: false
+                    });
+                },
+                complete: function() {
+                    saveBtn.html(originalText);
+                    saveBtn.prop('disabled', false);
+                }
+            });
+        });
+
+        // Reset form when modal is closed
+        $('#add-provider-modal').on('hidden.bs.modal', function() {
+            $('#add-provider-form')[0].reset();
+        });
+
+        init(RIGHT_MODAL);
+    });
+</script>
