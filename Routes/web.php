@@ -34,6 +34,36 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
         return response()->json($result);
     })->name('server-manager.test-dns');
 
+    Route::get('server-manager/test-dns-simple', function() {
+        $domain = 'google.com';
+
+        // Test local DNS functions
+        $aRecords = dns_get_record($domain, DNS_A);
+        $mxRecords = dns_get_record($domain, DNS_MX);
+        $nsRecords = dns_get_record($domain, DNS_NS);
+        $txtRecords = dns_get_record($domain, DNS_TXT);
+
+        $result = [
+            'domain' => $domain,
+            'timestamp' => now(),
+            'records' => [
+                'A' => $aRecords,
+                'MX' => $mxRecords,
+                'NS' => $nsRecords,
+                'TXT' => $txtRecords
+            ],
+            'summary' => [
+                'total_records' => count($aRecords) + count($mxRecords) + count($nsRecords) + count($txtRecords),
+                'a_records' => count($aRecords),
+                'mx_records' => count($mxRecords),
+                'ns_records' => count($nsRecords),
+                'txt_records' => count($txtRecords)
+            ]
+        ];
+
+        return response()->json($result);
+    })->name('server-manager.test-dns-simple');
+
     // Main Server Manager routes
     Route::get('server-manager', [ServerManagerController::class, 'index'])->name('server-manager.index');
     Route::get('server-manager/statistics', [ServerManagerController::class, 'getStatistics'])->name('server-manager.statistics');

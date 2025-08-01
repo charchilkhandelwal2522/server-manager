@@ -289,7 +289,6 @@ class DomainController extends AccountBaseController
         return Reply::successWithData('Domain deleted successfully', ['redirectUrl' => route('server-manager.domain.index')]);
     }
 
-
     public function applyQuickAction(Request $request)
     {
         switch ($request->action_type) {

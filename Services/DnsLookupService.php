@@ -30,15 +30,17 @@ class DnsLookupService
         ];
 
         try {
-            // Try multiple DNS APIs for redundancy
-            $dnsData['records'] = $this->getFromCloudflareApi($domain);
+            // Try local DNS functions first (most reliable)
+            $dnsData['records'] = $this->getFromLocalDns($domain);
 
+            // If no records found, try Google DNS API
             if (empty($dnsData['records'])) {
                 $dnsData['records'] = $this->getFromGoogleDnsApi($domain);
             }
 
+            // If still no records, try Cloudflare API
             if (empty($dnsData['records'])) {
-                $dnsData['records'] = $this->getFromLocalDns($domain);
+                $dnsData['records'] = $this->getFromCloudflareApi($domain);
             }
 
             // Cache the results for 1 hour
@@ -155,16 +157,32 @@ class DnsLookupService
     {
         $records = [];
 
+        // DNS record type mapping
+        $dnsTypes = [
+            1 => 'A',      // IPv4 address
+            2 => 'NS',     // Nameserver
+            5 => 'CNAME',  // Canonical name
+            6 => 'SOA',    // Start of authority
+            15 => 'MX',    // Mail exchange
+            16 => 'TXT',   // Text record
+            28 => 'AAAA',  // IPv6 address
+            65 => 'HTTPS', // HTTPS record
+            257 => 'CAA',  // Certification Authority Authorization
+        ];
+
         if (isset($data['Answer'])) {
             foreach ($data['Answer'] as $answer) {
                 $type = $answer['type'] ?? null;
                 $data = $answer['data'] ?? '';
 
                 if ($type) {
-                    if (!isset($records[$type])) {
-                        $records[$type] = [];
+                    // Convert numeric type to string
+                    $typeString = $dnsTypes[$type] ?? "TYPE{$type}";
+
+                    if (!isset($records[$typeString])) {
+                        $records[$typeString] = [];
                     }
-                    $records[$type][] = [
+                    $records[$typeString][] = [
                         'data' => $data,
                         'ttl' => $answer['TTL'] ?? null,
                         'class' => $answer['class'] ?? 'IN'
