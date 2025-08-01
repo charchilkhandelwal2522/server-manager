@@ -62,7 +62,7 @@
 
                     @include('servermanager::hosting.ajax.billing')
                     <!-- Activity Log Card -->
-                    @include('servermanager::hosting.ajax.activities')
+                    {{-- @include('servermanager::hosting.ajax.activities') --}}
 
                     <!-- Statistics Card -->
                     {{-- @include('servermanager::hosting.ajax.statistics') --}}
