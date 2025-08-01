@@ -42,31 +42,11 @@ class UpdateProviderRequest extends FormRequest
     {
         return [
             'name' => __('servermanager::validation.attributes.name'),
-            'url' => __('servermanager::validation.attributes.url'),
-            'type' => __('servermanager::validation.attributes.type'),
+            'url' => __('servermanager::validation.attributes.provider_url'),
+            'type' => __('servermanager::validation.attributes.provider_type'),
             'description' => __('servermanager::validation.attributes.description'),
             'status' => __('servermanager::validation.attributes.status'),
         ];
     }
 
-    /**
-     * Get the error messages for the defined validation rules.
-     *
-     * @return array
-     */
-    public function messages()
-    {
-        return [
-            'name.required' => __('servermanager::validation.messages.name_required'),
-            'name.max' => __('servermanager::validation.messages.name_max'),
-            'url.required' => __('servermanager::validation.messages.url_required'),
-            'url.url' => __('servermanager::validation.messages.url_invalid'),
-            'url.max' => __('servermanager::validation.messages.url_max'),
-            'type.required' => __('servermanager::validation.messages.type_required'),
-            'type.in' => __('servermanager::validation.messages.type_invalid'),
-            'description.max' => __('servermanager::validation.messages.description_max'),
-            'status.required' => __('servermanager::validation.messages.status_required'),
-            'status.in' => __('servermanager::validation.messages.status_invalid'),
-        ];
-    }
 }
