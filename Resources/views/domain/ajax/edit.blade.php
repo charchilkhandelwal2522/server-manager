@@ -328,11 +328,17 @@
 
         datepicker('#registration_date', {
             position: 'bl',
+            @if (!is_null($domain->registration_date))
+            dateSelected: new Date("{{ str_replace('-', '/', $domain->registration_date) }}"),
+            @endif
             ...datepickerConfig
         });
 
         datepicker('#expiry_date', {
             position: 'bl',
+            @if (!is_null($domain->expiry_date))
+            dateSelected: new Date("{{ str_replace('-', '/', $domain->expiry_date) }}"),
+            @endif
             ...datepickerConfig
         });
 

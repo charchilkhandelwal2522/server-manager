@@ -44,6 +44,7 @@ class ServerHosting extends Model
         'ssl_certificate_info',
         'ssl_certificate',
         'ssl_expiry_date',
+        'ssl_type',
         'backup_info',
         'backup_frequency',
         'last_backup_date',

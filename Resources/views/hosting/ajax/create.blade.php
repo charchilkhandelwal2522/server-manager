@@ -241,13 +241,39 @@
                         </div>
 
                         <div class="row">
+                            <div class="col-lg-12">
+                                <h5 class="mb-3">@lang('servermanager::app.hosting.sslSettings')</h5>
+                            </div>
+                        </div>
 
-                            <div class="col-lg-2 col-md-6">
+                        <div class="row">
+                            <div class="col-lg-2 col-md-6 my-3">
                                 <x-forms.checkbox fieldId="ssl_certificate" :fieldLabel="__('servermanager::app.hosting.sslCertificate')" fieldName="ssl_certificate"
                                                   fieldValue="1">
                                 </x-forms.checkbox>
                             </div>
+                            <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: none;">
+                                <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
+                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')">
+                                </x-forms.datepicker>
+                            </div>
+                            <div class="col-lg-3 col-md-6" id="ssl-type" style="display: none;">
+                                <x-forms.select fieldId="ssl_type" :fieldLabel="__('servermanager::app.hosting.sslType')" fieldName="ssl_type">
+                                    <option value="">@lang('app.select')</option>
+                                    <option value="free">@lang('servermanager::app.hosting.freeSSL')</option>
+                                    <option value="paid">@lang('servermanager::app.hosting.paidSSL')</option>
+                                    <option value="wildcard">@lang('servermanager::app.hosting.wildcardSSL')</option>
+                                    <option value="ev">@lang('servermanager::app.hosting.evSSL')</option>
+                                </x-forms.select>
+                            </div>
+                        </div>
 
+                        <div class="row" id="ssl-details" style="display: none;">
+                            <div class="col-lg-8">
+                                <x-forms.textarea fieldId="ssl_certificate_info" :fieldLabel="__('servermanager::app.hosting.sslCertificateInfo')" fieldName="ssl_certificate_info"
+                                                  :fieldPlaceholder="__('placeholders.sslCertificateInfo')">
+                                </x-forms.textarea>
+                            </div>
                         </div>
 
                         <div class="row">
@@ -362,6 +388,32 @@
         if ($('#expiry_notification').is(':checked')) {
             $('#notification-settings').show();
         }
+
+        // Handle SSL certificate checkbox
+        $('#ssl_certificate').change(function() {
+            if ($(this).is(':checked')) {
+                $('#ssl-details').show();
+                $('#ssl-expiry-date').show();
+                $('#ssl-type').show();
+            } else {
+                $('#ssl-details').hide();
+                $('#ssl-expiry-date').hide();
+                $('#ssl-type').hide();
+            }
+        });
+
+        // Show SSL details if checkbox is already checked
+        if ($('#ssl_certificate').is(':checked')) {
+            $('#ssl-details').show();
+            $('#ssl-expiry-date').show();
+            $('#ssl-type').show();
+        }
+
+        // Initialize SSL expiry date picker
+        datepicker('#ssl_expiry_date', {
+            position: 'bl',
+            ...datepickerConfig
+        });
 
         // Password toggle functionality
         $('#toggle-password').click(function() {
