@@ -50,15 +50,19 @@
                     <x-cards.data-row :label="__('servermanager::app.hosting.provider')" :value="$hosting->provider ? $hosting->provider->name : '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.providerUrl')" :value="$hosting->provider_url" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.serverType')" :value="$hosting->serverType ? $hosting->serverType->name : '--'" />
-                    <x-cards.data-row :label="__('servermanager::app.hosting.serverLocation')" :value="$hosting->server_location" />
-                    <x-cards.data-row :label="__('servermanager::app.hosting.ipAddress')" :value="$hosting->ip_address" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.serverLocation')" :value="$hosting->server_location ?? '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.ipAddress')" :value="$hosting->ip_address ?? '--'" />
                     {{-- <x-cards.data-row :label="__('servermanager::app.hosting.assignedTo')" :value="$hosting->assignedTo?->name" /> --}}
-                   <x-cards.data-row :label="__('servermanager::app.hosting.cpanelUrl')" :value="$hosting->cpanel_url" />
-                    <x-cards.data-row :label="__('servermanager::app.hosting.username')" :value="$hosting->username" />
-                    <x-cards.data-row :label="__('servermanager::app.hosting.ftpUsername')" :value="$hosting->ftp_username" />
+                   <x-cards.data-row :label="__('servermanager::app.hosting.cpanelUrl')" :value="$hosting->cpanel_url ?? '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.username')" :value="$hosting->username ?? '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.ftpUsername')" :value="$hosting->ftp_username ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.project')" :value="$hosting->project?->project_name ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.client')" :value="$hosting?->clientDetails?->company_name ?? '--'" />
-                     <x-cards.data-row :label="__('servermanager::app.hosting.description')" :value="$hosting->notes" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.sslCertificate')" :value="$hosting->ssl_certificate ? 'Yes' : 'No'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.sslExpiryDate')" :value="$hosting->ssl_expiry_date ? $hosting->ssl_expiry_date->format(company()->date_format) : '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.sslType')" :value="$hosting->ssl_type ? $hosting->ssl_type : '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.sslCertificateInfo')" :value="$hosting->ssl_certificate_info" />
+                     <x-cards.data-row :label="__('servermanager::app.hosting.description')" :value="$hosting->notes ?? '--'" />
                 </x-cards.data>
             </div>
         </div>

@@ -106,25 +106,6 @@
             </div>
         </div>
         <div class="col-lg-12 col-md-12 mb-4 mb-lg-4">
-            <x-cards.data :title="__('servermanager::app.AdditionalInfo')">
-                <x-cards.data-row :label="__('servermanager::app.domain.registrarUrl')" :value="$domain->registrar_url" />
-                <x-cards.data-row :label="__('servermanager::app.domain.registrarUsername')" :value="$domain->registrar_username ?: '--'" />
-                <x-cards.data-row :label="__('servermanager::app.domain.registrarStatus')" :value="$domain->registrar_status ?: '--'" />
-                <x-cards.data-row :label="__('servermanager::app.domain.whoisProtection')" :value="$domain->whois_protection ? 'Yes' : 'No'" />
-                <x-cards.data-row :label="__('servermanager::app.domain.autoRenewal')" :value="$domain->auto_renewal ? 'Yes' : 'No'" />
-            </x-cards.data>
-        </div>
-    </div>
-    <div class="col-4">
-        <div class="col-lg-12 col-md-12  mb-4 mb-lg-4">
-            <x-cards.data :title="__('servermanager::app.domain.datesAndBilling')">
-                <x-cards.data-row :label="__('servermanager::app.domain.registrationDate')" :value="$domain->registration_date?->format(company()->date_format)" />
-                <x-cards.data-row :label="__('servermanager::app.domain.expiryDate')" :value="$domain->expiry_date?->format(company()->date_format)" />
-                <x-cards.data-row :label="__('servermanager::app.domain.price')" :value="$domain->annual_cost ? '$' . number_format($domain->annual_cost, 2) : '--'" />
-                <x-cards.data-row :label="__('servermanager::app.domain.plan')" :value="$domain->billing_cycle ?: '--'" />
-            </x-cards.data>
-        </div>
-        <div class="col-lg-12 col-md-12  mb-4 mb-lg-4">
             <x-cards.data :title="__('servermanager::app.domain.dnsInfo')">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="mb-0">@lang('servermanager::app.domain.liveDnsRecords')</h6>
@@ -199,6 +180,25 @@
                     <x-cards.data-row :label="__('servermanager::app.domain.dnsRecords')" :value="$domain->dns_records" />
                     <x-cards.data-row :label="__('servermanager::app.domain.dnsStatus')" :value="ucfirst($domain->dns_status) ?: '--'" />
                 </div>
+            </x-cards.data>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="col-lg-12 col-md-12  mb-4 mb-lg-4">
+            <x-cards.data :title="__('servermanager::app.domain.datesAndBilling')">
+                <x-cards.data-row :label="__('servermanager::app.domain.registrationDate')" :value="$domain->registration_date?->format(company()->date_format) ?? '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.expiryDate')" :value="$domain->expiry_date?->format(company()->date_format) ?? '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.price')" :value="$domain->annual_cost ? '$' . number_format($domain->annual_cost, 2) : '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.plan')" :value="$domain->billing_cycle ?: '--'" />
+            </x-cards.data>
+        </div>
+        <div class="col-lg-12 col-md-12  mb-4 mb-lg-4">
+            <x-cards.data :title="__('servermanager::app.AdditionalInfo')">
+                <x-cards.data-row :label="__('servermanager::app.domain.registrarUrl')" :value="$domain->registrar_url ?: '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.registrarUsername')" :value="$domain->registrar_username ?: '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.registrarStatus')" :value="$domain->registrar_status ?: '--'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.whoisProtection')" :value="$domain->whois_protection ? 'Yes' : 'No'" />
+                <x-cards.data-row :label="__('servermanager::app.domain.autoRenewal')" :value="$domain->auto_renewal ? 'Yes' : 'No'" />
             </x-cards.data>
         </div>
     </div>

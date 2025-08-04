@@ -3,6 +3,6 @@
     <x-cards.data-row :label="__('servermanager::app.hosting.renewalDate')" :value="$hosting->renewal_date ? $hosting->renewal_date->format(company()->date_format) : '--'" />
     <x-cards.data-row :label="__('servermanager::app.hosting.plan')" :value="$hosting->billing_cycle" />
     <x-cards.data-row :label="__('servermanager::app.hosting.price')" :value="$hosting->annual_cost ? '$' . number_format($hosting->annual_cost, 2) : '--' " />
-    <x-cards.data-row :label="__('servermanager::app.hosting.sslCertificate')" :value="$hosting->ssl_certificate ? 'Yes' : 'No'" />
+    {{-- <x-cards.data-row :label="__('servermanager::app.hosting.sslCertificate')" :value="$hosting->ssl_certificate ? 'Yes' : 'No'" /> --}}
     {{-- <x-cards.data-row :label="__('servermanager::app.hosting.backupSchedule')" :value="$hosting->backup_schedule ?: 'N/A'" /> --}}
 </x-cards.data>
