@@ -106,81 +106,90 @@
             </div>
         </div>
         <div class="col-lg-12 col-md-12 mb-4 mb-lg-4">
-            <x-cards.data :title="__('servermanager::app.domain.dnsInfo')">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="mb-0">@lang('servermanager::app.domain.liveDnsRecords')</h6>
-                    <button type="button" class="btn btn-sm btn-primary" id="refresh-dns-btn">
-                        <i class="fa fa-refresh mr-1"></i>@lang('servermanager::app.refresh')
-                    </button>
+            <div class="card bg-white border-0 b-shadow-4">
+                <div class="card-header bg-white  border-bottom-grey  justify-content-between p-20">
+                    <div class="row">
+                        <div class="col-lg-8 col-10">
+                            <h5 class="mb-0">@lang('servermanager::app.domain.dnsInfo')</h5>
+                        </div>
+                        <div class="col-2 col-lg-4 d-flex justify-content-end text-right">
+                            <button type="button" class="btn btn-sm btn-primary" id="refresh-dns-btn">
+                                <i class="fa fa-refresh mr-1"></i>@lang('servermanager::app.refresh')
+                            </button>
+                        </div>
+                    </div>
                 </div>
+            </div>
+            <div class="card bg-white border-0 b-shadow-4">
+                <div class="card-body pt-2">
+                    <div id="dns-loading" class="text-center py-3" style="display: none;">
+                        <i class="fa fa-spinner fa-spin fa-2x text-primary"></i>
+                        <p class="mt-2">@lang('servermanager::app.domain.fetchingDnsRecords')</p>
+                    </div>
 
-                <div id="dns-loading" class="text-center py-3" style="display: none;">
-                    <i class="fa fa-spinner fa-spin fa-2x text-primary"></i>
-                    <p class="mt-2">@lang('servermanager::app.domain.fetchingDnsRecords')</p>
-                </div>
+                    <div id="dns-error" class="alert alert-danger" style="display: none;">
+                        <i class="fa fa-exclamation-triangle mr-2"></i>
+                        <span id="dns-error-message"></span>
+                    </div>
 
-                <div id="dns-error" class="alert alert-danger" style="display: none;">
-                    <i class="fa fa-exclamation-triangle mr-2"></i>
-                    <span id="dns-error-message"></span>
-                </div>
-
-                <div id="dns-content" style="display: none;">
-                    <!-- DNS Summary -->
-                    <div class="row mb-3">
-                        <div class="col-md-3">
-                            <div class="card bg-light">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title text-primary" id="total-records">0</h5>
-                                    <p class="card-text small">@lang('servermanager::app.domain.totalRecords')</p>
+                    <div id="dns-content" style="display: none;">
+                        <!-- DNS Summary -->
+                        <div class="row mb-3 mt-3">
+                            <div class="col-md-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-primary" id="total-records">0</h5>
+                                        <p class="card-text small">@lang('servermanager::app.domain.totalRecords')</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-success" id="nameserver-count">0</h5>
+                                        <p class="card-text small">@lang('servermanager::app.domain.nameservers')</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-info" id="mail-server-count">0</h5>
+                                        <p class="card-text small">@lang('servermanager::app.domain.mailServers')</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-warning" id="ip-count">0</h5>
+                                        <p class="card-text small">@lang('servermanager::app.domain.ipAddresses')</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="card bg-light">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title text-success" id="nameserver-count">0</h5>
-                                    <p class="card-text small">@lang('servermanager::app.domain.nameservers')</p>
-                                </div>
-                            </div>
+
+                        <!-- DNS Records -->
+                        <div id="dns-records-container">
+                            <!-- Records will be populated here -->
                         </div>
-                        <div class="col-md-3">
-                            <div class="card bg-light">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title text-info" id="mail-server-count">0</h5>
-                                    <p class="card-text small">@lang('servermanager::app.domain.mailServers')</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card bg-light">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title text-warning" id="ip-count">0</h5>
-                                    <p class="card-text small">@lang('servermanager::app.domain.ipAddresses')</p>
-                                </div>
-                            </div>
+
+                        <!-- Last Updated -->
+                        <div class="text-muted small mt-3">
+                            <i class="fa fa-clock-o mr-1"></i>
+                            @lang('servermanager::app.domain.lastUpdated'): <span id="dns-timestamp">--</span>
                         </div>
                     </div>
 
-                    <!-- DNS Records -->
-                    <div id="dns-records-container">
-                        <!-- Records will be populated here -->
-                    </div>
-
-                    <!-- Last Updated -->
-                    <div class="text-muted small mt-3">
-                        <i class="fa fa-clock-o mr-1"></i>
-                        @lang('servermanager::app.domain.lastUpdated'): <span id="dns-timestamp">--</span>
+                    <!-- Fallback to static DNS info if API fails -->
+                    <div id="dns-fallback" style="display: none;">
+                        <x-cards.data-row :label="__('servermanager::app.domain.dnsProvider')" :value="$domain->dns_provider" />
+                        <x-cards.data-row :label="__('servermanager::app.domain.nameservers')" :value="$domain->nameservers" />
+                        <x-cards.data-row :label="__('servermanager::app.domain.dnsRecords')" :value="$domain->dns_records" />
+                        <x-cards.data-row :label="__('servermanager::app.domain.dnsStatus')" :value="ucfirst($domain->dns_status) ?: '--'" />
                     </div>
                 </div>
-
-                <!-- Fallback to static DNS info if API fails -->
-                <div id="dns-fallback" style="display: none;">
-                    <x-cards.data-row :label="__('servermanager::app.domain.dnsProvider')" :value="$domain->dns_provider" />
-                    <x-cards.data-row :label="__('servermanager::app.domain.nameservers')" :value="$domain->nameservers" />
-                    <x-cards.data-row :label="__('servermanager::app.domain.dnsRecords')" :value="$domain->dns_records" />
-                    <x-cards.data-row :label="__('servermanager::app.domain.dnsStatus')" :value="ucfirst($domain->dns_status) ?: '--'" />
-                </div>
-            </x-cards.data>
+            </div>
         </div>
     </div>
     <div class="col-4">
