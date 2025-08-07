@@ -15,17 +15,18 @@ return [
     'dns_api_url' => env('DNS_API_URL', 'https://dns.google.com/resolve'),
 
     // Alternative DNS APIs (you can switch between these)
+    //free, public DNS APIs (no api key required)
     'dns_apis' => [
         'google' => [
-            'url' => 'https://dns.google.com/resolve',
+            'url' => 'https://dns.google.com/resolve', // Google DNS API
             'requires_key' => false,
         ],
         'cloudflare' => [
-            'url' => 'https://cloudflare-dns.com/dns-query',
+            'url' => 'https://cloudflare-dns.com/dns-query', // Cloudflare DNS API
             'requires_key' => false,
         ],
         'opendns' => [
-            'url' => 'https://dns.opendns.com/resolve',
+            'url' => 'https://dns.opendns.com/resolve', // OpenDNS API
             'requires_key' => false,
         ],
     ],
