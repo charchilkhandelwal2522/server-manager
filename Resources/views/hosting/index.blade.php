@@ -123,7 +123,7 @@
             <div class="more-filter-items">
                 <label class="f-14 text-dark-grey mb-12 " for="usr">@lang('servermanager::app.hosting.serverType')</label>
                 <div class="select-filter mb-4">
-                    <select class="form-control select-picker" name="server_type" id="server_type" data-container="body">
+                    <select class="form-control select-picker" name="server_type" id="server_type" data-container="body" data-live-search="true" data-size="8">
                         <option value="all">@lang('app.all')</option>
                         @foreach ($serverTypes as $serverType)
                             <option value="{{ $serverType->id }}">{{ $serverType->name }}</option>

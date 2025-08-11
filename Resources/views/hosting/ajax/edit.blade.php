@@ -32,7 +32,7 @@
                                         @lang('servermanager::app.hosting.provider') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14" id="hosting_provider" name="hosting_provider" required>
+                                        <select class="form-control height-35 f-14 select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach($providers as $provider)
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}" {{ $hosting->hosting_provider == $provider->id ? 'selected' : '' }}>{{ $provider->name }}</option>
@@ -55,13 +55,19 @@
                             </div>
 
                             <div class="col-lg-3 col-md-6">
-                                <x-forms.select fieldId="server_type" :fieldLabel="__('servermanager::app.hosting.serverType')" fieldName="server_type"
-                                                fieldRequired="true">
-                                    <option value="">@lang('app.selectServerType')</option>
-                                    @foreach ($serverTypes as $serverType)
-                                        <option value="{{ $serverType->id }}" {{ $hosting->server_type == $serverType->id ? 'selected' : '' }}>{{ $serverType->name }}</option>
-                                    @endforeach
-                                </x-forms.select>
+                                <div class="form-group my-3">
+                                    <label for="server_type" class="f-14 text-dark-grey mb-12 text-capitalize">
+                                        @lang('servermanager::app.hosting.serverType') <span class="text-danger">*</span>
+                                    </label>
+                                    <x-forms.input-group>
+                                        <select class="form-control height-35 f-14 select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
+                                            <option value="" disabled selected>--</option>
+                                            @foreach ($serverTypes as $serverType)
+                                                <option value="{{ $serverType->id }}" {{ $hosting->server_type == $serverType->id ? 'selected' : '' }}>{{ $serverType->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </x-forms.input-group>
+                                </div>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
