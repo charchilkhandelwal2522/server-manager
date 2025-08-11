@@ -296,7 +296,7 @@
                 <x-form-actions>
                     <x-forms.button-primary id="save-domain-form" class="mr-3" icon="check">@lang('app.save')
                     </x-forms.button-primary>
-                    <x-forms.button-cancel :link="route('server-manager.domain.index')" class="border-0">@lang('app.cancel')
+                    <x-forms.button-cancel :link="route('domain.index')" class="border-0">@lang('app.cancel')
                     </x-forms.button-cancel>
                 </x-form-actions>
             </div>
@@ -324,7 +324,7 @@
         });
 
         $('#save-domain-form').click(function() {
-            const url = "{{ route('server-manager.domain.store') }}";
+            const url = "{{ route('domain.store') }}";
 
             $.easyAjax({
                 url: url,
@@ -418,7 +418,7 @@
 
         // Add Provider Button Click Handler
         $('#domain-provider-setting-add').click(function() {
-            const url = "{{ route('server-manager.provider.create') }}?model=true";
+            const url = "{{ route('provider.create') }}?model=true";
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
             $.ajaxModal(MODAL_LG, url);
         });
@@ -435,7 +435,7 @@
             saveBtn.prop('disabled', true);
 
             $.ajax({
-                url: "{{ route('server-manager.provider.store') }}",
+                url: "{{ route('provider.store') }}",
                 type: 'POST',
                 data: formData,
                 headers: {

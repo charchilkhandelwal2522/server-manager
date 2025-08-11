@@ -128,7 +128,7 @@
         <div class="d-flex justify-content-between action-bar">
             <div id="table-actions" class="flex-grow-1 align-items-center">
                 @if ($addProviderPermission == 'all' || $addProviderPermission == 'added')
-                    <x-forms.link-primary :link="route('server-manager.provider.create')" class="mr-3 openRightModal" icon="plus">
+                    <x-forms.link-primary :link="route('provider.create')" class="mr-3 openRightModal" icon="plus">
                         @lang('servermanager::app.provider.addProvider')
                     </x-forms.link-primary>
                 @endif
@@ -248,7 +248,7 @@
         });
 
         const applyQuickAction = () => {
-            var rowdIds = $("#domain-table input:checkbox:checked").map(function() {
+            var rowdIds = $("#provider-table input:checkbox:checked").map(function() {
                 return $(this).val();
             }).get();
 
@@ -324,7 +324,7 @@
                 buttonsStyling: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    var url = "{{ route('server-manager.provider.destroy', ':id') }}";
+                    var url = "{{ route('provider.destroy', ':id') }}";
                     url = url.replace(':id', id);
 
                     var token = "{{ csrf_token() }}";
@@ -357,7 +357,7 @@
 
         $('body').on('click', '.show-table-row', function() {
             var id = $(this).data('provider-id');
-            var url = "{{ route('server-manager.provider.show', ':id') }}";
+            var url = "{{ route('provider.show', ':id') }}";
             url = url.replace(':id', id);
 
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
@@ -366,7 +366,7 @@
 
         $('body').on('click', '.edit-table-row', function() {
             var id = $(this).data('provider-id');
-            var url = "{{ route('server-manager.provider.edit', ':id') }}";
+            var url = "{{ route('provider.edit', ':id') }}";
             url = url.replace(':id', id);
 
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');

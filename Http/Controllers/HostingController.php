@@ -150,7 +150,7 @@ class HostingController extends AccountBaseController
             'created_by' => Auth::id(),
             'company_id' => company()->id,
         ]);
-        return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => route('server-manager.hosting.index')]);
+        return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => route('hosting.index')]);
     }
 
     public function show($id)
@@ -271,7 +271,7 @@ class HostingController extends AccountBaseController
 
         $hosting->update($updateData);
 
-        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('server-manager.hosting.index')]);
+        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('hosting.index')]);
     }
 
     public function destroy($id)
@@ -282,7 +282,7 @@ class HostingController extends AccountBaseController
         $hosting = ServerHosting::where('company_id', company()->id)->findOrFail($id);
         $hosting->delete();
 
-        return Reply::successWithData('Hosting deleted successfully', ['redirectUrl' => route('server-manager.hosting.index')]);
+        return Reply::successWithData('Hosting deleted successfully', ['redirectUrl' => route('hosting.index')]);
     }
 
     public function applyQuickAction(Request $request)

@@ -51,7 +51,7 @@
                 <x-form-actions>
                     <x-forms.button-primary id="update-provider" class="mr-3" icon="check">@lang('app.update')
                     </x-forms.button-primary>
-                    <x-forms.button-cancel :link="route('server-manager.provider.index')" class="border-0">@lang('app.cancel')
+                    <x-forms.button-cancel :link="route('provider.index')" class="border-0">@lang('app.cancel')
                     </x-forms.button-cancel>
                 </x-form-actions>
             </div>
@@ -61,7 +61,7 @@
 
 <script>
     $('#update-provider').click(function() {
-        var url = "{{ route('server-manager.provider.update', $provider->id) }}";
+        var url = "{{ route('provider.update', $provider->id) }}";
         $.easyAjax({
             url: url,
             container: '#save-provider-data-form',

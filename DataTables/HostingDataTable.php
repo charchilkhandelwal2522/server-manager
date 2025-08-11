@@ -41,7 +41,7 @@ class HostingDataTable extends BaseDataTable
 
         // Use editColumn instead of addColumn for sortable columns
         $datatables->editColumn('name', function ($row) {
-            return '<a href="' . route('server-manager.hosting.show', $row->id) . '" class="text-darkest-grey">' . $row->name . '</a>';
+            return '<a href="' . route('hosting.show', $row->id) . '" class="text-darkest-grey">' . $row->name . '</a>';
         });
 
         // $datatables->editColumn('domain_name', function ($row) {
@@ -77,7 +77,7 @@ class HostingDataTable extends BaseDataTable
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink-' . $row->id . '" tabindex="0">';
 
-            $action .= '<a href="' . route('server-manager.hosting.show', $row->id) . '" class="dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
+            $action .= '<a href="' . route('hosting.show', $row->id) . '" class="dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
 
             if (
                 $this->editHostingPermission == 'all'
@@ -85,7 +85,7 @@ class HostingDataTable extends BaseDataTable
                 || ($this->editHostingPermission == 'owned' && user()->id == $row->assigned_to)
                 || ($this->editHostingPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
-                $action .= '<a class="dropdown-item openRightModal" href="' . route('server-manager.hosting.edit', $row->id) . '">
+                $action .= '<a class="dropdown-item openRightModal" href="' . route('hosting.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
                         ' . trans('app.edit') . '
                     </a>';

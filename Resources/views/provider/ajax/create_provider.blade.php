@@ -70,7 +70,7 @@
         $(".select-picker").selectpicker();
 
         $('#save-provider-form').click(function () {
-            const url = "{{ route('server-manager.provider.store') }}";
+            const url = "{{ route('provider.store') }}";
             $.easyAjax({
                 url: url,
                 container: '#save-provider-data-form',

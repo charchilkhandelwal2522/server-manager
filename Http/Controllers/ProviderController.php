@@ -92,7 +92,7 @@ class ProviderController extends AccountBaseController
             'status' => $request->status,
         ]);
 
-        return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => route('server-manager.provider.index')]);
+        return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => route('provider.index')]);
     }
 
     public function show($id)
@@ -165,7 +165,7 @@ class ProviderController extends AccountBaseController
 
         $provider->update($updateData);
 
-        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('server-manager.provider.index')]);
+        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('provider.index')]);
     }
 
     public function destroy($id)
@@ -176,7 +176,7 @@ class ProviderController extends AccountBaseController
         $provider = ServerProvider::where('company_id', company()->id)->findOrFail($id);
         $provider->delete();
 
-        return Reply::successWithData('Provider deleted successfully', ['redirectUrl' => route('server-manager.provider.index')]);
+        return Reply::successWithData('Provider deleted successfully', ['redirectUrl' => route('provider.index')]);
     }
 
     public function applyQuickAction(Request $request)

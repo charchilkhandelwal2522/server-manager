@@ -23,7 +23,7 @@ class HostingTest extends TestCase
     public function it_can_list_hostings()
     {
         $response = $this->actingAs($this->user)
-            ->get(route('server-manager.hosting.index'));
+            ->get(route('hosting.index'));
 
         $response->assertStatus(200);
     }
@@ -42,7 +42,7 @@ class HostingTest extends TestCase
         ];
 
         $response = $this->actingAs($this->user)
-            ->post(route('server-manager.hosting.store'), $hostingData);
+            ->post(route('hosting.store'), $hostingData);
 
         $response->assertStatus(200);
         $this->assertDatabaseHas('server_hostings', [
@@ -64,7 +64,7 @@ class HostingTest extends TestCase
         ];
 
         $response = $this->actingAs($this->user)
-            ->put(route('server-manager.hosting.update', $hosting->id), $updateData);
+            ->put(route('hosting.update', $hosting->id), $updateData);
 
         $response->assertStatus(200);
         $this->assertDatabaseHas('server_hostings', [
@@ -81,7 +81,7 @@ class HostingTest extends TestCase
         ]);
 
         $response = $this->actingAs($this->user)
-            ->delete(route('server-manager.hosting.destroy', $hosting->id));
+            ->delete(route('hosting.destroy', $hosting->id));
 
         $response->assertStatus(200);
         $this->assertDatabaseMissing('server_hostings', [

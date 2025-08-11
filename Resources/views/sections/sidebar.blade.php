@@ -39,18 +39,18 @@
             />
 
             <!-- NAV ITEM - HOSTING -->
-            <x-sub-menu-item :link="route('server-manager.hosting.index')"
+            <x-sub-menu-item :link="route('hosting.index')"
                             :text="__('servermanager::app.menu.hosting')"
                             :permission="($hostingViewPermission != 'none' && $hostingViewPermission != '')"
             />
 
             <!-- NAV ITEM - DOMAINS -->
-            <x-sub-menu-item :link="route('server-manager.domain.index')"
+            <x-sub-menu-item :link="route('domain.index')"
                             :text="__('servermanager::app.menu.domains')"
                             :permission="($domainViewPermission != 'none' && $domainViewPermission != '')"
             />
 
-            <x-sub-menu-item :link="route('server-manager.provider.index')"
+            <x-sub-menu-item :link="route('provider.index')"
                             :text="__('servermanager::app.menu.providerList')"
                             :permission="($providerViewPermission != 'none' && $providerViewPermission != '')"
             />

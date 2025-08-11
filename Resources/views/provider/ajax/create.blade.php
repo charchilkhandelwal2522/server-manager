@@ -50,7 +50,7 @@
                 <x-form-actions>
                     <x-forms.button-primary id="save-provider" class="mr-3" icon="check">@lang('app.save')
                     </x-forms.button-primary>
-                    <x-forms.button-cancel :link="route('server-manager.provider.index')" class="border-0">@lang('app.cancel')
+                    <x-forms.button-cancel :link="route('provider.index')" class="border-0">@lang('app.cancel')
                     </x-forms.button-cancel>
                 </x-form-actions>
             </div>
@@ -60,7 +60,7 @@
 
 <script>
     $('#save-provider').click(function() {
-        var url = "{{ route('server-manager.provider.store') }}";
+        var url = "{{ route('provider.store') }}";
         $.easyAjax({
             url: url,
             container: '#save-provider-data-form',

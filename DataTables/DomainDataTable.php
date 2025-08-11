@@ -40,7 +40,7 @@ class DomainDataTable extends BaseDataTable
         });
 
         $datatables->editColumn('domain_name', function ($row) {
-            return '<a href="' . route('server-manager.domain.show', $row->id) . '" class="text-darkest-grey">' . $row->domain_name . '</a>';
+            return '<a href="' . route('domain.show', $row->id) . '" class="text-darkest-grey">' . $row->domain_name . '</a>';
         });
 
         $datatables->editColumn('domain_provider', function ($row) {
@@ -81,7 +81,7 @@ class DomainDataTable extends BaseDataTable
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink-' . $row->id . '" tabindex="0">';
 
-            $action .= '<a href="' . route('server-manager.domain.show', $row->id) . '" class="dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
+            $action .= '<a href="' . route('domain.show', $row->id) . '" class="dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
 
             if (
                 $this->editDomainPermission == 'all'
@@ -89,7 +89,7 @@ class DomainDataTable extends BaseDataTable
                 || ($this->editDomainPermission == 'owned' && user()->id == $row->assigned_to)
                 || ($this->editDomainPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
-                $action .= '<a class="dropdown-item openRightModal" href="' . route('server-manager.domain.edit', $row->id) . '">
+                $action .= '<a class="dropdown-item openRightModal" href="' . route('domain.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
                         ' . trans('app.edit') . '
                     </a>';

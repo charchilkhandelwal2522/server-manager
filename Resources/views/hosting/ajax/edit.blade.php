@@ -248,7 +248,7 @@
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
                                 <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
-                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date->format(company()->date_format)">
+                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date?->format(company()->date_format)">
                                 </x-forms.datepicker>
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-type" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
@@ -312,7 +312,7 @@
                 <x-form-actions>
                     <x-forms.button-primary id="save-hosting-form" class="mr-3" icon="check">@lang('app.update')
                     </x-forms.button-primary>
-                    <x-forms.button-cancel :link="route('server-manager.hosting.index')" class="border-0">@lang('app.cancel')
+                    <x-forms.button-cancel :link="route('hosting.index')" class="border-0">@lang('app.cancel')
                     </x-forms.button-cancel>
                 </x-form-actions>
             </div>
@@ -346,7 +346,7 @@
         });
 
         $('#save-hosting-form').click(function() {
-            const url = "{{ route('server-manager.hosting.update', $hosting->id) }}";
+            const url = "{{ route('hosting.update', $hosting->id) }}";
 
             $.easyAjax({
                 url: url,
@@ -370,7 +370,7 @@
         });
 
         $('#hosting-provider-setting-add').click(function() {
-            const url = "{{ route('server-manager.provider.create') }}?model=true";
+            const url = "{{ route('provider.create') }}?model=true";
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
             $.ajaxModal(MODAL_LG, url);
         });
@@ -478,7 +478,7 @@
             saveBtn.prop('disabled', true);
 
             $.ajax({
-                url: "{{ route('server-manager.provider.store') }}",
+                url: "{{ route('provider.store') }}",
                 type: 'POST',
                 data: formData,
                 headers: {

@@ -59,42 +59,42 @@
         <div class="row row-cols-lg-4 my-3">
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.hosting.index') }}" class="widget-filter-status">
+                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.totalHostings')"
                                     value="{{ $totalHostings }}" icon="server" widgetId="totalHostings"/>
                 </a>
             </div>
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.hosting.index') }}" class="widget-filter-status">
+                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.activeHostings')"
                                     value="{{ $activeHostings }}" icon="check-circle" widgetId="activeHostings"/>
                 </a>
             </div>
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.domain.index') }}" class="widget-filter-status">
+                <a href="{{ route('domain.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.totalDomains')"
                                     value="{{ $totalDomains }}" icon="globe" widgetId="totalDomains"/>
                 </a>
             </div>
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.domain.index') }}" class="widget-filter-status">
+                <a href="{{ route('domain.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.activeDomains')"
                                     value="{{ $activeDomains }}" icon="link" widgetId="activeDomains"/>
                 </a>
             </div>
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.hosting.index') }}" class="widget-filter-status">
+                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.expiringHostings')"
                                     value="{{ $expiringHostings }}" icon="exclamation-triangle" widgetId="expiringHostings" :info="__('servermanager::app.dashboard.next30Days')"/>
                 </a>
             </div>
 
             <div class="col mb-4">
-                <a href="{{ route('server-manager.domain.index') }}" class="widget-filter-status">
+                <a href="{{ route('domain.index') }}" class="widget-filter-status">
                     <x-cards.widget :title="__('servermanager::app.dashboard.expiringDomains')"
                                     value="{{ $expiringDomains }}" icon="exclamation-triangle" widgetId="expiringDomains" :info="__('servermanager::app.dashboard.next30Days')"/>
                 </a>
@@ -108,12 +108,12 @@
                 <x-cards.data :title="__('servermanager::app.dashboard.quickActions')" :value="__('servermanager::app.dashboard.quickActionsDesc')">
                     <div class="row">
                         <div class="col-md-6">
-                            <a href="{{ route('server-manager.hosting.create') }}" class="btn btn-primary btn-block mb-3">
+                            <a href="{{ route('hosting.create') }}" class="btn btn-primary btn-block mb-3">
                                 <i class="fa fa-plus mr-2"></i>@lang('servermanager::app.hosting.addHosting')
                             </a>
                         </div>
                         <div class="col-md-6">
-                            <a href="{{ route('server-manager.domain.create') }}" class="btn btn-success btn-block mb-3">
+                            <a href="{{ route('domain.create') }}" class="btn btn-success btn-block mb-3">
                                 <i class="fa fa-plus mr-2"></i>@lang('servermanager::app.domain.addDomain')
                             </a>
                         </div>
@@ -142,7 +142,7 @@
                                     @foreach($expiringHostingsList as $hosting)
                                         <tr class="expiring-item">
                                             <td>
-                                                <a href="{{ route('server-manager.hosting.show', $hosting->id) }}" class="text-dark">
+                                                <a href="{{ route('hosting.show', $hosting->id) }}" class="text-dark">
                                                     {{ $hosting->name }}
                                                 </a>
                                             </td>
@@ -183,7 +183,7 @@
                                     @foreach($expiringDomainsList as $domain)
                                         <tr class="expiring-item">
                                             <td>
-                                                <a href="{{ route('server-manager.domain.show', $domain->id) }}" class="text-dark">
+                                                <a href="{{ route('domain.show', $domain->id) }}" class="text-dark">
                                                     {{ $domain->domain_name }}
                                                 </a>
                                             </td>

@@ -169,7 +169,7 @@ function addDomain() {
                 buttonsStyling: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    var url = "{{ route('server-manager.hosting.destroy', ':id') }}";
+                    var url = "{{ route('hosting.destroy', ':id') }}";
                     url = url.replace(':id', id);
                     var token = "{{ csrf_token() }}";
                     $.easyAjax({

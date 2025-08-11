@@ -148,7 +148,7 @@ class DomainController extends AccountBaseController
             'created_by' => Auth::id(),
         ]);
 
-        return Reply::successWithData('Domain created successfully', ['redirectUrl' => route('server-manager.domain.index')]);
+        return Reply::successWithData('Domain created successfully', ['redirectUrl' => route('domain.index')]);
     }
 
     public function show($id)
@@ -275,7 +275,7 @@ class DomainController extends AccountBaseController
 
         $domain->update($updateData);
 
-        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('server-manager.domain.index')]);
+        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => route('domain.index')]);
     }
 
     public function destroy($id)
@@ -286,7 +286,7 @@ class DomainController extends AccountBaseController
         $domain = ServerDomain::where('company_id', company()->id)->findOrFail($id);
         $domain->delete();
 
-        return Reply::successWithData('Domain deleted successfully', ['redirectUrl' => route('server-manager.domain.index')]);
+        return Reply::successWithData('Domain deleted successfully', ['redirectUrl' => route('domain.index')]);
     }
 
     public function applyQuickAction(Request $request)

@@ -6,7 +6,7 @@
                 <span class="badge badge-primary">{{ $hosting->domains->count() }}</span>
             </h3>
             <div class="card-tools">
-                <a href="{{ route('server-manager.domain.create') }}" class="btn btn-primary btn-sm">
+                <a href="{{ route('domain.create') }}" class="btn btn-primary btn-sm">
                     <i class="fas fa-plus"></i> @lang('servermanager::app.domain.addDomain')
                 </a>
             </div>
@@ -35,7 +35,7 @@
                                 <td>
 
                                         {{ $domain->expiry_date->timezone(company()->timezone)->translatedFormat(company()->date_format) }}
-                                        
+
                                 </td>
                                 <td>
                                     @switch($domain->status)
@@ -63,10 +63,10 @@
                                                 <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                                                     aria-labelledby="dropdownMenuLink" tabindex="0">
 
-                                                    <a class="dropdown-item" href="{{ route('server-manager.domain.show', $domain->id) }}">
+                                                    <a class="dropdown-item" href="{{ route('domain.show', $domain->id) }}">
                                                         <i class="mr-2 fas fa-eye"></i>@lang('app.view')
                                                     </a>
-                                                    <a class="dropdown-item" href="{{ route('server-manager.domain.edit', $domain->id) }}">
+                                                    <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}">
                                                         <i class="mr-2 fas fa-edit"></i>@lang('app.edit')
                                                     </a>
                                                     <a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="{{ $domain->id }}">

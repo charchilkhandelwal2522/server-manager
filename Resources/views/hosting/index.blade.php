@@ -143,7 +143,7 @@
         <div class="d-flex justify-content-between action-bar">
             <div id="table-actions" class="flex-grow-1 align-items-center">
                 @if ($addHostingPermission == 'all' || $addHostingPermission == 'added')
-                    <x-forms.link-primary :link="route('server-manager.hosting.create')" class="mr-3 openRightModal" icon="plus">
+                    <x-forms.link-primary :link="route('hosting.create')" class="mr-3 openRightModal" icon="plus">
                         @lang('servermanager::app.hosting.addHosting')
                     </x-forms.link-primary>
                 @endif
@@ -363,7 +363,7 @@
                 buttonsStyling: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    var url = "{{ route('server-manager.hosting.destroy', ':id') }}";
+                    var url = "{{ route('hosting.destroy', ':id') }}";
                     url = url.replace(':id', id);
                     var token = "{{ csrf_token() }}";
                     $.easyAjax({

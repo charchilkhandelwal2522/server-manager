@@ -14,7 +14,7 @@
                         <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                             aria-labelledby="dropdownMenuLink" tabindex="0">
 
-                            <a class="dropdown-item" href="{{ route('server-manager.hosting.edit', $hosting->id) }}">
+                            <a class="dropdown-item" href="{{ route('hosting.edit', $hosting->id) }}">
                                 <i class="mr-2 fas fa-edit"></i>@lang('app.edit')
                             </a>
                             {{-- <a class="dropdown-item" href="#" onclick="showRenewalModal()">

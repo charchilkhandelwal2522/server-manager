@@ -17,7 +17,7 @@
 
                                 <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                                     aria-labelledby="dropdownMenuLink" tabindex="0">
-                                    <a class="dropdown-item" href="{{ route('server-manager.domain.edit', $domain->id) }}"
+                                    <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}"
                                         ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
                                     <a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="{{ $domain->id }}">
                                                 <i class="mr-2 fa fa-trash"></i>
@@ -237,7 +237,7 @@
                 buttonsStyling: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    var url = "{{ route('server-manager.domain.destroy', ':id') }}";
+                    var url = "{{ route('domain.destroy', ':id') }}";
                     url = url.replace(':id', id);
                     var token = "{{ csrf_token() }}";
                     $.easyAjax({

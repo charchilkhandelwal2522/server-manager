@@ -40,7 +40,7 @@ class ProviderDataTable extends BaseDataTable
         });
 
         $datatables->editColumn('name', function ($row) {
-            return '<a href="' . route('server-manager.provider.show', $row->id) . '" class="text-darkest-grey">' . $row->name . '</a>';
+            return '<a href="' . route('provider.show', $row->id) . '" class="text-darkest-grey">' . $row->name . '</a>';
         });
 
         $datatables->editColumn('url', function ($row) {
@@ -75,7 +75,7 @@ class ProviderDataTable extends BaseDataTable
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink-' . $row->id . '" tabindex="0">';
 
-            $action .= '<a href="' . route('server-manager.provider.show', $row->id) . '" class="openRightModal dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
+            $action .= '<a href="' . route('provider.show', $row->id) . '" class="openRightModal dropdown-item"><i class="mr-2 fa fa-eye"></i>' . __('app.view') . '</a>';
 
             if (
                 $this->editProviderPermission == 'all'
@@ -83,7 +83,7 @@ class ProviderDataTable extends BaseDataTable
                 || ($this->editProviderPermission == 'owned' && user()->id == $row->assigned_to)
                 || ($this->editProviderPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
-                $action .= '<a class="dropdown-item openRightModal" href="' . route('server-manager.provider.edit', $row->id) . '">
+                $action .= '<a class="dropdown-item openRightModal" href="' . route('provider.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
                         ' . trans('app.edit') . '
                     </a>';

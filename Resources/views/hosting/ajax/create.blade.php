@@ -318,7 +318,7 @@
                 <x-form-actions>
                     <x-forms.button-primary id="save-hosting-form" class="mr-3" icon="check">@lang('app.save')
                     </x-forms.button-primary>
-                    <x-forms.button-cancel :link="route('server-manager.hosting.index')" class="border-0">@lang('app.cancel')
+                    <x-forms.button-cancel :link="route('hosting.index')" class="border-0">@lang('app.cancel')
                     </x-forms.button-cancel>
                 </x-form-actions>
             </div>
@@ -346,13 +346,13 @@
         });
 
         $('#hosting-provider-setting-add').click(function() {
-            const url = "{{ route('server-manager.provider.create') }}?model=true";
+            const url = "{{ route('provider.create') }}?model=true";
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
             $.ajaxModal(MODAL_LG, url);
         });
 
         $('#save-hosting-form').click(function() {
-            const url = "{{ route('server-manager.hosting.store') }}";
+            const url = "{{ route('hosting.store') }}";
 
             $.easyAjax({
                 url: url,
@@ -487,7 +487,7 @@
             saveBtn.prop('disabled', true);
 
             $.ajax({
-                url: "{{ route('server-manager.provider.store') }}",
+                url: "{{ route('provider.store') }}",
                 type: 'POST',
                 data: formData,
                 headers: {

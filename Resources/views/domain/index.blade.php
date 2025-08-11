@@ -160,7 +160,7 @@
         <div class="d-flex justify-content-between action-bar">
             <div id="table-actions" class="flex-grow-1 align-items-center">
                 @if ($addDomainPermission == 'all' || $addDomainPermission == 'added')
-                    <x-forms.link-primary :link="route('server-manager.domain.create')" class="mr-3 openRightModal" icon="plus">
+                    <x-forms.link-primary :link="route('domain.create')" class="mr-3 openRightModal" icon="plus">
                         @lang('servermanager::app.domain.addDomain')
                     </x-forms.link-primary>
                 @endif
@@ -480,7 +480,7 @@
                     buttonsStyling: false
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        var url = "{{ route('server-manager.domain.destroy', ':id') }}";
+                        var url = "{{ route('domain.destroy', ':id') }}";
                         url = url.replace(':id', id);
                         var token = "{{ csrf_token() }}";
                         $.easyAjax({
