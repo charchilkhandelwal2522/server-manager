@@ -35,7 +35,7 @@ class ProviderController extends AccountBaseController
     public function index(ProviderDataTable $dataTable)
     {
         $viewPermission = user()->permission('view_provider');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $companyId = company()->id;
 
@@ -53,7 +53,7 @@ class ProviderController extends AccountBaseController
     public function create()
     {
         $addPermission = user()->permission('add_provider');
-        abort_403(!in_array($addPermission, ['all', 'added']));
+        abort_403(!in_array($addPermission, ['all']));
 
         $this->pageTitle = __('servermanager::app.provider.addProvider');
 
@@ -81,7 +81,7 @@ class ProviderController extends AccountBaseController
     public function store(StoreProviderRequest $request)
     {
         $addPermission = user()->permission('add_provider');
-        abort_403(!in_array($addPermission, ['all', 'added']));
+        abort_403(!in_array($addPermission, ['all']));
 
         $provider = ServerProvider::create([
             'company_id' => company()->id,
@@ -98,7 +98,7 @@ class ProviderController extends AccountBaseController
     public function show($id)
     {
         $viewPermission = user()->permission('view_provider');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $provider = ServerProvider::where('company_id', company()->id)
             ->with(['createdBy', 'updatedBy'])
@@ -128,7 +128,7 @@ class ProviderController extends AccountBaseController
     public function edit($id)
     {
         $editPermission = user()->permission('edit_provider');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
 
         $this->pageTitle = __('servermanager::app.provider.editProvider');
 
@@ -151,7 +151,7 @@ class ProviderController extends AccountBaseController
     public function update(UpdateProviderRequest $request, $id)
     {
         $editPermission = user()->permission('edit_provider');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
 
         $provider = ServerProvider::where('company_id', company()->id)->findOrFail($id);
 
@@ -171,7 +171,7 @@ class ProviderController extends AccountBaseController
     public function destroy($id)
     {
         $deletePermission = user()->permission('delete_provider');
-        abort_403(!in_array($deletePermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($deletePermission, ['all', 'added']));
 
         $provider = ServerProvider::where('company_id', company()->id)->findOrFail($id);
         $provider->delete();

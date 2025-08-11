@@ -12,7 +12,7 @@ class SeedServerTypesCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'servermanager:seed-server-types {--company-id= : Specific company ID to seed server types for}';
+    protected $signature = 'servermanager:seed-server-types';
 
     /**
      * The console command description.
@@ -31,14 +31,8 @@ class SeedServerTypesCommand extends Command
         try {
             $seeder = new ServerTypeSeeder();
 
-            if ($this->option('company-id')) {
-                $companyId = $this->option('company-id');
-                $this->info("Seeding server types for company ID: {$companyId}");
-                $seeder->seedServerTypesForCompany($companyId);
-            } else {
-                $this->info('Seeding server types for all companies...');
-                $seeder->run();
-            }
+            $this->info('Seeding server types for all companies...');
+            $seeder->run();
 
             $this->info('Server types seeded successfully!');
             $this->info('Server types include:');

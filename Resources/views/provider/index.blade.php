@@ -127,7 +127,7 @@
         <!-- Add Provider Export Buttons -->
         <div class="d-flex justify-content-between action-bar">
             <div id="table-actions" class="flex-grow-1 align-items-center">
-                @if ($addProviderPermission == 'all' || $addProviderPermission == 'added')
+                @if ($addProviderPermission == 'all')
                     <x-forms.link-primary :link="route('provider.create')" class="mr-3 openRightModal" icon="plus">
                         @lang('servermanager::app.provider.addProvider')
                     </x-forms.link-primary>

@@ -4,6 +4,10 @@
         <span aria-hidden="true">&times;</span>
     </button>
 </div> --}}
+<?php
+$editProviderPermission = user()->permission('edit_provider');
+$deleteProviderPermission = user()->permission('delete_provider');
+?>
 <div id="task-detail-section">
     {{-- <h3 class="heading-h1 mb-3">@lang('servermanager::app.provider.viewProvider')</h3> --}}
     <div class="row">
@@ -23,12 +27,16 @@
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                                     aria-labelledby="dropdownMenuLink" tabindex="0">
+                                    @if ($editProviderPermission == 'all' || ($editProviderPermission == 'added' && $provider->created_by == user()->id))
                                     <a class="dropdown-item" href="{{ route('provider.edit', $provider->id) }}"
                                         ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
+                                    @endif
+                                    @if ($deleteProviderPermission == 'all' || ($deleteProviderPermission == 'added' && $provider->created_by == user()->id))
                                     <a class="dropdown-item delete-provider" href="javascript:;" data-provider-id="{{ $provider->id }}">
                                                 <i class="mr-2 fa fa-trash"></i>
                                                 @lang('app.delete')
                                             </a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -65,59 +73,11 @@
                             {{ $provider->description }}
                         </p>
                     </div>
-                    {{-- <div class="col-12 px-0 pb-3 d-lg-flex d-md-flex d-block">
-                        <p class="mb-0 text-lightest f-14 w-30 ">{{ __('server-manager.app.createdBy') }}</p>
-                        <p class="mb-0 text-dark-grey f-14 text-wrap text-darkest-grey">
-                            {{ $provider->createdBy ? $provider->createdBy->name : __('app.na') }}
-                        </p>
-                    </div>
-                    <div class="col-12 px-0 pb-3 d-lg-flex d-md-flex d-block">
-                        <p class="mb-0 text-lightest f-14 w-30 ">{{ __('app.createdOn') }}</p>
-                        <p class="mb-0 text-dark-grey f-14 text-wrap text-darkest-grey">
-                            {{ $provider->created_at ? $provider->created_at->format($global->date_format) : __('app.na') }}
-                        </p>
-                    </div> --}}
-
-                    {{-- @if($provider->updatedBy)
-                        <div class="col-lg-6">
-                            <div class="form-group my-3">
-                                <label class="f-14 text-dark-grey mb-12 text-capitalize">@lang('app.updatedBy')</label>
-                                <p class="mb-0 f-21 text-capitalize font-weight-bold text-dark-grey">
-                                    {{ $provider->updatedBy->name }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="form-group my-3">
-                                <label class="f-14 text-dark-grey mb-12 text-capitalize">@lang('app.updatedOn')</label>
-                                <p class="mb-0 f-21 text-capitalize font-weight-bold text-dark-grey">
-                                    {{ $provider->updated_at ? $provider->updated_at->format($global->date_format) : __('app.na') }}
-                                </p>
-                            </div>
-                        </div>
-                    @endif --}}
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-{{-- <div class="modal-footer">
-    @if($editPermission == 'all' || $editPermission == 'added' || $editPermission == 'owned' || $editPermission == 'both')
-        <x-forms.button-primary class="mr-3 edit-table-row" data-provider-id="{{ $provider->id }}" icon="edit">
-            @lang('app.edit')
-        </x-forms.button-primary>
-    @endif
-
-    {{-- @if($deletePermission == 'all' || $deletePermission == 'added' || $deletePermission == 'owned' || $deletePermission == 'both')
-        <x-forms.button-danger class="delete-table-row" data-provider-id="{{ $provider->id }}" icon="trash">
-            @lang('app.delete')
-        </x-forms.button-danger>
-    @endif --}}
-
-    {{-- <x-forms.button-cancel data-dismiss="modal" class="border-0 ml-3">@lang('app.close')</x-forms.button-cancel>
-</div> --}}
 
 <script>
     $('.edit-table-row').click(function() {

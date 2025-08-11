@@ -80,8 +80,6 @@ class ProviderDataTable extends BaseDataTable
             if (
                 $this->editProviderPermission == 'all'
                 || ($this->editProviderPermission == 'added' && user()->id == $row->created_by)
-                || ($this->editProviderPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->editProviderPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item openRightModal" href="' . route('provider.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
@@ -92,8 +90,6 @@ class ProviderDataTable extends BaseDataTable
             if (
                 $this->deleteProviderPermission == 'all'
                 || ($this->deleteProviderPermission == 'added' && user()->id == $row->created_by)
-                || ($this->deleteProviderPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->deleteProviderPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item delete-table-row delete-provider" href="javascript:;" data-provider-id="' . $row->id . '">
                         <i class="mr-2 fa fa-trash"></i>
@@ -169,6 +165,10 @@ class ProviderDataTable extends BaseDataTable
                     }
                 }
             );
+        }
+
+        if($this->viewProviderPermission == 'added') {
+            $providers->where('created_by', user()->id);
         }
 
         $providers->orderBy('id', 'desc');

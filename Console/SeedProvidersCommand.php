@@ -12,7 +12,7 @@ class SeedProvidersCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'servermanager:seed-providers {--company-id= : Specific company ID to seed providers for}';
+    protected $signature = 'servermanager:seed-providers';
 
     /**
      * The console command description.
@@ -31,14 +31,8 @@ class SeedProvidersCommand extends Command
         try {
             $seeder = new ServerProviderSeeder();
 
-            if ($this->option('company-id')) {
-                $companyId = $this->option('company-id');
-                $this->info("Seeding providers for company ID: {$companyId}");
-                $seeder->seedProvidersForCompany($companyId);
-            } else {
-                $this->info('Seeding providers for all companies...');
-                $seeder->run();
-            }
+            $this->info('Seeding providers for all companies...');
+            $seeder->run();
 
             $this->info('Server providers seeded successfully!');
             $this->info('Providers include:');

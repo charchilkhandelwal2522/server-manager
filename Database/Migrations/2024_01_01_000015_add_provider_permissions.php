@@ -30,25 +30,25 @@ return new class extends Migration
             [
                 'name' => 'view_provider',
                 'display_name' => 'View Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
             [
                 'name' => 'add_provider',
                 'display_name' => 'Add Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
+                'allowed_permissions' => json_encode(['all' => 4, 'none' => 5]),
                 'is_custom' => 1,
             ],
             [
                 'name' => 'edit_provider',
                 'display_name' => 'Edit Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
             [
                 'name' => 'delete_provider',
                 'display_name' => 'Delete Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
             [
