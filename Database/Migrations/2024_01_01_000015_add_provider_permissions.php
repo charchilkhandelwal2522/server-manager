@@ -51,12 +51,12 @@ return new class extends Migration
                 'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
-            [
-                'name' => 'export_provider',
-                'display_name' => 'Export Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'none' => 5]),
-                'is_custom' => 1,
-            ],
+            // [
+            //     'name' => 'export_provider',
+            //     'display_name' => 'Export Provider',
+            //     'allowed_permissions' => json_encode(['all' => 4, 'none' => 5]),
+            //     'is_custom' => 1,
+            // ],
         ];
 
         // Create or update permissions
