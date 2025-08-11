@@ -1,3 +1,8 @@
+<?php
+
+$editDomainPermission = user()->permission('edit_domain');
+$deleteDomainPermission = user()->permission('delete_domain');
+?>
 @if($hosting->domains && $hosting->domains->count() > 0)
     <div class="card bg-white border-0 b-shadow-4 mt-3">
         <div class="card-header bg-white border-bottom-grey justify-content-between p-20 d-flex align-items-center">
@@ -63,15 +68,21 @@
                                                 <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                                                     aria-labelledby="dropdownMenuLink" tabindex="0">
 
+                                                    @if ($editDomainPermission == 'all' || ($editDomainPermission == 'added' && $domain->created_by == user()->id))
                                                     <a class="dropdown-item" href="{{ route('domain.show', $domain->id) }}">
                                                         <i class="mr-2 fas fa-eye"></i>@lang('app.view')
                                                     </a>
+                                                    @endif
+                                                    @if ($deleteDomainPermission == 'all' || ($deleteDomainPermission == 'added' && $domain->created_by == user()->id))
                                                     <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}">
                                                         <i class="mr-2 fas fa-edit"></i>@lang('app.edit')
                                                     </a>
+                                                    @endif
+                                                    @if ($deleteDomainPermission == 'all' || ($deleteDomainPermission == 'added' && $domain->created_by == user()->id))
                                                     <a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="{{ $domain->id }}">
                                                         <i class="mr-2 fa fa-trash"></i>@lang('app.delete')
-                                                    </a>
+                                                        </a>
+                                                    @endif
                                                 </div>
                                         </div>
                                     </div>

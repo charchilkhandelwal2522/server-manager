@@ -40,7 +40,7 @@ class DomainController extends AccountBaseController
     public function index(DomainDataTable $dataTable)
     {
         $viewPermission = user()->permission('view_domain');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $companyId = company()->id;
 
@@ -68,8 +68,9 @@ class DomainController extends AccountBaseController
     public function create()
     {
         $addPermission = user()->permission('add_domain');
-        abort_403(!in_array($addPermission, ['all', 'added']));
+        abort_403(!in_array($addPermission, ['all']));
 
+        $viewProviderPermission = user()->permission('view_provider');
         $this->pageTitle = __('servermanager::app.domain.addDomain');
 
         $this->users = User::where('company_id', company()->id)
@@ -90,11 +91,20 @@ class DomainController extends AccountBaseController
             ->orderBy('company_name')
             ->get();
 
-        $this->providers = ServerProvider::where('company_id', company()->id)
-            ->where('status', 'active')
-            ->whereIn('type', ['domain', 'both'])
-            ->orderBy('name')
-            ->get();
+        if ($viewProviderPermission == 'none') {
+            $this->providers = collect([]);
+        } else {
+            $this->providers = ServerProvider::where('company_id', company()->id)
+                ->where('status', 'active')
+                ->whereIn('type', ['domain', 'both'])
+                ->orderBy('name');
+
+            if ($viewProviderPermission == 'added') {
+                $this->providers = $this->providers->where('created_by', user()->id);
+            }
+
+            $this->providers = $this->providers->get();
+        }
 
         $this->data['pageTitle'] = $this->pageTitle;
 
@@ -112,7 +122,7 @@ class DomainController extends AccountBaseController
     public function store(StoreDomainRequest $request)
     {
         $addPermission = user()->permission('add_domain');
-        abort_403(!in_array($addPermission, ['all', 'added']));
+        abort_403(!in_array($addPermission, ['all']));
 
         ServerDomain::create([
             'company_id' => company()->id,
@@ -154,7 +164,7 @@ class DomainController extends AccountBaseController
     public function show($id)
     {
         $viewPermission = user()->permission('view_domain');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $domain = ServerDomain::where('company_id', company()->id)
             ->with(['assignedTo', 'createdBy', 'hosting', 'project', 'client.user'])
@@ -184,7 +194,9 @@ class DomainController extends AccountBaseController
     public function edit($id)
     {
         $editPermission = user()->permission('edit_domain');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
+
+        $viewProviderPermission = user()->permission('view_provider');
 
         $this->pageTitle = __('servermanager::app.domain.editDomain');
 
@@ -208,11 +220,20 @@ class DomainController extends AccountBaseController
             ->orderBy('company_name')
             ->get();
 
-        $this->providers = ServerProvider::where('company_id', company()->id)
-            ->where('status', 'active')
-            ->whereIn('type', ['domain', 'both'])
-            ->orderBy('name')
-            ->get();
+        if ($viewProviderPermission == 'none') {
+            $this->providers = collect([]);
+        } else {
+            $this->providers = ServerProvider::where('company_id', company()->id)
+                ->where('status', 'active')
+                ->whereIn('type', ['domain', 'both'])
+                ->orderBy('name');
+
+            if ($viewProviderPermission == 'added') {
+                $this->providers = $this->providers->where('created_by', user()->id);
+            }
+
+            $this->providers = $this->providers->get();
+        }
 
         $this->data['pageTitle'] = $this->pageTitle;
 
@@ -230,7 +251,7 @@ class DomainController extends AccountBaseController
     public function update(UpdateDomainRequest $request, $id)
     {
         $editPermission = user()->permission('edit_domain');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
 
         $domain = ServerDomain::where('company_id', company()->id)->findOrFail($id);
 
@@ -281,7 +302,7 @@ class DomainController extends AccountBaseController
     public function destroy($id)
     {
         $deletePermission = user()->permission('delete_domain');
-        abort_403(!in_array($deletePermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($deletePermission, ['all', 'added']));
 
         $domain = ServerDomain::where('company_id', company()->id)->findOrFail($id);
         $domain->delete();

@@ -1,3 +1,7 @@
+<?php
+$editDomainPermission = user()->permission('edit_domain');
+$deleteDomainPermission = user()->permission('delete_domain');
+?>
 <div class="row mt-4">
     <div class="col-8">
         <div class="col-lg-12 col-md-12 mb-4 mb-lg-4">
@@ -17,12 +21,16 @@
 
                                 <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                                     aria-labelledby="dropdownMenuLink" tabindex="0">
-                                    <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}"
-                                        ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
+                                    @if ($editDomainPermission == 'all' || ($editDomainPermission == 'added' && $domain->created_by == user()->id))
+                                        <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}"
+                                            ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
+                                    @endif
+                                    @if ($deleteDomainPermission == 'all' || ($deleteDomainPermission == 'added' && $domain->created_by == user()->id))
                                     <a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="{{ $domain->id }}">
                                                 <i class="mr-2 fa fa-trash"></i>
                                                 @lang('app.delete')
                                             </a>
+                                    @endif
                                 </div>
                             </div>
                         </div>

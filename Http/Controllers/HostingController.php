@@ -44,7 +44,7 @@ class HostingController extends AccountBaseController
     public function index(HostingDataTable $dataTable)
     {
         $viewPermission = user()->permission('view_hosting');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $this->users = User::where('company_id', company()->id)
             ->where('status', 'active')
@@ -70,7 +70,9 @@ class HostingController extends AccountBaseController
     public function create()
     {
         $addPermission = user()->permission('add_hosting');
-        abort_403(!in_array($addPermission, ['all', 'added']));
+        abort_403(!in_array($addPermission, ['all']));
+
+        $viewProviderPermission = user()->permission('view_provider');
 
         $this->pageTitle = __('servermanager::app.hosting.addHosting');
 
@@ -88,11 +90,20 @@ class HostingController extends AccountBaseController
             ->orderBy('company_name')
             ->get();
 
-        $this->providers = ServerProvider::where('company_id', company()->id)
-            ->where('status', 'active')
-            ->whereIn('type', ['hosting', 'both'])
-            ->orderBy('name')
-            ->get();
+        if ($viewProviderPermission == 'none') {
+            $this->providers = collect([]);
+        } else {
+            $this->providers = ServerProvider::where('company_id', company()->id)
+                ->where('status', 'active')
+                ->whereIn('type', ['hosting', 'both'])
+                ->orderBy('name');
+
+            if ($viewProviderPermission == 'added') {
+                $this->providers = $this->providers->where('created_by', user()->id);
+            }
+
+            $this->providers = $this->providers->get();
+        }
 
         $this->serverTypes = ServerType::where('company_id', company()->id)
             ->where('status', 'active')
@@ -156,7 +167,7 @@ class HostingController extends AccountBaseController
     public function show($id)
     {
         $viewPermission = user()->permission('view_hosting');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $hosting = ServerHosting::where('company_id', company()->id)
             ->with(['assignedTo', 'createdBy', 'domains', 'project', 'client.user', 'clientDetails'])
@@ -179,7 +190,9 @@ class HostingController extends AccountBaseController
     public function edit($id)
     {
         $editPermission = user()->permission('edit_hosting');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
+
+        $viewProviderPermission = user()->permission('view_provider');
 
         $this->pageTitle = __('servermanager::app.hosting.editHosting');
 
@@ -198,11 +211,20 @@ class HostingController extends AccountBaseController
             ->orderBy('company_name')
             ->get();
 
-        $this->providers = ServerProvider::where('company_id', company()->id)
-            ->where('status', 'active')
-            ->whereIn('type', ['hosting', 'both'])
-            ->orderBy('name')
-            ->get();
+        if ($viewProviderPermission == 'none') {
+            $this->providers = collect([]);
+        } else {
+            $this->providers = ServerProvider::where('company_id', company()->id)
+                ->where('status', 'active')
+                ->whereIn('type', ['hosting', 'both'])
+                ->orderBy('name');
+
+            if ($viewProviderPermission == 'added') {
+                $this->providers = $this->providers->where('created_by', user()->id);
+            }
+
+            $this->providers = $this->providers->get();
+        }
 
         $this->serverTypes = ServerType::where('company_id', company()->id)
             ->where('status', 'active')
@@ -225,7 +247,7 @@ class HostingController extends AccountBaseController
     public function update(UpdateHostingRequest $request, $id)
     {
         $editPermission = user()->permission('edit_hosting');
-        abort_403(!in_array($editPermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($editPermission, ['all', 'added']));
 
         $hosting = ServerHosting::where('company_id', company()->id)->findOrFail($id);
 
@@ -277,7 +299,7 @@ class HostingController extends AccountBaseController
     public function destroy($id)
     {
         $deletePermission = user()->permission('delete_hosting');
-        abort_403(!in_array($deletePermission, ['all', 'added', 'owned', 'both']));
+        abort_403(!in_array($deletePermission, ['all', 'added']));
 
         $hosting = ServerHosting::where('company_id', company()->id)->findOrFail($id);
         $hosting->delete();

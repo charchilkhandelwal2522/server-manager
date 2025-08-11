@@ -86,8 +86,6 @@ class DomainDataTable extends BaseDataTable
             if (
                 $this->editDomainPermission == 'all'
                 || ($this->editDomainPermission == 'added' && user()->id == $row->created_by)
-                || ($this->editDomainPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->editDomainPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item openRightModal" href="' . route('domain.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
@@ -98,8 +96,6 @@ class DomainDataTable extends BaseDataTable
             if (
                 $this->deleteDomainPermission == 'all'
                 || ($this->deleteDomainPermission == 'added' && user()->id == $row->created_by)
-                || ($this->deleteDomainPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->deleteDomainPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="' . $row->id . '">
                         <i class="mr-2 fa fa-trash"></i>
@@ -183,6 +179,10 @@ class DomainDataTable extends BaseDataTable
                     }
                 }
             );
+        }
+
+        if($this->viewDomainPermission == 'added') {
+            $domains->where('created_by', user()->id);
         }
 
         if (!request()->has('order')) {

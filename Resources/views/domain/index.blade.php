@@ -159,7 +159,7 @@
         <!-- Add Task Export Buttons -->
         <div class="d-flex justify-content-between action-bar">
             <div id="table-actions" class="flex-grow-1 align-items-center">
-                @if ($addDomainPermission == 'all' || $addDomainPermission == 'added')
+                @if ($addDomainPermission == 'all')
                     <x-forms.link-primary :link="route('domain.create')" class="mr-3 openRightModal" icon="plus">
                         @lang('servermanager::app.domain.addDomain')
                     </x-forms.link-primary>

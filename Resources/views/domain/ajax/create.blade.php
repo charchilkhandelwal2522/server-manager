@@ -1,5 +1,5 @@
 @php
-    $addDomainPermission = user()->permission('add_domain');
+    $addProviderPermission = user()->permission('add_provider');
 @endphp
 
 <div class="row">
@@ -31,12 +31,12 @@
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}">{{ $provider->name }}</option>
                                             @endforeach
                                         </select>
-                                        {{-- @if ($addDesignationPermission == 'all') --}}
+                                        @if ($addProviderPermission == 'all')
                                         <x-slot name="append">
                                             <button id="domain-provider-setting-add" type="button"
                                                 class="btn btn-outline-secondary border-grey">@lang('app.add')</button>
                                         </x-slot>
-                                    {{-- @endif --}}
+                                        @endif
                                     </x-forms.input-group>
                                 </div>
                             </div>

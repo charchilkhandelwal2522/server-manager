@@ -82,8 +82,6 @@ class HostingDataTable extends BaseDataTable
             if (
                 $this->editHostingPermission == 'all'
                 || ($this->editHostingPermission == 'added' && user()->id == $row->created_by)
-                || ($this->editHostingPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->editHostingPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item openRightModal" href="' . route('hosting.edit', $row->id) . '">
                         <i class="mr-2 fa fa-edit"></i>
@@ -94,8 +92,6 @@ class HostingDataTable extends BaseDataTable
             if (
                 $this->deleteHostingPermission == 'all'
                 || ($this->deleteHostingPermission == 'added' && user()->id == $row->created_by)
-                || ($this->deleteHostingPermission == 'owned' && user()->id == $row->assigned_to)
-                || ($this->deleteHostingPermission == 'both' && (user()->id == $row->created_by || user()->id == $row->assigned_to))
             ) {
                 $action .= '<a class="dropdown-item delete-hosting" href="javascript:;" data-hosting-id="' . $row->id . '">
                         <i class="mr-2 fa fa-trash"></i>
@@ -178,6 +174,10 @@ class HostingDataTable extends BaseDataTable
                     }
                 }
             );
+        }
+
+        if($this->viewHostingPermission == 'added') {
+            $hostings->where('created_by', user()->id);
         }
 
         // Ensure default ordering if not set by DataTables

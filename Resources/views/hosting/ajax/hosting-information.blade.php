@@ -1,3 +1,7 @@
+<?php
+$editHostingPermission = user()->permission('edit_hosting');
+$deleteHostingPermission = user()->permission('delete_hosting');
+?>
 <div class="card bg-white border-0 b-shadow-4">
     <div class="card-header bg-white  border-bottom-grey  justify-content-between p-20">
         <div class="row">
@@ -14,28 +18,16 @@
                         <div class="dropdown-menu dropdown-menu-right border-grey rounded b-shadow-4 p-0"
                             aria-labelledby="dropdownMenuLink" tabindex="0">
 
+                            @if ($editHostingPermission == 'all' || ($editHostingPermission == 'added' && $hosting->created_by == user()->id))
                             <a class="dropdown-item" href="{{ route('hosting.edit', $hosting->id) }}">
                                 <i class="mr-2 fas fa-edit"></i>@lang('app.edit')
                             </a>
-                            {{-- <a class="dropdown-item" href="#" onclick="showRenewalModal()">
-                                <i class="mr-2 fas fa-calendar-plus"></i> Renew Hosting
-                            </a>
-                            <a class="dropdown-item" href="#" onclick="showSuspensionModal()">
-                                <i class="mr-2 fas fa-pause"></i> Suspend Hosting
-                            </a>
-                            <a class="dropdown-item" href="#" onclick="downloadBackup()">
-                                <i class="mr-2 fas fa-download"></i> Download Backup
-                            </a>
-                            <a class="dropdown-item" href="#" onclick="checkServerStatus()">
-                                <i class="mr-2 fas fa-heartbeat"></i> Check Server Status
-                            </a>
-                            <a class="dropdown-item" href="#" onclick="showLogs()">
-                                <i class="mr-2 fas fa-file-alt"></i> View All Logs
-                            </a> --}}
-                            {{-- <div class="dropdown-divider"></div> --}}
+                            @endif
+                            @if ($deleteHostingPermission == 'all' || ($deleteHostingPermission == 'added' && $hosting->created_by == user()->id))
                             <a class="dropdown-item delete-hosting" href="javascript:;" data-id="{{ $hosting->id }}" data-action="delete">
                                 <i class="mr-2 fas fa-trash"></i>@lang('app.delete')
                             </a>
+                            @endif
                         </div>
                 </div>
             </div>

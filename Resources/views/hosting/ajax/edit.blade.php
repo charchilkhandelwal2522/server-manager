@@ -1,5 +1,5 @@
 @php
-    $editHostingPermission = user()->permission('edit_hosting');
+    $addProviderPermission = user()->permission('add_provider');
 @endphp
 
 <div class="row">
@@ -38,10 +38,12 @@
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}" {{ $hosting->hosting_provider == $provider->id ? 'selected' : '' }}>{{ $provider->name }}</option>
                                             @endforeach
                                         </select>
+                                        @if ($addProviderPermission == 'all')
                                         <x-slot name="append">
                                             <button id="hosting-provider-setting-add" type="button"
                                                 class="btn btn-outline-secondary border-grey">@lang('app.add')</button>
                                         </x-slot>
+                                        @endif
                                     </x-forms.input-group>
                                 </div>
                             </div>
