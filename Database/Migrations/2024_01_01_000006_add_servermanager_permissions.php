@@ -74,18 +74,18 @@ return new class extends Migration
                 'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
-            [
-                'name' => 'view_server_statistics',
-                'display_name' => 'View Server Statistics',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
-                'is_custom' => 1,
-            ],
-            [
-                'name' => 'view_server_activities',
-                'display_name' => 'View Server Activities',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
-                'is_custom' => 1,
-            ],
+            // [
+            //     'name' => 'view_server_statistics',
+            //     'display_name' => 'View Server Statistics',
+            //     'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+            //     'is_custom' => 1,
+            // ],
+            // [
+            //     'name' => 'view_server_activities',
+            //     'display_name' => 'View Server Activities',
+            //     'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+            //     'is_custom' => 1,
+            // ],
         ];
 
         // Create or update permissions
