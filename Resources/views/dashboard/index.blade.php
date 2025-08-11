@@ -58,47 +58,59 @@
     <div class="content-wrapper">
         <div class="row row-cols-lg-4 my-3">
 
-            <div class="col mb-4">
-                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.totalHostings')"
-                                    value="{{ $totalHostings }}" icon="server" widgetId="totalHostings"/>
-                </a>
-            </div>
+            @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('hosting.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.totalHostings')"
+                                        value="{{ $totalHostings }}" icon="server" widgetId="totalHostings"/>
+                    </a>
+                </div>
+            @endif
 
-            <div class="col mb-4">
-                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.activeHostings')"
-                                    value="{{ $activeHostings }}" icon="check-circle" widgetId="activeHostings"/>
-                </a>
-            </div>
+            @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('hosting.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.activeHostings')"
+                                        value="{{ $activeHostings }}" icon="check-circle" widgetId="activeHostings"/>
+                    </a>
+                </div>
+            @endif
 
-            <div class="col mb-4">
-                <a href="{{ route('domain.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.totalDomains')"
-                                    value="{{ $totalDomains }}" icon="globe" widgetId="totalDomains"/>
-                </a>
-            </div>
+            @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('domain.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.totalDomains')"
+                                        value="{{ $totalDomains }}" icon="globe" widgetId="totalDomains"/>
+                    </a>
+                </div>
+            @endif
 
-            <div class="col mb-4">
-                <a href="{{ route('domain.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.activeDomains')"
-                                    value="{{ $activeDomains }}" icon="link" widgetId="activeDomains"/>
-                </a>
-            </div>
+            @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('domain.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.activeDomains')"
+                                        value="{{ $activeDomains }}" icon="link" widgetId="activeDomains"/>
+                    </a>
+                </div>
+            @endif
 
-            <div class="col mb-4">
-                <a href="{{ route('hosting.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.expiringHostings')"
-                                    value="{{ $expiringHostings }}" icon="exclamation-triangle" widgetId="expiringHostings" :info="__('servermanager::app.dashboard.next30Days')"/>
-                </a>
-            </div>
+            @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('hosting.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.expiringHostings')"
+                                        value="{{ $expiringHostings }}" icon="exclamation-triangle" widgetId="expiringHostings" :info="__('servermanager::app.dashboard.next30Days')"/>
+                    </a>
+                </div>
+            @endif
 
-            <div class="col mb-4">
-                <a href="{{ route('domain.index') }}" class="widget-filter-status">
-                    <x-cards.widget :title="__('servermanager::app.dashboard.expiringDomains')"
-                                    value="{{ $expiringDomains }}" icon="exclamation-triangle" widgetId="expiringDomains" :info="__('servermanager::app.dashboard.next30Days')"/>
-                </a>
-            </div>
+            @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
+                <div class="col mb-4">
+                    <a href="{{ route('domain.index') }}" class="widget-filter-status">
+                        <x-cards.widget :title="__('servermanager::app.dashboard.expiringDomains')"
+                                        value="{{ $expiringDomains }}" icon="exclamation-triangle" widgetId="expiringDomains" :info="__('servermanager::app.dashboard.next30Days')"/>
+                    </a>
+                </div>
+            @endif
 
         </div>
 
@@ -124,6 +136,7 @@
         <!-- QUICK ACTIONS END -->
 
         <!-- EXPIRING ITEMS START -->
+        @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
         <div class="row">
             <div class="col-sm-12 col-lg-6 mt-3">
                 <x-cards.data :title="__('servermanager::app.dashboard.expiringHostingsTitle')" :value="__('servermanager::app.dashboard.next30Days')">
@@ -165,7 +178,9 @@
                     @endif
                 </x-cards.data>
             </div>
+            @endif
 
+            @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
             <div class="col-sm-12 col-lg-6 mt-3">
                 <x-cards.data :title="__('servermanager::app.dashboard.expiringDomainsTitle')" :value="__('servermanager::app.dashboard.next30Days')">
                     @if($expiringDomainsList->count() > 0)
@@ -206,6 +221,7 @@
                     @endif
                 </x-cards.data>
             </div>
+            @endif
         </div>
         <!-- EXPIRING ITEMS END -->
 

@@ -35,7 +35,7 @@
             <!-- NAV ITEM - DASHBOARD -->
             <x-sub-menu-item :link="route('server-manager.index')"
                             :text="__('servermanager::app.menu.dashboard')"
-                            :permission="($hostingViewPermission != 'none' && $hostingViewPermission != '')"
+                            :permission="($hostingViewPermission != 'none' && $hostingViewPermission != '' || $domainViewPermission != 'none' && $domainViewPermission != '')"
             />
 
             <!-- NAV ITEM - HOSTING -->
