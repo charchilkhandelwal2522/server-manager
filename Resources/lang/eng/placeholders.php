@@ -39,4 +39,6 @@ return [
     'domain' => 'Domain',
     'hosting' => 'Hosting',
     'both' => 'Both',
+    'sslExpiryDate' => 'Select SSL Expiry Date',
+    'sslCertificateInfo' => 'Enter SSL certificate details, issuer, serial number, etc.',
 ];
