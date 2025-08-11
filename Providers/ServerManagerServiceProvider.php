@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Modules\ServerManager\Console\ActivateModuleCommand;
 use Modules\ServerManager\Console\CheckHostingExpiryCommand;
 use Modules\ServerManager\Console\CheckDomainExpiryCommand;
+use Modules\ServerManager\Console\SeedProvidersCommand;
 use Modules\ServerManager\Entities\ServerHosting;
 use Modules\ServerManager\Entities\ServerDomain;
 use Modules\ServerManager\Observers\ServerHostingObserver;
@@ -28,6 +29,7 @@ class ServerManagerServiceProvider extends ServiceProvider
             ActivateModuleCommand::class,
             CheckHostingExpiryCommand::class,
             CheckDomainExpiryCommand::class,
+            SeedProvidersCommand::class,
         ]);
 
         // Register observers

@@ -54,7 +54,7 @@ return new class extends Migration
             [
                 'name' => 'export_provider',
                 'display_name' => 'Export Provider',
-                'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
+                'allowed_permissions' => json_encode(['all' => 4, 'none' => 5]),
                 'is_custom' => 1,
             ],
         ];

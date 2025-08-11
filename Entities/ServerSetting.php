@@ -5,6 +5,7 @@ namespace Modules\ServerManager\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Company;
+use App\Models\ModuleSetting;
 
 class ServerSetting extends Model
 {
@@ -48,5 +49,70 @@ class ServerSetting extends Model
             'json' => json_encode($value),
             default => (string) $value,
         };
+    }
+
+    /**
+     * Add module settings for a company
+     */
+    public static function addModuleSetting($company)
+    {
+        self::permissions($company);
+        self::defaultSettings($company);
+    }
+
+    /**
+     * Add permissions for the module
+     */
+    private static function permissions($company)
+    {
+        $roles = ['employee', 'admin'];
+        ModuleSetting::createRoleSettingEntry(self::MODULE_NAME, $roles, $company);
+
+        // Activate the module for all roles
+        foreach ($roles as $role) {
+            ModuleSetting::withoutGlobalScope(\App\Scopes\CompanyScope::class)
+                ->where('module_name', self::MODULE_NAME)
+                ->where('type', $role)
+                ->where('company_id', $company->id)
+                ->update(['status' => 'active']);
+        }
+    }
+
+    /**
+     * Add default settings for the module
+     */
+    private static function defaultSettings($company)
+    {
+        $defaultSettings = [
+            [
+                'setting_key' => 'module_enabled',
+                'setting_value' => '1',
+                'setting_type' => 'boolean',
+                'description' => 'Enable Server Manager module',
+            ],
+            [
+                'setting_key' => 'expiry_reminder_days',
+                'setting_value' => '30',
+                'setting_type' => 'integer',
+                'description' => 'Days before expiry to send reminders',
+            ],
+            [
+                'setting_key' => 'auto_backup_enabled',
+                'setting_value' => '1',
+                'setting_type' => 'boolean',
+                'description' => 'Enable automatic backup reminders',
+            ],
+        ];
+
+        foreach ($defaultSettings as $setting) {
+            self::firstOrCreate([
+                'company_id' => $company->id,
+                'setting_key' => $setting['setting_key'],
+            ], [
+                'setting_value' => $setting['setting_value'],
+                'setting_type' => $setting['setting_type'],
+                'description' => $setting['description'],
+            ]);
+        }
     }
 }

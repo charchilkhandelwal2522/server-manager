@@ -2,8 +2,10 @@
 
 namespace Modules\ServerManager\Console;
 
+use App\Models\Company;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Modules\ServerManager\Entities\ServerSetting;
 
 class ActivateModuleCommand extends Command
 {
@@ -38,8 +40,16 @@ class ActivateModuleCommand extends Command
         $this->info('Publishing assets...');
         Artisan::call('module:publish', ['module' => 'ServerManager']);
 
+        // Add module settings for all companies
+        $this->info('Adding module settings...');
+        $companies = Company::all();
+
+        foreach ($companies as $company) {
+            ServerSetting::addModuleSetting($company);
+        }
+
         $this->info('Server Manager Module activated successfully!');
-        
+
         return 0;
     }
-} 
+}
