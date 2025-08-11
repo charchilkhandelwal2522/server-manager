@@ -171,7 +171,7 @@
     {!! $dataTable->scripts() !!}
 
     <script>
-        $('#hosting-table').on('preXhr.dt', function(e, settings, data) {
+        $('#provider-table').on('preXhr.dt', function(e, settings, data) {
             var dateRangePicker = $('#datatableRange').data('daterangepicker');
             var startDate = $('#datatableRange').val();
 

@@ -3,7 +3,7 @@
 namespace Modules\ServerManager\Console;
 
 use Illuminate\Console\Command;
-use Database\Seeders\ServerProviderSeeder;
+use Modules\ServerManager\Database\Seeders\ServerProviderSeeder;
 
 class SeedProvidersCommand extends Command
 {

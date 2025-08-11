@@ -1,9 +1,7 @@
 <?php
 
-namespace Modules\Recruit\Database\Seeders;
+namespace Modules\ServerManager\Database\Seeders;
 
-
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use App\Models\Company;

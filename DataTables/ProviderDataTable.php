@@ -127,6 +127,17 @@ class ProviderDataTable extends BaseDataTable
     {
         $request = $this->request();
 
+        $startDate = null;
+        $endDate = null;
+
+        if ($request->startDate !== null && $request->startDate != 'null' && $request->startDate != '') {
+            $startDate = companyToDateString($request->startDate);
+        }
+
+        if ($request->endDate !== null && $request->endDate != 'null' && $request->endDate != '') {
+            $endDate = companyToDateString($request->endDate);
+        }
+
         $providers = $model->where('company_id', company()->id)
             ->with(['createdBy']);
 
@@ -145,6 +156,22 @@ class ProviderDataTable extends BaseDataTable
         if ($request->type != 'all' && $request->type != '' && $request->type !== null) {
             $providers->where('type', $request->type);
         }
+
+       if ($startDate !== null && $endDate !== null) {
+            $providers->where(
+                function ($q) use ($startDate, $endDate) {
+                    if(request()->date_filter_on == 'created_at') {
+                        $q->whereBetween(DB::raw('DATE(`created_at`)'), [$startDate, $endDate]);
+                    } elseif(request()->date_filter_on == 'updated_at') {
+                        $q->whereBetween(DB::raw('DATE(`updated_at`)'), [$startDate, $endDate]);
+                    } else {
+                        $q->whereBetween(DB::raw('DATE(`created_at`)'), [$startDate, $endDate]);
+                    }
+                }
+            );
+        }
+
+        $providers->orderBy('id', 'desc');
 
         return $providers;
     }
