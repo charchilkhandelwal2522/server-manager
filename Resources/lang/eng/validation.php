@@ -298,6 +298,26 @@ return [
         ],
     ],
 
+    'provider' => [
+        'name' => [
+            'required' => 'Provider name is required.',
+            'string' => 'Provider name must be a string.',
+            'max' => 'Provider name cannot be more than 255 characters.',
+        ],
+        'url' => [
+            'url' => 'Provider URL must be a valid URL.',
+            'max' => 'Provider URL cannot be more than 255 characters.',
+        ],
+        'type' => [
+            'required' => 'Provider type is required.',
+            'in' => 'Provider type must be domain, hosting, or both.',
+        ],
+        'status' => [
+            'required' => 'Provider status is required.',
+            'in' => 'Provider status must be active or inactive.',
+        ],
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Attributes
@@ -312,23 +332,33 @@ return [
     'attributes' => [
         'domain_name' => 'Domain Name',
         'domain_provider' => 'Domain Provider',
+        'provider_url' => 'Provider URL',
         'domain_type' => 'Domain Type',
         'registrar' => 'Registrar',
         'registrar_url' => 'Registrar URL',
         'registrar_username' => 'Registrar Username',
         'registrar_password' => 'Registrar Password',
+        'registrar_status' => 'Registrar Status',
         'registration_date' => 'Registration Date',
         'expiry_date' => 'Expiry Date',
         'renewal_date' => 'Renewal Date',
+        'username' => 'Username',
+        'password' => 'Password',
         'annual_cost' => 'Annual Cost',
         'billing_cycle' => 'Billing Cycle',
         'status' => 'Status',
+        'hosting_id' => 'Hosting',
+        'project_id' => 'Project',
+        'client_id' => 'Client',
         'dns_provider' => 'DNS Provider',
+        'dns_status' => 'DNS Status',
         'nameservers' => 'Nameservers',
         'dns_records' => 'DNS Records',
         'whois_protection' => 'WHOIS Protection',
         'auto_renewal' => 'Auto Renewal',
-        'hosting_id' => 'Hosting',
+        'expiry_notification' => 'Expiry Notification',
+        'notification_days_before' => 'Notification Days Before',
+        'notification_time_unit' => 'Notification Time Unit',
         'assigned_to' => 'Assigned To',
         'notes' => 'Notes',
 
@@ -344,9 +374,20 @@ return [
         'ssl_certificate' => 'SSL Certificate',
         'backup_enabled' => 'Backup Enabled',
         'control_panel' => 'Control Panel',
+        'cpanel_url' => 'CPanel URL',
+        'username' => 'Username',
+        'password' => 'Password',
+        'project' => 'Project',
+        'client' => 'Client',
         'ftp_username' => 'FTP Username',
         'ftp_password' => 'FTP Password',
         'database_limit' => 'Database Limit',
         'email_limit' => 'Email Limit',
+
+        // Provider attributes
+        'provider_name' => 'Provider Name',
+        'provider_url' => 'Provider URL',
+        'provider_type' => 'Provider Type',
+        'provider_description' => 'Provider Description',
     ],
 ];
