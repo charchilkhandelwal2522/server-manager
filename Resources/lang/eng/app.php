@@ -429,14 +429,6 @@ return [
     'transferred' => 'Transferred',
     'expiring' => 'Expiring Soon',
     'cancelled' => 'Cancelled',
-    'expired' => 'Expired',
-    'suspended' => 'Suspended',
-    'transferred' => 'Transferred',
-    'expiring' => 'Expiring Soon',
-    'cancelled' => 'Cancelled',
-    'expired' => 'Expired',
-    'suspended' => 'Suspended',
-    'transferred' => 'Transferred',
     'pending' => 'Pending',
     'areYouSure' => 'Are you sure?',
     'deleteWarning' => 'This action cannot be undone.',
@@ -450,6 +442,11 @@ return [
     'close' => 'Close',
     'actions' => 'Actions',
     'refresh' => 'Refresh',
+    'semiAnnually' => 'Semi-Annually',
+    'biennially' => 'Biennially',
+    'annually' => 'Annually',
+    'quarterly' => 'Quarterly',
+    'monthly' => 'Monthly',
 ];
 
 

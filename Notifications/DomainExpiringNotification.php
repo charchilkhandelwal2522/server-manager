@@ -21,6 +21,7 @@ class DomainExpiringNotification extends BaseNotification
     public function __construct(ServerDomain $domain)
     {
         $this->domain = $domain;
+        $this->company = $this->domain->company;
     }
 
     /**
@@ -46,7 +47,7 @@ class DomainExpiringNotification extends BaseNotification
         ->line(__('servermanager::email.domain.message', [
             'domainName' => $this->domain->domain_name,
             'daysUntilExpiry' => $daysUntilExpiry,
-            'expiryDate' => $this->domain->expiry_date->format('y-m-d'),
+            'expiryDate' => $this->domain->expiry_date->format($this->company->date_format),
             'notificationDays' => $notificationDays,
             'timeUnit' => $timeUnit
         ]));

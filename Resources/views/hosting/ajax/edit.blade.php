@@ -32,7 +32,7 @@
                                         @lang('servermanager::app.hosting.provider') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14 select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
+                                        <select class="form-control select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach($providers as $provider)
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}" {{ $hosting->hosting_provider == $provider->id ? 'selected' : '' }}>{{ $provider->name }}</option>
@@ -60,7 +60,7 @@
                                         @lang('servermanager::app.hosting.serverType') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14 select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
+                                        <select class="form-control select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach ($serverTypes as $serverType)
                                                 <option value="{{ $serverType->id }}" {{ $hosting->server_type == $serverType->id ? 'selected' : '' }}>{{ $serverType->name }}</option>
@@ -72,13 +72,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="server_location" :fieldLabel="__('servermanager::app.hosting.serverLocation')" fieldName="server_location"
-                                              :fieldPlaceholder="__('placeholders.serverLocation')" :fieldValue="$hosting->server_location">
+                                              :fieldPlaceholder="__('servermanager::placeholders.serverLocation')" :fieldValue="$hosting->server_location">
                                 </x-forms.text>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="ip_address" :fieldLabel="__('servermanager::app.hosting.ipAddress')" fieldName="ip_address"
-                                              :fieldPlaceholder="__('placeholders.ipAddress')" :fieldValue="$hosting->ip_address">
+                                              :fieldPlaceholder="__('servermanager::placeholders.ipAddress')" :fieldValue="$hosting->ip_address">
                                 </x-forms.text>
                             </div>
 
@@ -116,30 +116,30 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="purchase_date" :fieldLabel="__('servermanager::app.hosting.purchaseDate')" fieldName="purchase_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.purchaseDate')" :fieldValue="$hosting->purchase_date ? $hosting->purchase_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.purchaseDate')" :fieldValue="$hosting->purchase_date ? $hosting->purchase_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="renewal_date" :fieldLabel="__('servermanager::app.hosting.expiryDate')" fieldName="renewal_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.renewalDate')" :fieldValue="$hosting->renewal_date ? $hosting->renewal_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.renewalDate')" :fieldValue="$hosting->renewal_date ? $hosting->renewal_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle">
-                                    <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
-                                    <option value="monthly" {{ $hosting->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('app.monthly')</option>
-                                    <option value="quarterly" {{ $hosting->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('app.quarterly')</option>
-                                    <option value="semi_annually" {{ $hosting->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('app.semiAnnually')</option>
-                                    <option value="annually" {{ $hosting->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('app.annually')</option>
-                                    <option value="biennially" {{ $hosting->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('app.biennially')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.hosting.selectPlan')</option>
+                                    <option value="monthly" {{ $hosting->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('servermanager::app.monthly')</option>
+                                    <option value="quarterly" {{ $hosting->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('servermanager::app.quarterly')</option>
+                                    <option value="semi_annually" {{ $hosting->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('servermanager::app.semiAnnually')</option>
+                                    <option value="annually" {{ $hosting->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('servermanager::app.annually')</option>
+                                    <option value="biennially" {{ $hosting->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.number fieldId="annual_cost" :fieldLabel="__('servermanager::app.hosting.price')" fieldName="annual_cost"
-                                                :fieldPlaceholder="__('placeholders.annualCost')" :fieldValue="$hosting->annual_cost">
+                                                :fieldPlaceholder="__('servermanager::placeholders.annualCost')" :fieldValue="$hosting->annual_cost">
                                 </x-forms.number>
                             </div>
 
@@ -163,7 +163,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active" {{ $hosting->status == 'active' ? 'selected' : '' }}>@lang('app.active')</option>
                                     <option value="inactive" {{ $hosting->status == 'inactive' ? 'selected' : '' }}>@lang('app.inactive')</option>
                                     <option value="expired" {{ $hosting->status == 'expired' ? 'selected' : '' }}>@lang('servermanager::app.expired')</option>
@@ -215,7 +215,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-6">
                                 <x-forms.text fieldId="ftp_username" :fieldLabel="__('servermanager::app.hosting.ftpUsername')" fieldName="ftp_username"
-                                              :fieldPlaceholder="__('placeholders.ftpUsername')" :fieldValue="$hosting->ftp_username">
+                                              :fieldPlaceholder="__('servermanager::placeholders.ftpUsername')" :fieldValue="$hosting->ftp_username">
                                 </x-forms.text>
                             </div>
 
@@ -227,7 +227,7 @@
                                     <div class="input-group">
                                         <input type="password" class="form-control height-35 f-14"
                                                id="ftp_password" name="ftp_password"
-                                               placeholder="@lang('placeholders.ftpPassword')"
+                                               placeholder="@lang('servermanager::placeholders.ftpPassword')"
                                                value="{{ $hosting->ftp_password }}">
                                         <div class="input-group-append">
                                             <button class="btn btn-outline-secondary border-grey height-35"
@@ -256,7 +256,7 @@
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
                                 <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
-                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date?->format(company()->date_format)">
+                                                    :fieldPlaceholder="__('servermanager::placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date?->format(company()->date_format)">
                                 </x-forms.datepicker>
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-type" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
@@ -273,7 +273,7 @@
                         <div class="row" id="ssl-details" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
                             <div class="col-lg-8">
                                 <x-forms.textarea fieldId="ssl_certificate_info" :fieldLabel="__('servermanager::app.hosting.sslCertificateInfo')" fieldName="ssl_certificate_info"
-                                                  :fieldPlaceholder="__('placeholders.sslCertificateInfo')" :fieldValue="$hosting->ssl_certificate_info">
+                                                  :fieldPlaceholder="__('servermanager::placeholders.sslCertificateInfo')" :fieldValue="$hosting->ssl_certificate_info">
                                 </x-forms.textarea>
                             </div>
                         </div>
@@ -290,7 +290,7 @@
                                 <div class="row">
                                     <div class="col-lg-4">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.hosting.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" :fieldValue="$hosting->notification_days_before ?? 30">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" :fieldValue="$hosting->notification_days_before ?? 30">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4">

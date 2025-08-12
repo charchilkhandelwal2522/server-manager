@@ -31,7 +31,7 @@
                                         @lang('servermanager::app.hosting.provider') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14 select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
+                                        <select class="form-control select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach($providers as $provider)
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}">{{ $provider->name }}</option>
@@ -59,7 +59,7 @@
                                         @lang('servermanager::app.hosting.serverType') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                <select class="form-control height-35 f-14 select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
+                                <select class="form-control select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
                                     <option value="" disabled selected>--</option>
                                     @foreach ($serverTypes as $serverType)
                                         <option value="{{ $serverType->id }}">{{ $serverType->name }}</option>
@@ -131,12 +131,12 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle" fieldRequired="true">
-                                    <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
-                                    <option value="monthly">@lang('app.monthly')</option>
-                                    <option value="quarterly">@lang('app.quarterly')</option>
-                                    <option value="semi_annually">@lang('app.semiAnnually')</option>
-                                    <option value="annually">@lang('app.annually')</option>
-                                    <option value="biennially">@lang('app.biennially')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.hosting.selectPlan')</option>
+                                    <option value="monthly">@lang('servermanager::app.monthly')</option>
+                                    <option value="quarterly">@lang('servermanager::app.quarterly')</option>
+                                    <option value="semi_annually">@lang('servermanager::app.semiAnnually')</option>
+                                    <option value="annually">@lang('servermanager::app.annually')</option>
+                                    <option value="biennially">@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
 
@@ -166,7 +166,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active">@lang('app.active')</option>
                                     <option value="inactive">@lang('app.inactive')</option>
                                     <option value="expired">@lang('servermanager::app.expired')</option>
@@ -262,7 +262,7 @@
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: none;">
                                 <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
-                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')">
+                                                    :fieldPlaceholder="__('servermanager::placeholders.sslExpiryDate')">
                                 </x-forms.datepicker>
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-type" style="display: none;">
@@ -279,7 +279,7 @@
                         <div class="row" id="ssl-details" style="display: none;">
                             <div class="col-lg-8">
                                 <x-forms.textarea fieldId="ssl_certificate_info" :fieldLabel="__('servermanager::app.hosting.sslCertificateInfo')" fieldName="ssl_certificate_info"
-                                                  :fieldPlaceholder="__('placeholders.sslCertificateInfo')">
+                                                  :fieldPlaceholder="__('servermanager::placeholders.sslCertificateInfo')">
                                 </x-forms.textarea>
                             </div>
                         </div>
@@ -295,7 +295,7 @@
                                 <div class="row">
                                     <div class="col-lg-4 col-md-6">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.hosting.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" fieldValue="7">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" fieldValue="7">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4 col-md-6">

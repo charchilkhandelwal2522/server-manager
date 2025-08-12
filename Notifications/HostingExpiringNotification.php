@@ -21,6 +21,7 @@ class HostingExpiringNotification extends BaseNotification
     public function __construct(ServerHosting $hosting)
     {
         $this->hosting = $hosting;
+        $this->company = $this->hosting->company;
     }
 
     /**
@@ -47,7 +48,7 @@ class HostingExpiringNotification extends BaseNotification
             'hostingName' => $this->hosting->name,
             'daysUntilExpiry' => $daysUntilExpiry,
             'domainName' => $this->hosting->domain_name,
-            'expiryDate' => $this->hosting->renewal_date->format('y-m-d'),
+            'expiryDate' => $this->hosting->renewal_date->format($this->company->date_format),
             'notificationDays' => $notificationDays,
             'timeUnit' => $timeUnit
         ]));

@@ -26,7 +26,7 @@
                                         @lang('servermanager::app.domain.provider') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14 select-picker" id="domain_provider" name="domain_provider" required data-live-search="true" data-size="8">
+                                        <select class="form-control select-picker" id="domain_provider" name="domain_provider" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach($providers as $provider)
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}" {{ $domain->domain_provider == $provider->id ? 'selected' : '' }}>{{ $provider->name }}</option>
@@ -117,7 +117,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active" {{ $domain->status == 'active' ? 'selected' : '' }}>@lang('app.active')</option>
                                     <option value="inactive" {{ $domain->status == 'inactive' ? 'selected' : '' }}>@lang('app.inactive')</option>
                                     <option value="expired" {{ $domain->status == 'expired' ? 'selected' : '' }}>@lang('servermanager::app.expired')</option>
@@ -149,12 +149,12 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.domain.plan')" fieldName="billing_cycle">
-                                    <option value="">@lang('servermanager::app.domain.selectPlan')</option>
-                                    <option value="monthly" {{ $domain->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('app.monthly')</option>
-                                    <option value="quarterly" {{ $domain->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('app.quarterly')</option>
-                                    <option value="semi_annually" {{ $domain->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('app.semiAnnually')</option>
-                                    <option value="annually" {{ $domain->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('app.annually')</option>
-                                    <option value="biennially" {{ $domain->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('app.biennially')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.domain.selectPlan')</option>
+                                    <option value="monthly" {{ $domain->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('servermanager::app.monthly')</option>
+                                    <option value="quarterly" {{ $domain->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('servermanager::app.quarterly')</option>
+                                    <option value="semi_annually" {{ $domain->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('servermanager::app.semiAnnually')</option>
+                                    <option value="annually" {{ $domain->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('servermanager::app.annually')</option>
+                                    <option value="biennially" {{ $domain->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
 

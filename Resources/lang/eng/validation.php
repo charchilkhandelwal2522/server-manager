@@ -386,7 +386,6 @@ return [
 
         // Provider attributes
         'provider_name' => 'Provider Name',
-        'provider_url' => 'Provider URL',
         'provider_type' => 'Provider Type',
         'provider_description' => 'Provider Description',
     ],

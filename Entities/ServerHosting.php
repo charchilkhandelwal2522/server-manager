@@ -175,7 +175,17 @@ class ServerHosting extends Model
      */
     public function daysUntilExpiry(): int
     {
-        return $this->renewal_date ? $this->renewal_date->diffInDays(now(), false) : 0;
+        if (!$this->renewal_date) {
+            return 0;
+        }
+
+        $now = now()->startOfDay();
+        $expiry = $this->renewal_date->copy()->startOfDay();
+
+        $diff = $expiry->diffInDays($now, false);
+
+        // Always return the absolute number of days (no negative)
+        return abs($diff);
     }
 
     /**
