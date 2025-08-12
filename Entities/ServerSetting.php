@@ -32,7 +32,7 @@ class ServerSetting extends Model
      */
     public function getValueAttribute()
     {
-        return match($this->setting_type) {
+        return match ($this->setting_type) {
             'integer' => (int) $this->setting_value,
             'boolean' => (bool) $this->setting_value,
             'json' => json_decode($this->setting_value, true),
@@ -45,7 +45,7 @@ class ServerSetting extends Model
      */
     public function setValueAttribute($value)
     {
-        $this->setting_value = match($this->setting_type) {
+        $this->setting_value = match ($this->setting_type) {
             'json' => json_encode($value),
             default => (string) $value,
         };

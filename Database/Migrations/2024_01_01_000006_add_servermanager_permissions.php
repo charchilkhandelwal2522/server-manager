@@ -11,12 +11,14 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\UserPermission;
 
-return new class extends Migration
+class AddServermanagerPermissions extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * @return void
      */
-    public function up(): void
+    public function up()
     {
         // First, ensure the module exists in the modules table
         $module = Module::updateOrCreate(
@@ -74,18 +76,6 @@ return new class extends Migration
                 'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'none' => 5]),
                 'is_custom' => 1,
             ],
-            // [
-            //     'name' => 'view_server_statistics',
-            //     'display_name' => 'View Server Statistics',
-            //     'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
-            //     'is_custom' => 1,
-            // ],
-            // [
-            //     'name' => 'view_server_activities',
-            //     'display_name' => 'View Server Activities',
-            //     'allowed_permissions' => json_encode(['all' => 4, 'added' => 1, 'owned' => 2, 'both' => 3, 'none' => 5]),
-            //     'is_custom' => 1,
-            // ],
         ];
 
         // Create or update permissions
@@ -102,8 +92,6 @@ return new class extends Migration
                 ]
             );
         }
-
-        echo "Created/Updated " . count($serverManagerPermissions) . " permissions for Server Manager module.\n";
 
         // Get all companies and assign permissions to roles (admin and employee only)
         $companies = Company::all();
@@ -131,7 +119,7 @@ return new class extends Migration
                 }
 
                 // Assign permissions to admin users
-                $adminUsers = User::whereHas('roles', function($query) use ($adminRole) {
+                $adminUsers = User::whereHas('roles', function ($query) use ($adminRole) {
                     $query->where('role_id', $adminRole->id);
                 })->get();
 
@@ -154,9 +142,7 @@ return new class extends Migration
             if ($employeeRole) {
                 $viewPermissions = $serverManagerPermissions->whereIn('name', [
                     'view_hosting',
-                    'view_domain',
-                    'view_server_statistics',
-                    'view_server_activities'
+                    'view_domain'
                 ]);
 
                 foreach ($viewPermissions as $permission) {
@@ -172,7 +158,7 @@ return new class extends Migration
                 }
 
                 // Assign permissions to employee users
-                $employeeUsers = User::whereHas('roles', function($query) use ($employeeRole) {
+                $employeeUsers = User::whereHas('roles', function ($query) use ($employeeRole) {
                     $query->where('role_id', $employeeRole->id);
                 })->get();
 
@@ -195,8 +181,10 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
+     *
+     * @return void
      */
-    public function down(): void
+    public function down()
     {
         // Get the Server Manager module
         $module = Module::where('module_name', 'servermanager')->first();
@@ -206,4 +194,4 @@ return new class extends Migration
             Permission::where('module_id', $module->id)->delete();
         }
     }
-};
+}

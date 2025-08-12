@@ -1,5 +1,7 @@
 <?php
 
+$addOnOf = 'worksuite-new';
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -12,6 +14,13 @@ return [
     */
 
     'name' => 'ServerManager',
+    'verification_required' => true,
+    'envato_item_id' => '',
+    'parent_envato_id' => 20052522,
+    'parent_min_version' => '5.2.3',
+    'script_name' => $addOnOf . '-server-manager-module',
+    'parent_product_name' => $addOnOf,
+    'setting' => \Modules\ServerManager\Entities\ServerManagerGlobalSetting::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -59,4 +68,4 @@ return [
         'enabled' => true,
         'rate_limit' => 60, // requests per minute
     ],
-]; 
+];

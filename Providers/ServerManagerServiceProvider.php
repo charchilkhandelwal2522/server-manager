@@ -25,7 +25,7 @@ class ServerManagerServiceProvider extends ServiceProvider
         $this->registerTranslations();
         $this->registerConfig();
         $this->registerViews();
-        $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+        $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
         $this->commands([
             ActivateModuleCommand::class,
             CheckHostingExpiryCommand::class,
@@ -57,10 +57,11 @@ class ServerManagerServiceProvider extends ServiceProvider
     protected function registerConfig()
     {
         $this->publishes([
-            __DIR__.'/../Config/config.php' => config_path('servermanager.php'),
+            __DIR__ . '/../Config/config.php' => config_path('servermanager.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            __DIR__.'/../Config/config.php', 'servermanager'
+            __DIR__ . '/../Config/config.php',
+            'servermanager'
         );
     }
 
@@ -73,7 +74,7 @@ class ServerManagerServiceProvider extends ServiceProvider
     {
         $viewPath = resource_path('views/modules/servermanager');
 
-        $sourcePath = __DIR__.'/../Resources/views';
+        $sourcePath = __DIR__ . '/../Resources/views';
 
         $this->publishes([
             $sourcePath => $viewPath,
@@ -94,7 +95,7 @@ class ServerManagerServiceProvider extends ServiceProvider
         if (is_dir($langPath)) {
             $this->loadTranslationsFrom($langPath, 'servermanager');
         } else {
-            $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'servermanager');
+            $this->loadTranslationsFrom(__DIR__ . '/../Resources/lang', 'servermanager');
         }
     }
 

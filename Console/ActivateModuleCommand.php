@@ -36,10 +36,6 @@ class ActivateModuleCommand extends Command
         $this->info('Running migrations...');
         Artisan::call('module:migrate', ['module' => 'ServerManager']);
 
-        // Publish assets
-        $this->info('Publishing assets...');
-        Artisan::call('module:publish', ['module' => 'ServerManager']);
-
         // Add module settings for all companies
         $this->info('Adding module settings...');
         $companies = Company::all();
@@ -50,6 +46,6 @@ class ActivateModuleCommand extends Command
 
         $this->info('Server Manager Module activated successfully!');
 
-        return 0;
+        return Command::SUCCESS;
     }
 }
