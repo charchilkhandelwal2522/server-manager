@@ -3,29 +3,35 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Models\Module;
+use Illuminate\Support\Facades\DB;
 
-return new class extends Migration
+class AddServermanagerToModulesTable extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * @return void
      */
-    public function up(): void
+    public function up()
     {
-        // Add ServerManager module to modules table
-        Module::firstOrCreate([
-            'module_name' => 'servermanager',
-        ], [
-            'description' => 'Comprehensive server management module for hosting and domain management',
+        // Add servermanager module to modules table
+        DB::table('modules')->insert([
+            'name' => 'ServerManager',
+            'display_name' => 'Server Manager',
+            'description' => 'Manage server hostings, domains, and related services',
+            'status' => 'active',
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
     }
 
     /**
      * Reverse the migrations.
+     *
+     * @return void
      */
-    public function down(): void
+    public function down()
     {
-        // Remove ServerManager module from modules table
-        Module::where('module_name', 'servermanager')->delete();
+        DB::table('modules')->where('name', 'ServerManager')->delete();
     }
-};
+}
