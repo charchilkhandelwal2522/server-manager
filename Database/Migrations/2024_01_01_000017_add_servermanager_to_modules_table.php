@@ -1,9 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
+use App\Models\Module;
 
 class AddServermanagerToModulesTable extends Migration
 {
@@ -14,14 +12,11 @@ class AddServermanagerToModulesTable extends Migration
      */
     public function up()
     {
-        // Add servermanager module to modules table
-        DB::table('modules')->insert([
-            'module_name' => 'ServerManager',
-            // 'display_name' => 'Server Manager',
+         // Add ServerManager module to modules table
+         Module::firstOrCreate([
+            'module_name' => 'servermanager',
+        ], [
             'description' => 'Manage server hostings, domains, and related services',
-            // 'status' => 'active',
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
     }
 
@@ -32,6 +27,6 @@ class AddServermanagerToModulesTable extends Migration
      */
     public function down()
     {
-        DB::table('modules')->where('name', 'ServerManager')->delete();
+        Module::where('module_name', 'servermanager')->delete();
     }
 }

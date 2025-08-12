@@ -30,6 +30,8 @@ class CreateServerDomainsTable extends Migration
             $table->date('registration_date');
             $table->date('expiry_date');
             $table->date('renewal_date')->nullable();
+            $table->string('username')->nullable();
+            $table->text('password')->nullable();
             $table->decimal('annual_cost', 10, 2)->default(0);
             $table->string('billing_cycle')->default('annually'); // monthly, quarterly, annually
             $table->string('status')->default('active'); // active, expired, suspended, transferred
