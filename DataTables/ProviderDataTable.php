@@ -234,8 +234,8 @@ class ProviderDataTable extends BaseDataTable
             __('servermanager::app.provider.url') => ['data' => 'url', 'name' => 'url', 'title' => __('servermanager::app.provider.url'), 'width' => '20%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.provider.type') => ['data' => 'type', 'name' => 'type', 'title' => __('servermanager::app.provider.type'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'width' => '10%', 'exportable' => false, 'title' => __('app.status'), 'orderable' => true, 'searchable' => false],
-            __('app.createdBy') => ['data' => 'created_by', 'name' => 'created_by', 'title' => __('app.createdBy'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
-            __('app.createdAt') => ['data' => 'created_at', 'name' => 'created_at', 'title' => __('app.createdAt'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
+            // __('app.createdBy') => ['data' => 'created_by', 'name' => 'created_by', 'title' => __('app.createdBy'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
+            // __('app.createdAt') => ['data' => 'created_at', 'name' => 'created_at', 'title' => __('app.createdAt'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
         ];
 
         $action = [
