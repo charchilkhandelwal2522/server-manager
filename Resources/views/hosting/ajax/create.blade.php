@@ -31,7 +31,7 @@
                                         @lang('servermanager::app.hosting.provider') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                        <select class="form-control height-35 f-14 select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
+                                        <select class="form-control select-picker" id="hosting_provider" name="hosting_provider" required data-live-search="true" data-size="8">
                                             <option value="" disabled selected>--</option>
                                             @foreach($providers as $provider)
                                                 <option value="{{ $provider->id }}" data-url="{{ $provider->url }}">{{ $provider->name }}</option>
@@ -59,7 +59,7 @@
                                         @lang('servermanager::app.hosting.serverType') <span class="text-danger">*</span>
                                     </label>
                                     <x-forms.input-group>
-                                <select class="form-control height-35 f-14 select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
+                                <select class="form-control select-picker" id="server_type" name="server_type" required data-live-search="true" data-size="8">
                                     <option value="" disabled selected>--</option>
                                     @foreach ($serverTypes as $serverType)
                                         <option value="{{ $serverType->id }}">{{ $serverType->name }}</option>
