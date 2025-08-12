@@ -32,8 +32,9 @@ $deleteDomainPermission = user()->permission('delete_domain');
                         @foreach($hosting->domains as $domain)
                             <tr>
                                 <td>
-                                    <a href="https://{{ $domain->domain_name }}" target="_blank" class="text-primary">
-                                        {{ $domain->domain_name }} <i class="fas fa-external-link-alt"></i>
+                                    <a href="{{ route('domain.show', $domain->id) }}" target="_blank" class="text-darkest-grey">
+                                        {{ $domain->domain_name }}
+                                        {{-- <i class="fas fa-external-link-alt"></i> --}}
                                     </a>
                                 </td>
                                 <td>{{ $domain->provider ? $domain->provider->name : '--' }}</td>
