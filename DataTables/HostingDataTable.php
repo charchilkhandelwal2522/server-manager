@@ -257,7 +257,7 @@ class HostingDataTable extends BaseDataTable
             __('servermanager::app.hosting.serverType') => ['data' => 'server_type', 'name' => 'server_type', 'title' => __('servermanager::app.hosting.serverType'), 'width' => '10%', 'orderable' => true, 'searchable' => true],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'width' => '10%', 'exportable' => false, 'title' => __('app.status'), 'orderable' => true, 'searchable' => false],
             __('servermanager::app.hosting.purchaseDate') => ['data' => 'purchase_date', 'name' => 'purchase_date', 'title' => __('servermanager::app.hosting.purchaseDate'), 'width' => '20%'],
-            __('servermanager::app.hosting.renewalDate') => ['data' => 'renewal_date', 'name' => 'renewal_date', 'title' => __('servermanager::app.hosting.renewalDate'), 'width' => '20%'],
+            __('servermanager::app.hosting.expiryDate') => ['data' => 'renewal_date', 'name' => 'renewal_date', 'title' => __('servermanager::app.hosting.expiryDate'), 'width' => '20%'],
            Column::computed('action', __('app.action'))
                 ->exportable(false)
                 ->printable(false)

@@ -16,10 +16,10 @@ class AddServermanagerToModulesTable extends Migration
     {
         // Add servermanager module to modules table
         DB::table('modules')->insert([
-            'name' => 'ServerManager',
-            'display_name' => 'Server Manager',
+            'module_name' => 'ServerManager',
+            // 'display_name' => 'Server Manager',
             'description' => 'Manage server hostings, domains, and related services',
-            'status' => 'active',
+            // 'status' => 'active',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
