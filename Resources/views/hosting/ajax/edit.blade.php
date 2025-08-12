@@ -72,13 +72,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="server_location" :fieldLabel="__('servermanager::app.hosting.serverLocation')" fieldName="server_location"
-                                              :fieldPlaceholder="__('placeholders.serverLocation')" :fieldValue="$hosting->server_location">
+                                              :fieldPlaceholder="__('servermanager::placeholders.serverLocation')" :fieldValue="$hosting->server_location">
                                 </x-forms.text>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="ip_address" :fieldLabel="__('servermanager::app.hosting.ipAddress')" fieldName="ip_address"
-                                              :fieldPlaceholder="__('placeholders.ipAddress')" :fieldValue="$hosting->ip_address">
+                                              :fieldPlaceholder="__('servermanager::placeholders.ipAddress')" :fieldValue="$hosting->ip_address">
                                 </x-forms.text>
                             </div>
 
@@ -116,13 +116,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="purchase_date" :fieldLabel="__('servermanager::app.hosting.purchaseDate')" fieldName="purchase_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.purchaseDate')" :fieldValue="$hosting->purchase_date ? $hosting->purchase_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.purchaseDate')" :fieldValue="$hosting->purchase_date ? $hosting->purchase_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="renewal_date" :fieldLabel="__('servermanager::app.hosting.expiryDate')" fieldName="renewal_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.renewalDate')" :fieldValue="$hosting->renewal_date ? $hosting->renewal_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.renewalDate')" :fieldValue="$hosting->renewal_date ? $hosting->renewal_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
@@ -139,7 +139,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.number fieldId="annual_cost" :fieldLabel="__('servermanager::app.hosting.price')" fieldName="annual_cost"
-                                                :fieldPlaceholder="__('placeholders.annualCost')" :fieldValue="$hosting->annual_cost">
+                                                :fieldPlaceholder="__('servermanager::placeholders.annualCost')" :fieldValue="$hosting->annual_cost">
                                 </x-forms.number>
                             </div>
 
@@ -215,7 +215,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-6">
                                 <x-forms.text fieldId="ftp_username" :fieldLabel="__('servermanager::app.hosting.ftpUsername')" fieldName="ftp_username"
-                                              :fieldPlaceholder="__('placeholders.ftpUsername')" :fieldValue="$hosting->ftp_username">
+                                              :fieldPlaceholder="__('servermanager::placeholders.ftpUsername')" :fieldValue="$hosting->ftp_username">
                                 </x-forms.text>
                             </div>
 
@@ -227,7 +227,7 @@
                                     <div class="input-group">
                                         <input type="password" class="form-control height-35 f-14"
                                                id="ftp_password" name="ftp_password"
-                                               placeholder="@lang('placeholders.ftpPassword')"
+                                               placeholder="@lang('servermanager::placeholders.ftpPassword')"
                                                value="{{ $hosting->ftp_password }}">
                                         <div class="input-group-append">
                                             <button class="btn btn-outline-secondary border-grey height-35"
