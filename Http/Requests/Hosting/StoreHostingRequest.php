@@ -36,7 +36,7 @@ class StoreHostingRequest extends FormRequest
             'renewal_date' => 'required|date|after:purchase_date',
             'annual_cost' => 'nullable|numeric|min:0|max:999999.99',
             'billing_cycle' => 'required',
-            'status' => 'required|in:active,inactive,expired,suspended,cancelled',
+            'status' => 'required|in:active,inactive,expired,suspended,cancelled,pending',
             'disk_space' => 'nullable|string|max:100',
             'bandwidth' => 'nullable|string|max:100',
             'ssl_certificate' => 'boolean',

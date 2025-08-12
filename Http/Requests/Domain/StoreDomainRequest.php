@@ -34,7 +34,7 @@ class StoreDomainRequest extends FormRequest
             'registrar_url' => 'nullable|url|max:255',
             'registrar_username' => 'nullable|string|max:255',
             'registrar_password' => 'nullable|string|max:255',
-            'registrar_status' => 'nullable|in:active,inactive,expired,suspended,transferred',
+            'registrar_status' => 'nullable|in:active,inactive,expired,suspended,transferred,pending',
             'registration_date' => 'required|date',
             'expiry_date' => 'required|date|after:registration_date',
             'renewal_date' => 'nullable|date|after:registration_date',
