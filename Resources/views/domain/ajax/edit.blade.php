@@ -16,7 +16,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="domain_name" :fieldLabel="__('servermanager::app.domain.domainName')" fieldName="domain_name"
-                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.domainName')" :fieldValue="$domain->domain_name">
+                                              fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.domainName')" :fieldValue="$domain->domain_name">
                                 </x-forms.text>
                             </div>
 
@@ -131,13 +131,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="registration_date" :fieldLabel="__('servermanager::app.domain.registrationDate')" fieldName="registration_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.registrationDate')" :fieldValue="$domain->registration_date ? $domain->registration_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.registrationDate')" :fieldValue="$domain->registration_date ? $domain->registration_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="expiry_date" :fieldLabel="__('servermanager::app.domain.expiryDate')" fieldName="expiry_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.expiryDate')" :fieldValue="$domain->expiry_date ? $domain->expiry_date->format(company()->date_format) : ''">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.expiryDate')" :fieldValue="$domain->expiry_date ? $domain->expiry_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
@@ -169,13 +169,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="registrar_url" :fieldLabel="__('servermanager::app.domain.registrarUrl')" fieldName="registrar_url"
-                                              :fieldPlaceholder="__('placeholders.registrarUrl')" :fieldValue="$domain->registrar_url">
+                                              :fieldPlaceholder="__('servermanager::placeholders.registrarUrl')" :fieldValue="$domain->registrar_url">
                                 </x-forms.text>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="registrar_username" :fieldLabel="__('servermanager::app.domain.registrarUsername')" fieldName="registrar_username"
-                                              :fieldPlaceholder="__('placeholders.registrarUsername')" :fieldValue="$domain->registrar_username">
+                                              :fieldPlaceholder="__('servermanager::placeholders.registrarUsername')" :fieldValue="$domain->registrar_username">
                                 </x-forms.text>
                             </div>
 
@@ -187,7 +187,7 @@
                                     <div class="input-group">
                                         <input type="password" class="form-control height-35 f-14"
                                                id="registrar_password" name="registrar_password"
-                                               placeholder="@lang('placeholders.registrarPassword')"
+                                               placeholder="@lang('servermanager::placeholders.registrarPassword')"
                                                value="{{ $domain->registrar_password }}">
                                         <div class="input-group-append">
                                             <button class="btn btn-outline-secondary border-grey height-35"
@@ -287,7 +287,7 @@
                                 <div class="row">
                                     <div class="col-lg-4 col-md-6">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.domain.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" :fieldValue="$domain->notification_days_before ?? 30">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" :fieldValue="$domain->notification_days_before ?? 30">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4 col-md-6">

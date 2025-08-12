@@ -16,7 +16,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="name" :fieldLabel="__('servermanager::app.hosting.name')" fieldName="name"
-                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.hostingName')" :fieldValue="$hosting->name">
+                                              fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.hostingName')" :fieldValue="$hosting->name">
                                 </x-forms.text>
                             </div>
 

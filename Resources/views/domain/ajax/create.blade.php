@@ -15,7 +15,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="domain_name" :fieldLabel="__('servermanager::app.domain.domainName')" fieldName="domain_name"
-                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.domainName')">
+                                              fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.domainName')">
                                 </x-forms.text>
                             </div>
 
@@ -121,13 +121,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="registration_date" :fieldLabel="__('servermanager::app.domain.purchaseDate')" fieldName="registration_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.registrationDate')">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.registrationDate')">
                                 </x-forms.datepicker>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="expiry_date" :fieldLabel="__('servermanager::app.domain.expiryDate')" fieldName="expiry_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('placeholders.expiryDate')">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.expiryDate')">
                                 </x-forms.datepicker>
                             </div>
 
@@ -159,13 +159,13 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="registrar_url" :fieldLabel="__('servermanager::app.domain.registrarUrl')" fieldName="registrar_url"
-                                              :fieldPlaceholder="__('placeholders.registrarUrl')">
+                                              :fieldPlaceholder="__('servermanager::placeholders.registrarUrl')">
                                 </x-forms.text>
                             </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="registrar_username" :fieldLabel="__('servermanager::app.domain.registrarUsername')" fieldName="registrar_username"
-                                              :fieldPlaceholder="__('placeholders.registrarUsername')">
+                                              :fieldPlaceholder="__('servermanager::placeholders.registrarUsername')">
                                 </x-forms.text>
                             </div>
 
@@ -272,7 +272,7 @@
                                 <div class="row">
                                     <div class="col-lg-4 col-md-6">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.domain.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" fieldValue="7">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" fieldValue="7">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4 col-md-6">

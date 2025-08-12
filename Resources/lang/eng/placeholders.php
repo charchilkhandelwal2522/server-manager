@@ -33,4 +33,9 @@ return [
     'both' => 'Both',
     'sslExpiryDate' => 'Select SSL Expiry Date',
     'sslCertificateInfo' => 'Enter SSL certificate details, issuer, serial number, etc.',
+    'registrationDate' => 'Select registration date',
+    'expiryDate' => 'Select expiry date',
+    'registrarUrl' => 'e.g. https://registrar.example.com',
+    'registrarUsername' => 'e.g. registraruser',
+    'registrarPassword' => 'Enter registrar password',
 ];
