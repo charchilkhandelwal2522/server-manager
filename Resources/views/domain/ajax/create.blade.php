@@ -67,7 +67,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="hosting_id" :fieldLabel="__('servermanager::app.domain.hosting')" fieldName="hosting_id">
-                                    <option value="">@lang('app.selectHosting')</option>
+                                    <option value="">@lang('servermanager::app.selectHosting')</option>
                                     @foreach($hostings as $hosting)
                                         <option value="{{ $hosting->id }}">{{ $hosting->name }}</option>
                                     @endforeach

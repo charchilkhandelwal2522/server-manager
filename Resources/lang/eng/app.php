@@ -447,6 +447,7 @@ return [
     'annually' => 'Annually',
     'quarterly' => 'Quarterly',
     'monthly' => 'Monthly',
+    'selectHosting' => 'Select Hosting',
 ];
 
 
