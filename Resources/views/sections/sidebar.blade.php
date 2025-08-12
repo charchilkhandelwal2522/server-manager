@@ -19,7 +19,7 @@
     $providerDeletePermission = user()->permission('delete_provider');
 @endphp
 
-@if (!in_array('client', user_roles()) && in_array(\Modules\ServerManager\Entities\ServerSetting::MODULE_NAME, user_modules()) && ($hostingViewPermission != 'none' || $hostingAddPermission != 'none' || $hostingEditPermission != 'none' || $hostingDeletePermission != 'none' || $domainViewPermission != 'none' || $domainAddPermission != 'none' || $domainEditPermission != 'none' || $domainDeletePermission != 'none' || $providerViewPermission != 'none' || $providerAddPermission != 'none' || $providerEditPermission != 'none' || $providerDeletePermission != 'none' || $statisticsPermission != 'none' || $activitiesPermission != 'none'))
+@if (!in_array('client', user_roles()) && in_array(\Modules\ServerManager\Entities\ServerSetting::MODULE_NAME, user_modules()) && ($hostingViewPermission != 'none' || $hostingAddPermission != 'none' || $hostingEditPermission != 'none' || $hostingDeletePermission != 'none' || $domainViewPermission != 'none' || $domainAddPermission != 'none' || $domainEditPermission != 'none' || $domainDeletePermission != 'none' || $providerViewPermission != 'none' || $providerAddPermission != 'none' || $providerEditPermission != 'none' || $providerDeletePermission != 'none'))
 
     <x-menu-item icon="server" :text="__('servermanager::app.menu.serverManager')" :addon="App::environment('demo')">
         <x-slot name="iconPath">
