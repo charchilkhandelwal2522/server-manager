@@ -131,7 +131,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle" fieldRequired="true">
-                                    <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.hosting.selectPlan')</option>
                                     <option value="monthly">@lang('servermanager::app.monthly')</option>
                                     <option value="quarterly">@lang('servermanager::app.quarterly')</option>
                                     <option value="semi_annually">@lang('servermanager::app.semiAnnually')</option>
@@ -166,7 +166,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active">@lang('app.active')</option>
                                     <option value="inactive">@lang('app.inactive')</option>
                                     <option value="expired">@lang('servermanager::app.expired')</option>

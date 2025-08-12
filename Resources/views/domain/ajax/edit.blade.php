@@ -117,7 +117,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active" {{ $domain->status == 'active' ? 'selected' : '' }}>@lang('app.active')</option>
                                     <option value="inactive" {{ $domain->status == 'inactive' ? 'selected' : '' }}>@lang('app.inactive')</option>
                                     <option value="expired" {{ $domain->status == 'expired' ? 'selected' : '' }}>@lang('servermanager::app.expired')</option>
@@ -149,7 +149,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.domain.plan')" fieldName="billing_cycle">
-                                    <option value="">@lang('servermanager::app.domain.selectPlan')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.domain.selectPlan')</option>
                                     <option value="monthly" {{ $domain->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('servermanager::app.monthly')</option>
                                     <option value="quarterly" {{ $domain->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('servermanager::app.quarterly')</option>
                                     <option value="semi_annually" {{ $domain->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('servermanager::app.semiAnnually')</option>

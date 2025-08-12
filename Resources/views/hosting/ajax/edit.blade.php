@@ -128,7 +128,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle">
-                                    <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
+                                    <option value="" disabled selected>@lang('servermanager::app.hosting.selectPlan')</option>
                                     <option value="monthly" {{ $hosting->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('servermanager::app.monthly')</option>
                                     <option value="quarterly" {{ $hosting->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('servermanager::app.quarterly')</option>
                                     <option value="semi_annually" {{ $hosting->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('servermanager::app.semiAnnually')</option>
@@ -163,7 +163,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="status" :fieldLabel="__('app.status')" fieldName="status" fieldRequired="true">
-                                    <option value="">@lang('app.selectStatus')</option>
+                                    <option value="" disabled selected>@lang('app.selectStatus')</option>
                                     <option value="active" {{ $hosting->status == 'active' ? 'selected' : '' }}>@lang('app.active')</option>
                                     <option value="inactive" {{ $hosting->status == 'inactive' ? 'selected' : '' }}>@lang('app.inactive')</option>
                                     <option value="expired" {{ $hosting->status == 'expired' ? 'selected' : '' }}>@lang('servermanager::app.expired')</option>
