@@ -152,7 +152,17 @@ class ServerDomain extends Model
      */
     public function daysUntilExpiry(): int
     {
-        return $this->expiry_date ? $this->expiry_date->diffInDays(now(), false) : 0;
+        if (!$this->expiry_date) {
+            return 0;
+        }
+
+        $now = now()->startOfDay();
+        $expiry = $this->expiry_date->copy()->startOfDay();
+
+        $diff = $expiry->diffInDays($now, false);
+
+        // Always return the absolute number of days (no negative)
+        return abs($diff);
     }
 
     /**
