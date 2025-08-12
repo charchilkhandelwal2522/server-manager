@@ -129,11 +129,11 @@
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle">
                                     <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
-                                    <option value="monthly" {{ $hosting->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('app.monthly')</option>
-                                    <option value="quarterly" {{ $hosting->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('app.quarterly')</option>
-                                    <option value="semi_annually" {{ $hosting->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('app.semiAnnually')</option>
-                                    <option value="annually" {{ $hosting->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('app.annually')</option>
-                                    <option value="biennially" {{ $hosting->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('app.biennially')</option>
+                                    <option value="monthly" {{ $hosting->billing_cycle == 'monthly' ? 'selected' : '' }}>@lang('servermanager::app.monthly')</option>
+                                    <option value="quarterly" {{ $hosting->billing_cycle == 'quarterly' ? 'selected' : '' }}>@lang('servermanager::app.quarterly')</option>
+                                    <option value="semi_annually" {{ $hosting->billing_cycle == 'semi_annually' ? 'selected' : '' }}>@lang('servermanager::app.semiAnnually')</option>
+                                    <option value="annually" {{ $hosting->billing_cycle == 'annually' ? 'selected' : '' }}>@lang('servermanager::app.annually')</option>
+                                    <option value="biennially" {{ $hosting->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
 

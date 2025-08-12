@@ -450,6 +450,11 @@ return [
     'close' => 'Close',
     'actions' => 'Actions',
     'refresh' => 'Refresh',
+    'semiAnnually' => 'Semi-Annually',
+    'biennially' => 'Biennially',
+    'annually' => 'Annually',
+    'quarterly' => 'Quarterly',
+    'monthly' => 'Monthly',
 ];
 
 

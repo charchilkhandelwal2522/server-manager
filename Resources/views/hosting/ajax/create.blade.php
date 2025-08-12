@@ -132,11 +132,11 @@
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="billing_cycle" :fieldLabel="__('servermanager::app.hosting.plan')" fieldName="billing_cycle" fieldRequired="true">
                                     <option value="">@lang('servermanager::app.hosting.selectPlan')</option>
-                                    <option value="monthly">@lang('app.monthly')</option>
-                                    <option value="quarterly">@lang('app.quarterly')</option>
-                                    <option value="semi_annually">@lang('app.semiAnnually')</option>
-                                    <option value="annually">@lang('app.annually')</option>
-                                    <option value="biennially">@lang('app.biennially')</option>
+                                    <option value="monthly">@lang('servermanager::app.monthly')</option>
+                                    <option value="quarterly">@lang('servermanager::app.quarterly')</option>
+                                    <option value="semi_annually">@lang('servermanager::app.semiAnnually')</option>
+                                    <option value="annually">@lang('servermanager::app.annually')</option>
+                                    <option value="biennially">@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
 
