@@ -262,7 +262,7 @@
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: none;">
                                 <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
-                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')">
+                                                    :fieldPlaceholder="__('servermanager::placeholders.sslExpiryDate')">
                                 </x-forms.datepicker>
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-type" style="display: none;">
@@ -279,7 +279,7 @@
                         <div class="row" id="ssl-details" style="display: none;">
                             <div class="col-lg-8">
                                 <x-forms.textarea fieldId="ssl_certificate_info" :fieldLabel="__('servermanager::app.hosting.sslCertificateInfo')" fieldName="ssl_certificate_info"
-                                                  :fieldPlaceholder="__('placeholders.sslCertificateInfo')">
+                                                  :fieldPlaceholder="__('servermanager::placeholders.sslCertificateInfo')">
                                 </x-forms.textarea>
                             </div>
                         </div>
@@ -295,7 +295,7 @@
                                 <div class="row">
                                     <div class="col-lg-4 col-md-6">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.hosting.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" fieldValue="7">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" fieldValue="7">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4 col-md-6">

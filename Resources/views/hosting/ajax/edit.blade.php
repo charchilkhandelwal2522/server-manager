@@ -256,7 +256,7 @@
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-expiry-date" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
                                 <x-forms.datepicker fieldId="ssl_expiry_date" :fieldLabel="__('servermanager::app.hosting.sslExpiryDate')" fieldName="ssl_expiry_date"
-                                                    :fieldPlaceholder="__('placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date?->format(company()->date_format)">
+                                                    :fieldPlaceholder="__('servermanager::placeholders.sslExpiryDate')" :fieldValue="$hosting->ssl_expiry_date?->format(company()->date_format)">
                                 </x-forms.datepicker>
                             </div>
                             <div class="col-lg-3 col-md-6" id="ssl-type" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
@@ -273,7 +273,7 @@
                         <div class="row" id="ssl-details" style="display: {{ $hosting->ssl_certificate ? 'block' : 'none' }};">
                             <div class="col-lg-8">
                                 <x-forms.textarea fieldId="ssl_certificate_info" :fieldLabel="__('servermanager::app.hosting.sslCertificateInfo')" fieldName="ssl_certificate_info"
-                                                  :fieldPlaceholder="__('placeholders.sslCertificateInfo')" :fieldValue="$hosting->ssl_certificate_info">
+                                                  :fieldPlaceholder="__('servermanager::placeholders.sslCertificateInfo')" :fieldValue="$hosting->ssl_certificate_info">
                                 </x-forms.textarea>
                             </div>
                         </div>
@@ -290,7 +290,7 @@
                                 <div class="row">
                                     <div class="col-lg-4">
                                         <x-forms.number fieldId="notification_days_before" :fieldLabel="__('servermanager::app.hosting.notificationDaysBefore')" fieldName="notification_days_before"
-                                                        :fieldPlaceholder="__('placeholders.notificationDaysBefore')" :fieldValue="$hosting->notification_days_before ?? 30">
+                                                        :fieldPlaceholder="__('servermanager::placeholders.notificationDaysBefore')" :fieldValue="$hosting->notification_days_before ?? 30">
                                         </x-forms.number>
                                     </div>
                                     <div class="col-lg-4">
