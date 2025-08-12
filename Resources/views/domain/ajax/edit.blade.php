@@ -83,12 +83,6 @@
                                 </x-forms.select>
                             </div>
 
-                            {{-- <div class="col-lg-3 col-md-6">
-                                <x-forms.datepicker fieldId="renewal_date" :fieldLabel="__('servermanager::app.domain.renewalDate')" fieldName="renewal_date"
-                                                    :fieldPlaceholder="__('placeholders.renewalDate')" :fieldValue="$domain->renewal_date ? $domain->renewal_date->format('Y-m-d') : ''">
-                                </x-forms.datepicker>
-                            </div> --}}
-
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="username" :fieldLabel="__('servermanager::app.domain.username')" fieldName="username"
                                               :fieldPlaceholder="__('servermanager::placeholders.username')" :fieldValue="$domain->username">
@@ -157,15 +151,6 @@
                                     <option value="biennially" {{ $domain->billing_cycle == 'biennially' ? 'selected' : '' }}>@lang('servermanager::app.biennially')</option>
                                 </x-forms.select>
                             </div>
-
-                            {{-- <div class="col-lg-3 col-md-6">
-                                <x-forms.select fieldId="assigned_to" :fieldLabel="__('app.assignedTo')" fieldName="assigned_to">
-                                    <option value="">@lang('app.selectEmployee')</option>
-                                    @foreach($users as $user)
-                                        <option value="{{ $user->id }}" {{ $domain->assigned_to == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
-                                    @endforeach
-                                </x-forms.select>
-                            </div> --}}
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.text fieldId="registrar_url" :fieldLabel="__('servermanager::app.domain.registrarUrl')" fieldName="registrar_url"

@@ -49,8 +49,6 @@
 @php
     $viewHostingPermission = user()->permission('view_hosting');
     $viewDomainPermission = user()->permission('view_domain');
-    $viewStatisticsPermission = user()->permission('view_server_statistics');
-    $viewActivitiesPermission = user()->permission('view_server_activities');
 @endphp
 
 @section('content')
@@ -111,29 +109,7 @@
                     </a>
                 </div>
             @endif
-
         </div>
-
-        <!-- QUICK ACTIONS START -->
-        {{-- <div class="row">
-            <div class="col-12">
-                <x-cards.data :title="__('servermanager::app.dashboard.quickActions')" :value="__('servermanager::app.dashboard.quickActionsDesc')">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <a href="{{ route('hosting.create') }}" class="btn btn-primary btn-block mb-3">
-                                <i class="fa fa-plus mr-2"></i>@lang('servermanager::app.hosting.addHosting')
-                            </a>
-                        </div>
-                        <div class="col-md-6">
-                            <a href="{{ route('domain.create') }}" class="btn btn-success btn-block mb-3">
-                                <i class="fa fa-plus mr-2"></i>@lang('servermanager::app.domain.addDomain')
-                            </a>
-                        </div>
-                    </div>
-                </x-cards.data>
-            </div>
-        </div> --}}
-        <!-- QUICK ACTIONS END -->
 
         <!-- EXPIRING ITEMS START -->
         @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
@@ -226,7 +202,9 @@
         <!-- EXPIRING ITEMS END -->
 
         <!-- RECENT ACTIVITIES START -->
-        @include('servermanager::dashboard.recent-activities')
+        @if(in_array('admin', user_roles()))
+            @include('servermanager::dashboard.recent-activities')
+        @endif
         <!-- RECENT ACTIVITIES END -->
 
     </div>

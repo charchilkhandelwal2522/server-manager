@@ -20,12 +20,6 @@
                                 </x-forms.text>
                             </div>
 
-                            {{-- <div class="col-lg-6 col-md-6">
-                                <x-forms.text fieldId="domain_name" :fieldLabel="__('servermanager::app.hosting.domainName')" fieldName="domain_name"
-                                              fieldRequired="true" :fieldPlaceholder="__('placeholders.domainName')" :fieldValue="$hosting->domain_name">
-                                </x-forms.text>
-                            </div> --}}
-
                             <div class="col-lg-3 col-md-6">
                                 <div class="form-group my-3">
                                     <label for="hosting_provider" class="f-14 text-dark-grey mb-12 text-capitalize">
@@ -172,15 +166,6 @@
                                     <option value="pending" {{ $hosting->status == 'pending' ? 'selected' : '' }}>@lang('servermanager::app.pending')</option>
                                 </x-forms.select>
                             </div>
-{{--
-                            <div class="col-lg-6 col-md-6">
-                                <x-forms.select fieldId="assigned_to" :fieldLabel="__('app.assignedTo')" fieldName="assigned_to">
-                                    <option value="">@lang('app.selectEmployee')</option>
-                                    @foreach($users as $user)
-                                        <option value="{{ $user->id }}" {{ $hosting->assigned_to == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
-                                    @endforeach
-                                </x-forms.select>
-                            </div> --}}
 
                             {{-- <div class="col-lg-6 col-md-6">
                                 <x-forms.text fieldId="disk_space" :fieldLabel="__('servermanager::app.hosting.diskSpace')" fieldName="disk_space"

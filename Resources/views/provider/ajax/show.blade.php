@@ -1,9 +1,3 @@
-{{-- <div class="modal-header">
-    <h5 class="modal-title">@lang('servermanager::app.provider.viewProvider')</h5>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-    </button>
-</div> --}}
 <?php
 $editProviderPermission = user()->permission('edit_provider');
 $deleteProviderPermission = user()->permission('delete_provider');

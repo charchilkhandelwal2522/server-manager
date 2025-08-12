@@ -55,18 +55,6 @@
                             :permission="($providerViewPermission != 'none' && $providerViewPermission != '')"
             />
 
-            <!-- NAV ITEM - STATISTICS -->
-            {{-- <x-sub-menu-item :link="route('server-manager.statistics')"
-                            :text="__('servermanager::app.menu.statistics')"
-                            :permission="($statisticsPermission != 'none' && $statisticsPermission != '')"
-            />
-
-            <!-- NAV ITEM - ACTIVITIES -->
-            <x-sub-menu-item :link="route('server-manager.activities')"
-                            :text="__('servermanager::app.menu.activities')"
-                            :permission="($activitiesPermission != 'none' && $activitiesPermission != '')"
-            /> --}}
-
         </div>
 
     </x-menu-item>
@@ -94,14 +82,6 @@ $(document).ready(function() {
     } else if (currentUrl.includes('/server-manager/provider')) {
         $('#sideMenuScroll li a[href*="server-manager/provider"]').addClass('active');
         $('#sideMenuScroll li a[href*="server-manager/provider"]').closest('li').removeClass('closeIt').addClass('openIt');
-        $('#sideMenuScroll li a[href*="server-manager"]').closest('li').removeClass('closeIt').addClass('openIt');
-    } else if (currentUrl.includes('/server-manager/statistics')) {
-        $('#sideMenuScroll li a[href*="server-manager/statistics"]').addClass('active');
-        $('#sideMenuScroll li a[href*="server-manager/statistics"]').closest('li').removeClass('closeIt').addClass('openIt');
-        $('#sideMenuScroll li a[href*="server-manager"]').closest('li').removeClass('closeIt').addClass('openIt');
-    } else if (currentUrl.includes('/server-manager/activities')) {
-        $('#sideMenuScroll li a[href*="server-manager/activities"]').addClass('active');
-        $('#sideMenuScroll li a[href*="server-manager/activities"]').closest('li').removeClass('closeIt').addClass('openIt');
         $('#sideMenuScroll li a[href*="server-manager"]').closest('li').removeClass('closeIt').addClass('openIt');
     } else if (currentUrl.includes('/server-manager') && !currentUrl.includes('/server-manager/')) {
         // Dashboard - exact match for server-manager without additional path

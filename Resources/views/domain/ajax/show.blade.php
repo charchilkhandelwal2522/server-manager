@@ -80,12 +80,6 @@ $deleteDomainPermission = user()->permission('delete_domain');
                             {{ $domain->whois_protection }}
                         </p>
                     </div>
-                    {{-- <div class="col-12 px-0 pb-3 d-lg-flex d-md-flex d-block">
-                        <p class="mb-0 text-lightest f-14 w-30 ">{{ __('app.createdBy') }}</p>
-                        <p class="mb-0 text-dark-grey f-14 text-wrap text-darkest-grey">
-                            {{ $domain->createdBy->name }}
-                        </p>
-                    </div> --}}
                     <div class="col-12 px-0 pb-3 d-lg-flex d-md-flex d-block">
                         <p class="mb-0 text-lightest f-14 w-30 ">{{ __('servermanager::app.domain.username') }}</p>
                         <p class="mb-0 text-dark-grey f-14 text-wrap text-darkest-grey">
