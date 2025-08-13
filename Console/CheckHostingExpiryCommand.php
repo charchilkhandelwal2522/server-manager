@@ -36,6 +36,6 @@ class CheckHostingExpiryCommand extends Command
         }
 
         $this->info('Hosting expiry check completed successfully.');
-        return 0;
+        return Command::SUCCESS;
     }
 }

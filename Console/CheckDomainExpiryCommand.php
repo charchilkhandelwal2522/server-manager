@@ -36,6 +36,6 @@ class CheckDomainExpiryCommand extends Command
         }
 
         $this->info('Domain expiry check completed successfully.');
-        return 0;
+        return Command::SUCCESS;
     }
 }
