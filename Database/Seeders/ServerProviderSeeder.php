@@ -25,6 +25,13 @@ class ServerProviderSeeder extends Seeder
      */
     public function seedProvidersForCompany(int $companyId): void
     {
+        // Set the company context for the seeder
+        $company = Company::find($companyId);
+        if ($company) {
+            // Set the company context
+            session(['company' => $company]);
+        }
+
         $providers = [
             // Cloud Hosting Providers
             [
@@ -368,18 +375,21 @@ class ServerProviderSeeder extends Seeder
         ];
 
         foreach ($providers as $providerData) {
-            DB::table('server_providers')->insert([
-                'company_id' => $companyId,
-                'name' => $providerData['name'],
-                'url' => $providerData['url'],
-                'type' => $providerData['type'],
-                'description' => $providerData['description'],
-                'status' => $providerData['status'],
-                'created_by' => 1, // Default admin user
-                'updated_by' => 1, // Default admin user
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            DB::table('server_providers')->updateOrInsert(
+                [
+                    'company_id' => $companyId,
+                    'name' => $providerData['name']
+                ],
+                [
+                    'url' => $providerData['url'],
+                    'type' => $providerData['type'],
+                    'description' => $providerData['description'],
+                    'status' => $providerData['status'],
+                    'created_by' => 1, // Default admin user
+                    'updated_by' => 1, // Default admin user
+                    'updated_at' => now(),
+                ]
+            );
         }
     }
 }
