@@ -7,6 +7,9 @@ use Modules\ServerManager\Console\ActivateModuleCommand;
 use Modules\ServerManager\Console\CheckHostingExpiryCommand;
 use Modules\ServerManager\Console\CheckDomainExpiryCommand;
 use Modules\ServerManager\Entities\ServerHosting;
+use Modules\ServerManager\Listeners\CompanyCreatedListener;
+use App\Events\NewCompanyCreatedEvent;
+use Illuminate\Support\Facades\Event;
 use Modules\ServerManager\Entities\ServerDomain;
 use Modules\ServerManager\Observers\ServerHostingObserver;
 use Modules\ServerManager\Observers\ServerDomainObserver;
@@ -33,6 +36,9 @@ class ServerManagerServiceProvider extends ServiceProvider
         // Register observers
         ServerHosting::observe(ServerHostingObserver::class);
         ServerDomain::observe(ServerDomainObserver::class);
+
+        // Register event listeners
+        Event::listen(NewCompanyCreatedEvent::class, CompanyCreatedListener::class);
     }
 
     /**
