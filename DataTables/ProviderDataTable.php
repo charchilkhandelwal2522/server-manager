@@ -8,6 +8,7 @@ use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Scopes\CompanyScope;
 
 class ProviderDataTable extends BaseDataTable
 {
@@ -56,14 +57,6 @@ class ProviderDataTable extends BaseDataTable
 
         $datatables->editColumn('status', function ($row) {
             return '<span class="badge ' . $row->getStatusBadgeClass() . '">' . ucfirst($row->status) . '</span>';
-        });
-
-        $datatables->editColumn('created_by', function ($row) {
-            return $row->createdBy ? $row->createdBy->name : '-';
-        });
-
-        $datatables->editColumn('created_at', function ($row) {
-            return $row->created_at->format(company()->date_format);
         });
 
         $datatables->addColumn('action', function ($row) {
@@ -134,7 +127,8 @@ class ProviderDataTable extends BaseDataTable
             $endDate = companyToDateString($request->endDate);
         }
 
-        $providers = $model->where('company_id', company()->id)
+        $providers = $model->withoutGlobalScope(CompanyScope::class)
+            ->where('company_id', company()->id)
             ->with(['createdBy']);
 
         if ($request->searchText != '' && $request->searchText !== null) {
@@ -234,8 +228,6 @@ class ProviderDataTable extends BaseDataTable
             __('servermanager::app.provider.url') => ['data' => 'url', 'name' => 'url', 'title' => __('servermanager::app.provider.url'), 'width' => '30%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.provider.type') => ['data' => 'type', 'name' => 'type', 'title' => __('servermanager::app.provider.type'), 'width' => '25%', 'orderable' => true, 'searchable' => true],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'width' => '25%', 'exportable' => false, 'title' => __('app.status'), 'orderable' => true, 'searchable' => false],
-            // __('app.createdBy') => ['data' => 'created_by', 'name' => 'created_by', 'title' => __('app.createdBy'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
-            // __('app.createdAt') => ['data' => 'created_at', 'name' => 'created_at', 'title' => __('app.createdAt'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
         ];
 
         $action = [

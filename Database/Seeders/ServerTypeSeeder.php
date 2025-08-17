@@ -25,6 +25,13 @@ class ServerTypeSeeder extends Seeder
      */
     public function seedServerTypesForCompany(int $companyId): void
     {
+        // Set the company context for the seeder
+        $company = Company::find($companyId);
+        if ($company) {
+            // Set the company context
+            session(['company' => $company]);
+        }
+
         $serverTypes = [
             // Shared Hosting
             [
@@ -344,17 +351,20 @@ class ServerTypeSeeder extends Seeder
         ];
 
         foreach ($serverTypes as $serverTypeData) {
-            DB::table('server_types')->insert([
-                'company_id' => $companyId,
-                'name' => $serverTypeData['name'],
-                'slug' => $serverTypeData['slug'],
-                'description' => $serverTypeData['description'],
-                'status' => $serverTypeData['status'],
-                'created_by' => 1, // Default admin user
-                'updated_by' => 1, // Default admin user
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            DB::table('server_types')->updateOrInsert(
+                [
+                    'company_id' => $companyId,
+                    'slug' => $serverTypeData['slug']
+                ],
+                [
+                    'name' => $serverTypeData['name'],
+                    'description' => $serverTypeData['description'],
+                    'status' => $serverTypeData['status'],
+                    'created_by' => 1, // Default admin user
+                    'updated_by' => 1, // Default admin user
+                    'updated_at' => now(),
+                ]
+            );
         }
     }
 }

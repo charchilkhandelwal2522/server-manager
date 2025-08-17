@@ -135,7 +135,7 @@
                                                     {{ $hosting->name }}
                                                 </a>
                                             </td>
-                                            <td>{{ $hosting->hosting_provider }}</td>
+                                            <td>{{ $hosting->provider->name }}</td>
                                             <td>{{ $hosting->renewal_date->format('M d, Y') }}</td>
                                             {{-- <td> --}}
                                                 {{-- <x-status :value="$hosting->status" /> --}}
@@ -178,7 +178,7 @@
                                                     {{ $domain->domain_name }}
                                                 </a>
                                             </td>
-                                            <td>{{ $domain->domain_provider }}</td>
+                                            <td>{{ $domain->provider->name }}</td>
                                             <td>{{ $domain->expiry_date->format('M d, Y') }}</td>
                                             {{-- <td> --}}
                                                 {{-- <x-status :value="$domain->status" /> --}}

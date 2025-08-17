@@ -7,9 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Company;
 use App\Models\User;
+use App\Traits\HasCompany;
 
 class ServerProvider extends Model
 {
+    use HasCompany;
+
     protected $fillable = [
         'company_id',
         'name',
@@ -133,6 +136,11 @@ class ServerProvider extends Model
         static::creating(function ($provider) {
             if (auth()->check()) {
                 $provider->created_by = auth()->id();
+            }
+
+            // Ensure company_id is set if not already set
+            if (!$provider->company_id && company()) {
+                $provider->company_id = company()->id;
             }
         });
 

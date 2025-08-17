@@ -8,6 +8,7 @@ use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Scopes\CompanyScope;
 
 class DomainDataTable extends BaseDataTable
 {
@@ -140,7 +141,8 @@ class DomainDataTable extends BaseDataTable
             $endDate = companyToDateString($request->endDate);
         }
 
-        $domains = $model->where('company_id', company()->id)
+        $domains = $model->withoutGlobalScope(CompanyScope::class)
+            ->where('company_id', company()->id)
             ->with(['assignedTo', 'createdBy', 'hosting', 'provider']);
 
         if ($request->searchText != '' && $request->searchText !== null) {
