@@ -24,9 +24,6 @@ class EventServiceProvider extends ServiceProvider
         'Modules\ServerManager\Events\DomainUpdated' => [
             // Add listeners when needed
         ],
-        'App\Events\NewCompanyCreatedEvent' => [
-            'Modules\ServerManager\Listeners\NewCompanyCreatedListener',
-        ],
     ];
 
     /**

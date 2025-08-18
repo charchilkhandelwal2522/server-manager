@@ -38,7 +38,7 @@ class ServerManagerServiceProvider extends ServiceProvider
         ServerDomain::observe(ServerDomainObserver::class);
 
         // Register event listeners
-        // Event::listen(NewCompanyCreatedEvent::class, CompanyCreatedListener::class);
+        Event::listen(NewCompanyCreatedEvent::class, CompanyCreatedListener::class);
     }
 
     /**

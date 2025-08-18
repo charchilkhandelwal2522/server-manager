@@ -2,6 +2,7 @@
 
 namespace Modules\ServerManager\Listeners;
 
+use App\Events\NewCompanyCreatedEvent;
 use Modules\ServerManager\Entities\ServerSetting;
 
 class CompanyCreatedListener
@@ -9,12 +10,18 @@ class CompanyCreatedListener
     /**
      * Handle the event.
      *
-     * @param  object  $event
+     * @param NewCompanyCreatedEvent $event
      * @return void
      */
-    // public function handle($event)
-    // {
-    //     $company = $event->company;
-    //     ServerSetting::addModuleSetting($company);
-    // }
+    public function handle(NewCompanyCreatedEvent $event)
+    {
+        $company = $event->company;
+
+        if (isRunningInConsoleOrSeeding()) {
+            return;
+        }
+
+        // Initialize ServerManager module settings for the new company
+        ServerSetting::addModuleSetting($company);
+    }
 }
