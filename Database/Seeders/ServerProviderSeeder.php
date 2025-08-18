@@ -385,9 +385,6 @@ class ServerProviderSeeder extends Seeder
                     'type' => $providerData['type'],
                     'description' => $providerData['description'],
                     'status' => $providerData['status'],
-                    'created_by' => 1, // Default admin user
-                    'updated_by' => 1, // Default admin user
-                    'updated_at' => now(),
                 ]
             );
         }

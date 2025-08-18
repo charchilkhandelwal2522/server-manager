@@ -360,9 +360,6 @@ class ServerTypeSeeder extends Seeder
                     'name' => $serverTypeData['name'],
                     'description' => $serverTypeData['description'],
                     'status' => $serverTypeData['status'],
-                    'created_by' => 1, // Default admin user
-                    'updated_by' => 1, // Default admin user
-                    'updated_at' => now(),
                 ]
             );
         }
