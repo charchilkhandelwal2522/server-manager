@@ -5,6 +5,7 @@ namespace Modules\ServerManager\Listeners;
 use App\Events\NewCompanyCreatedEvent;
 use Modules\ServerManager\Entities\ServerSetting;
 
+
 class CompanyCreatedListener
 {
     /**
@@ -23,5 +24,7 @@ class CompanyCreatedListener
 
         // Initialize ServerManager module settings for the new company
         ServerSetting::addModuleSetting($company);
+
+        ServerSetting::seedInitialData($company);
     }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Company;
 use App\Models\ModuleSetting;
+use App\Scopes\CompanyScope;
 
 class ServerSetting extends Model
 {
@@ -58,7 +59,6 @@ class ServerSetting extends Model
     {
         self::permissions($company);
         self::defaultSettings($company);
-        self::seedInitialData($company);
     }
 
     /**
@@ -88,14 +88,14 @@ class ServerSetting extends Model
     {
         // Add company ID to null module settings if needed
         if ($company->id == 1) {
-            \App\Models\ModuleSetting::withoutGlobalScope(\App\Scopes\CompanyScope::class)
+            \App\Models\ModuleSetting::withoutGlobalScope(CompanyScope::class)
                 ->where('module_name', self::MODULE_NAME)
                 ->whereNull('company_id')
                 ->update(['company_id' => $company->id]);
         }
 
         // Get module permissions
-        $modulePermissions = \App\Models\Module::withoutGlobalScope(\App\Scopes\SuperAdminModuleScope::class)
+        $modulePermissions = \App\Models\Module::withoutGlobalScope(CompanyScope::class)
             ->with('permissionsAll')
             ->where('module_name', self::MODULE_NAME)
             ->first();

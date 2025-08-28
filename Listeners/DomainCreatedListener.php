@@ -6,7 +6,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
 use Modules\ServerManager\Events\DomainCreated;
-use Modules\ServerManager\Notifications\DomainCreatedNotification;
 
 class DomainCreatedListener implements ShouldQueue
 {
@@ -26,11 +25,6 @@ class DomainCreatedListener implements ShouldQueue
     public function handle(DomainCreated $event): void
     {
         $domain = $event->domain;
-
-        // Send notification to assigned user if any
-        if ($domain->assigned_to) {
-            $domain->assignedTo->notify(new DomainCreatedNotification($domain));
-        }
 
         // Log additional information if needed
         Log::info('Domain created: ' . $domain->domain_name, [

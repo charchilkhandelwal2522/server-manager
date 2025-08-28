@@ -6,7 +6,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
 use Modules\ServerManager\Events\HostingCreated;
-use Modules\ServerManager\Notifications\HostingCreatedNotification;
 
 class HostingCreatedListener implements ShouldQueue
 {
@@ -26,11 +25,6 @@ class HostingCreatedListener implements ShouldQueue
     public function handle(HostingCreated $event): void
     {
         $hosting = $event->hosting;
-
-        // Send notification to assigned user if any
-        if ($hosting->assigned_to) {
-            $hosting->assignedTo->notify(new HostingCreatedNotification($hosting));
-        }
 
         // Log additional information if needed
         Log::info('Hosting created: ' . $hosting->name, [
