@@ -74,40 +74,6 @@ return new class extends Migration
             );
         }
 
-        // Get all companies
-        $companies = Company::all();
-
-        foreach ($companies as $company) {
-            // Get admin role for this company
-            $adminRole = Role::where('company_id', $company->id)
-                ->where('name', 'admin')
-                ->first();
-
-            if ($adminRole) {
-                // Get all provider permissions for this module
-                $providerPermissions = Permission::where('module_id', $module->id)
-                    ->whereIn('name', ['view_provider', 'add_provider', 'edit_provider', 'delete_provider', 'export_provider'])
-                    ->get();
-
-                // Assign all permissions to admin role using upsert
-                $adminRolePermissions = [];
-                foreach ($providerPermissions as $permission) {
-                    $adminRolePermissions[] = [
-                        'permission_id' => $permission->id,
-                        'role_id' => $adminRole->id,
-                        'permission_type_id' => 4, // 'all' permission
-                    ];
-                }
-
-                if (!empty($adminRolePermissions)) {
-                    PermissionRole::upsert(
-                        $adminRolePermissions,
-                        ['permission_id', 'role_id'],
-                        ['permission_type_id']
-                    );
-                }
-            }
-        }
     }
 
     /**

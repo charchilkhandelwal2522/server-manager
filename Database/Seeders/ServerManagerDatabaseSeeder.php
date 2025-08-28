@@ -5,6 +5,8 @@ namespace Modules\ServerManager\Database\Seeders;
 use App\Models\Company;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
+use Modules\ServerManager\Database\Seeders\ServerProviderSeeder;
+use Modules\ServerManager\Database\Seeders\ServerTypeSeeder;
 
 class ServerManagerDatabaseSeeder extends Seeder
 {
