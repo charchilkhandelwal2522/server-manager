@@ -4,7 +4,8 @@ namespace Modules\ServerManager\Listeners;
 
 use App\Events\NewCompanyCreatedEvent;
 use Modules\ServerManager\Entities\ServerSetting;
-
+use Modules\ServerManager\Database\Seeders\ServerProviderSeeder;
+use Modules\ServerManager\Database\Seeders\ServerTypeSeeder;
 
 class CompanyCreatedListener
 {
@@ -25,6 +26,20 @@ class CompanyCreatedListener
         // Initialize ServerManager module settings for the new company
         ServerSetting::addModuleSetting($company);
 
-        ServerSetting::seedInitialData($company);
+        $this->seedInitialData($company);
+    }
+
+    /**
+     * Seed initial data for the module
+     */
+    private static function seedInitialData($company)
+    {
+        // Seed server providers
+        $providerSeeder = new ServerProviderSeeder();
+        $providerSeeder->seedProvidersForCompany($company->id);
+
+        // Seed server types
+        $serverTypeSeeder = new ServerTypeSeeder();
+        $serverTypeSeeder->seedServerTypesForCompany($company->id);
     }
 }

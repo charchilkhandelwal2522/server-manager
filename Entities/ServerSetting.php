@@ -246,17 +246,4 @@ class ServerSetting extends Model
         }
     }
 
-    /**
-     * Seed initial data for the module
-     */
-    private static function seedInitialData($company)
-    {
-        // Seed server providers
-        $providerSeeder = new \Modules\ServerManager\Database\Seeders\ServerProviderSeeder();
-        $providerSeeder->seedProvidersForCompany($company->id);
-
-        // Seed server types
-        $serverTypeSeeder = new \Modules\ServerManager\Database\Seeders\ServerTypeSeeder();
-        $serverTypeSeeder->seedServerTypesForCompany($company->id);
-    }
 }
