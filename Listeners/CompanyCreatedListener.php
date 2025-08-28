@@ -18,11 +18,7 @@ class CompanyCreatedListener
     public function handle(NewCompanyCreatedEvent $event)
     {
         $company = $event->company;
-
-        if (isRunningInConsoleOrSeeding()) {
-            return;
-        }
-
+        
         // Initialize ServerManager module settings for the new company
         ServerSetting::addModuleSetting($company);
 
@@ -32,7 +28,7 @@ class CompanyCreatedListener
     /**
      * Seed initial data for the module
      */
-    private static function seedInitialData($company)
+    public static function seedInitialData($company)
     {
         // Seed server providers
         $providerSeeder = new ServerProviderSeeder();

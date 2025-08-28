@@ -3,6 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Modules\ServerManager\Listeners\CompanyCreatedListener;
+use App\Models\Company;
 
 class CreateServerTypesTable extends Migration
 {
@@ -31,6 +33,12 @@ class CreateServerTypesTable extends Migration
             // Add unique constraint on company_id and slug combination
             $table->unique(['company_id', 'slug'], 'server_types_company_slug_unique');
         });
+
+        $companies = Company::all();
+
+        foreach ($companies as $company) {
+            CompanyCreatedListener::seedInitialData($company);
+        }
     }
 
     /**

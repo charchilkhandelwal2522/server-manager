@@ -27,10 +27,6 @@ class ServerTypeSeeder extends Seeder
     {
         // Set the company context for the seeder
         $company = Company::find($companyId);
-        if ($company) {
-            // Set the company context
-            session(['company' => $company]);
-        }
 
         $serverTypes = [
             // Shared Hosting
