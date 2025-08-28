@@ -61,7 +61,7 @@ return new class extends Migration
 
         // Create or update permissions
         foreach ($providerPermissions as $permissionData) {
-            $permission = Permission::updateOrCreate(
+            Permission::updateOrCreate(
                 [
                     'name' => $permissionData['name'],
                     'module_id' => $module->id,
@@ -89,16 +89,21 @@ return new class extends Migration
                     ->whereIn('name', ['view_provider', 'add_provider', 'edit_provider', 'delete_provider', 'export_provider'])
                     ->get();
 
-                // Assign all permissions to admin role
+                // Assign all permissions to admin role using upsert
+                $adminRolePermissions = [];
                 foreach ($providerPermissions as $permission) {
-                    PermissionRole::updateOrCreate(
-                        [
-                            'permission_id' => $permission->id,
-                            'role_id' => $adminRole->id,
-                        ],
-                        [
-                            'permission_type_id' => 4, // 'all' permission
-                        ]
+                    $adminRolePermissions[] = [
+                        'permission_id' => $permission->id,
+                        'role_id' => $adminRole->id,
+                        'permission_type_id' => 4, // 'all' permission
+                    ];
+                }
+
+                if (!empty($adminRolePermissions)) {
+                    PermissionRole::upsert(
+                        $adminRolePermissions,
+                        ['permission_id', 'role_id'],
+                        ['permission_type_id']
                     );
                 }
             }
@@ -121,11 +126,6 @@ return new class extends Migration
         $providerPermissions = Permission::where('module_id', $module->id)
             ->whereIn('name', ['view_provider', 'add_provider', 'edit_provider', 'delete_provider', 'export_provider'])
             ->get();
-
-        // Delete permission roles
-        foreach ($providerPermissions as $permission) {
-            PermissionRole::where('permission_id', $permission->id)->delete();
-        }
 
         // Delete permissions
         foreach ($providerPermissions as $permission) {

@@ -80,7 +80,7 @@ class AddServermanagerPermissions extends Migration
 
         // Create or update permissions
         foreach ($serverManagerPermissions as $permissionData) {
-            $permission = Permission::updateOrCreate(
+            Permission::updateOrCreate(
                 [
                     'name' => $permissionData['name'],
                     'module_id' => $module->id,
@@ -104,74 +104,94 @@ class AddServermanagerPermissions extends Migration
             // Get all Server Manager permissions
             $serverManagerPermissions = Permission::where('module_id', $module->id)->get();
 
-            // Assign all permissions to admin role
+            // Assign all permissions to admin role using upsert
             if ($adminRole) {
+                $adminRolePermissions = [];
                 foreach ($serverManagerPermissions as $permission) {
-                    PermissionRole::updateOrCreate(
-                        [
-                            'permission_id' => $permission->id,
-                            'role_id' => $adminRole->id,
-                        ],
-                        [
-                            'permission_type_id' => 4, // All permissions
-                        ]
+                    $adminRolePermissions[] = [
+                        'permission_id' => $permission->id,
+                        'role_id' => $adminRole->id,
+                        'permission_type_id' => 4, // All permissions
+                    ];
+                }
+
+                if (!empty($adminRolePermissions)) {
+                    PermissionRole::upsert(
+                        $adminRolePermissions,
+                        ['permission_id', 'role_id'],
+                        ['permission_type_id']
                     );
                 }
 
-                // Assign permissions to admin users
+                // Assign permissions to admin users using upsert
                 $adminUsers = User::whereHas('roles', function ($query) use ($adminRole) {
                     $query->where('role_id', $adminRole->id);
                 })->get();
 
                 foreach ($adminUsers as $adminUser) {
+                    $adminUserPermissions = [];
                     foreach ($serverManagerPermissions as $permission) {
-                        UserPermission::updateOrCreate(
-                            [
-                                'permission_id' => $permission->id,
-                                'user_id' => $adminUser->id,
-                            ],
-                            [
-                                'permission_type_id' => 4, // All permissions
-                            ]
+                        $adminUserPermissions[] = [
+                            'permission_id' => $permission->id,
+                            'user_id' => $adminUser->id,
+                            'permission_type_id' => 4, // All permissions
+                        ];
+                    }
+
+                    if (!empty($adminUserPermissions)) {
+                        UserPermission::upsert(
+                            $adminUserPermissions,
+                            ['permission_id', 'user_id'],
+                            ['permission_type_id']
                         );
                     }
                 }
             }
 
-            // Assign view permissions to employee role (more restricted)
+            // Assign view permissions to employee role (more restricted) using upsert
             if ($employeeRole) {
                 $viewPermissions = $serverManagerPermissions->whereIn('name', [
                     'view_hosting',
                     'view_domain'
                 ]);
 
+                $employeeRolePermissions = [];
                 foreach ($viewPermissions as $permission) {
-                    PermissionRole::updateOrCreate(
-                        [
-                            'permission_id' => $permission->id,
-                            'role_id' => $employeeRole->id,
-                        ],
-                        [
-                            'permission_type_id' => 5, // None by default, can be changed by admin
-                        ]
+                    $employeeRolePermissions[] = [
+                        'permission_id' => $permission->id,
+                        'role_id' => $employeeRole->id,
+                        'permission_type_id' => 5, // None by default, can be changed by admin
+                    ];
+                }
+
+                if (!empty($employeeRolePermissions)) {
+                    PermissionRole::upsert(
+                        $employeeRolePermissions,
+                        ['permission_id', 'role_id'],
+                        ['permission_type_id']
                     );
                 }
 
-                // Assign permissions to employee users
+                // Assign permissions to employee users using upsert
                 $employeeUsers = User::whereHas('roles', function ($query) use ($employeeRole) {
                     $query->where('role_id', $employeeRole->id);
                 })->get();
 
                 foreach ($employeeUsers as $employeeUser) {
+                    $employeeUserPermissions = [];
                     foreach ($viewPermissions as $permission) {
-                        UserPermission::updateOrCreate(
-                            [
-                                'permission_id' => $permission->id,
-                                'user_id' => $employeeUser->id,
-                            ],
-                            [
-                                'permission_type_id' => 5, // None by default
-                            ]
+                        $employeeUserPermissions[] = [
+                            'permission_id' => $permission->id,
+                            'user_id' => $employeeUser->id,
+                            'permission_type_id' => 5, // None by default
+                        ];
+                    }
+
+                    if (!empty($employeeUserPermissions)) {
+                        UserPermission::upsert(
+                            $employeeUserPermissions,
+                            ['permission_id', 'user_id'],
+                            ['permission_type_id']
                         );
                     }
                 }
