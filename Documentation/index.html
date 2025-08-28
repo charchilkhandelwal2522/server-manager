@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Worksuite - ServerManager Module</title>
+        <meta name="description" content="ServerManager Module Documentation for Worksuite" />
+        <meta name="author" content="Ajay Kumar Choudhary" />
+        <meta name="copyright" content="Ajay Kumar Choudhary" />
+        <meta name="generator" content="Documenter v2.0 http://rxa.li/documenter" />
+        <meta name="date" content="2024-01-01T00:00:00+02:00" />
+
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Custom Tailwind Config -->
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: {
+                                50: '#f0f9ff',
+                                100: '#e0f2fe',
+                                200: '#bae6fd',
+                                300: '#7dd3fc',
+                                400: '#38bdf8',
+                                500: '#0ea5e9',
+                                600: '#0284c7',
+                                700: '#0369a1',
+                                800: '#075985',
+                                900: '#0c4a6e',
+                            },
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style>
+            /* Custom scrollbar */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #f1f5f9;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 4px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+
+            /* Smooth scrolling */
+            html {
+                scroll-behavior: smooth;
+            }
+
+            /* Custom selection */
+            ::selection {
+                background: #0ea5e9;
+                color: #ffffff;
+            }
+        </style>
+    </head>
+
+    <body class="bg-gray-50 text-gray-900 font-sans">
+        <!-- Sidebar -->
+        <div class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white shadow-lg overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
+                            ></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold">ServerManager</h1>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="#cover" class="nav-link active" data-section="cover">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"
+                                ></path>
+                            </svg>
+                            Start
+                        </span>
+                    </a>
+                    <a href="#description" class="nav-link" data-section="description">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                ></path>
+                            </svg>
+                            Description
+                        </span>
+                    </a>
+                    <a href="#requirements" class="nav-link" data-section="requirements">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                ></path>
+                            </svg>
+                            Server Requirements
+                        </span>
+                    </a>
+                    <a href="#installation" class="nav-link" data-section="installation">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"
+                                ></path>
+                            </svg>
+                            Installation
+                        </span>
+                    </a>
+                    <a href="#documentation" class="nav-link" data-section="documentation">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                ></path>
+                            </svg>
+                            Documentation
+                        </span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-700">
+                <p class="text-xs text-gray-400">
+                    Copyright Ajay Kumar Choudhary 2024<br />
+                    Made with <a href="http://rxa.li/documenter" class="text-primary-400 hover:text-primary-300">Documenter v2.0</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="ml-64 min-h-screen">
+            <!-- Cover Section -->
+            <section id="cover" class="section active">
+                <div class="max-w-4xl mx-auto px-8 py-16">
+                    <div class="text-center mb-12">
+                        <h1 class="text-5xl font-bold text-gray-900 mb-4">Worksuite</h1>
+                        <h2 class="text-3xl font-semibold text-primary-600 mb-8">ServerManager Module</h2>
+                        <div class="w-24 h-1 bg-primary-500 mx-auto"></div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                    ></path>
+                                </svg>
+                                <span>Created: 1 Jan 2024</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                                    ></path>
+                                </svg>
+                                <span>Latest update: 1 Jan 2024</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                    ></path>
+                                </svg>
+                                <span>by: ajay138</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                    ></path>
+                                </svg>
+                                <a href="mailto:support@froiden.freshdesk.com" class="text-primary-600 hover:text-primary-700"
+                                    >support@froiden.freshdesk.com</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary-50 border border-primary-200 rounded-lg p-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Thank you for purchasing the ServerManager module for Worksuite. This module provides comprehensive server
+                            management capabilities for your Worksuite installation. If you have any questions that are beyond the scope of
+                            this documentation, please feel free to contact us via email. Thanks so much!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Description Section -->
+            <section id="description" class="section hidden">
+                <div class="max-w-4xl mx-auto px-8 py-16">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Description</h2>
+                        <div class="w-16 h-1 bg-primary-500"></div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                The ServerManager module is a powerful addition to Worksuite that provides comprehensive server management
+                                capabilities. This module allows you to monitor, manage, and maintain your server infrastructure directly
+                                from within the Worksuite interface.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+                                        <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                                            ></path>
+                                        </svg>
+                                        Server Monitoring
+                                    </h3>
+                                    <p class="text-gray-600">
+                                        Real-time monitoring of server performance, resource usage, and system health.
+                                    </p>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+                                        <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                                            ></path>
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                                            ></path>
+                                        </svg>
+                                        Configuration Management
+                                    </h3>
+                                    <p class="text-gray-600">Centralized management of server configurations and settings.</p>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+                                        <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            ></path>
+                                        </svg>
+                                        Automated Tasks
+                                    </h3>
+                                    <p class="text-gray-600">Schedule and automate routine server maintenance tasks.</p>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+                                        <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                                            ></path>
+                                        </svg>
+                                        Security Management
+                                    </h3>
+                                    <p class="text-gray-600">Enhanced security features and access control management.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Server Requirements Section -->
+            <section id="requirements" class="section hidden">
+                <div class="max-w-4xl mx-auto px-8 py-16">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Server Requirements</h2>
+                        <div class="w-16 h-1 bg-primary-500"></div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <p class="text-lg text-gray-700 mb-6">
+                            The server needs to meet the following requirements to run the ServerManager module:
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">1</span>
+                                </div>
+                                <span class="text-gray-700">PHP >= 8.1.0</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">2</span>
+                                </div>
+                                <span class="text-gray-700">OpenSSL PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">3</span>
+                                </div>
+                                <span class="text-gray-700">PDO PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">4</span>
+                                </div>
+                                <span class="text-gray-700">Mbstring PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">5</span>
+                                </div>
+                                <span class="text-gray-700">Tokenizer PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">6</span>
+                                </div>
+                                <span class="text-gray-700">XML PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">7</span>
+                                </div>
+                                <span class="text-gray-700">GD PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">8</span>
+                                </div>
+                                <span class="text-gray-700">Fileinfo PHP Extension</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">9</span>
+                                </div>
+                                <span class="text-gray-700">SSH2 PHP Extension (for remote server management)</span>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-primary-600 font-semibold">10</span>
+                                </div>
+                                <span class="text-gray-700">Curl PHP Extension</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section id="installation" class="section hidden">
+                <div class="max-w-4xl mx-auto px-8 py-16">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Installation</h2>
+                        <div class="w-16 h-1 bg-primary-500"></div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Module Installation Guide</h3>
+                            <p class="text-gray-600 mb-6">
+                                Follow the comprehensive installation guide to set up the ServerManager module.
+                            </p>
+                            <a
+                                href="https://froiden.freshdesk.com/support/solutions/articles/43000569531-module-installation"
+                                target="_blank"
+                                class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors duration-200"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                                    ></path>
+                                </svg>
+                                View Installation Guide
+                            </a>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-yellow-600 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                                    ></path>
+                                </svg>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-yellow-800 mb-2">Important Notes</h4>
+                                    <ul class="text-yellow-700 space-y-1">
+                                        <li>• Ensure you have a backup of your Worksuite installation before installing the module</li>
+                                        <li>• The module requires appropriate server permissions to function properly</li>
+                                        <li>• Make sure all required PHP extensions are enabled on your server</li>
+                                        <li>• Contact your hosting provider if you need assistance with server configuration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documentation Section -->
+            <section id="documentation" class="section hidden">
+                <div class="max-w-4xl mx-auto px-8 py-16">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Documentation</h2>
+                        <div class="w-16 h-1 bg-primary-500"></div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Step 1: Access Documentation</h3>
+                            <p class="text-gray-700 mb-6">
+                                Visit our comprehensive documentation portal for detailed ServerManager module documentation, including
+                                setup guides, configuration options, and troubleshooting tips.
+                            </p>
+                            <a
+                                href="https://froiden.freshdesk.com/support/solutions/categories/43000365815/folders/43000566133"
+                                target="_blank"
+                                class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors duration-200"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                    ></path>
+                                </svg>
+                                View Full Documentation
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-3">Quick Start Guide</h4>
+                                <p class="text-gray-600 mb-4">
+                                    Get up and running with ServerManager in minutes with our step-by-step quick start guide.
+                                </p>
+                                <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Read Quick Start →</a>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-3">API Reference</h4>
+                                <p class="text-gray-600 mb-4">
+                                    Complete API documentation for integrating ServerManager with your custom applications.
+                                </p>
+                                <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">View API Docs →</a>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-3">Troubleshooting</h4>
+                                <p class="text-gray-600 mb-4">Common issues and solutions to help you resolve problems quickly.</p>
+                                <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Troubleshooting Guide →</a>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-3">Video Tutorials</h4>
+                                <p class="text-gray-600 mb-4">Watch video tutorials to learn ServerManager features and best practices.</p>
+                                <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Watch Videos →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Navigation Script -->
+        <script>
+            // Navigation functionality
+            document.addEventListener('DOMContentLoaded', function () {
+                const navLinks = document.querySelectorAll('.nav-link');
+                const sections = document.querySelectorAll('.section');
+
+                // Add click event listeners to navigation links
+                navLinks.forEach((link) => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+
+                        const targetId = this.getAttribute('href').substring(1);
+
+                        // Hide all sections
+                        sections.forEach((section) => {
+                            section.classList.add('hidden');
+                        });
+
+                        // Show target section
+                        document.getElementById(targetId).classList.remove('hidden');
+
+                        // Update active navigation link
+                        navLinks.forEach((navLink) => {
+                            navLink.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    });
+                });
+
+                // Add hover effects to navigation links
+                navLinks.forEach((link) => {
+                    link.addEventListener('mouseenter', function () {
+                        this.classList.add('hover:bg-gray-800');
+                    });
+
+                    link.addEventListener('mouseleave', function () {
+                        this.classList.remove('hover:bg-gray-800');
+                    });
+                });
+            });
+        </script>
+
+        <style>
+            /* Navigation link styles */
+            .nav-link {
+                @apply block px-4 py-3 text-gray-300 rounded-lg transition-colors duration-200;
+            }
+
+            .nav-link:hover {
+                @apply bg-gray-800 text-white;
+            }
+
+            .nav-link.active {
+                @apply bg-primary-600 text-white;
+            }
+
+            /* Section transitions */
+            .section {
+                @apply transition-opacity duration-300;
+            }
+
+            .section.hidden {
+                @apply opacity-0 pointer-events-none;
+            }
+
+            .section:not(.hidden) {
+                @apply opacity-100;
+            }
+        </style>
+    </body>
+</html>
