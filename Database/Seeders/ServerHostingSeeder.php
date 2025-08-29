@@ -25,11 +25,12 @@ class ServerHostingSeeder extends Seeder
         $projects = Project::where('company_id', $companyId)->pluck('id')->toArray();
         $clients = ClientDetails::where('company_id', $companyId)->pluck('id')->toArray();
 
-        ServerHosting::factory()
-            ->count(20)
-            ->make()
-            ->each(function (ServerHosting $hosting) use ($companyId, $faker, $users, $projects, $clients) {
-                $hosting->company_id = $companyId;
+        if(!empty($users)) {
+            ServerHosting::factory()
+                ->count(20)
+                ->make()
+                ->each(function (ServerHosting $hosting) use ($companyId, $faker, $users, $projects, $clients) {
+                    $hosting->company_id = $companyId;
 
                 // Assign random user if available
                 if (!empty($users)) {
@@ -48,7 +49,10 @@ class ServerHostingSeeder extends Seeder
                     $hosting->client_id = $faker->optional(0.6)->randomElement($clients);
                 }
 
+                $hosting->ssl_certificate = $faker->boolean();
+
                 $hosting->save();
             });
+        }
     }
 }
