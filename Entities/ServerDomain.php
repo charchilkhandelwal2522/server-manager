@@ -5,6 +5,7 @@ namespace Modules\ServerManager\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Company;
 use App\Models\User;
 use App\Models\Project;
@@ -12,6 +13,7 @@ use App\Models\ClientDetails;
 
 class ServerDomain extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'company_id',
         'domain_name',
