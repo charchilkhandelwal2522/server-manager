@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\ServerManager\Database\factories\ServerDomainFactory;
 use App\Models\Company;
 use App\Models\User;
 use App\Models\Project;
@@ -279,5 +280,15 @@ class ServerDomain extends Model
             // If decryption fails, return the original value (might be already decrypted)
             return $value;
         }
+    }
+
+    /**
+     * Create a new factory instance for the model.
+     *
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
+    protected static function newFactory()
+    {
+        return ServerDomainFactory::new();
     }
 }
