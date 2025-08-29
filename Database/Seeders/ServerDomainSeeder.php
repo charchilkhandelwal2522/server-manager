@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Project;
 use App\Models\ClientDetails;
 use Illuminate\Database\Seeder;
+use Modules\ServerManager\Entities\ServerProvider;
 
 class ServerDomainSeeder extends Seeder
 {
@@ -26,12 +27,21 @@ class ServerDomainSeeder extends Seeder
         $projects = Project::where('company_id', $companyId)->pluck('id')->toArray();
         $clients = ClientDetails::where('company_id', $companyId)->pluck('id')->toArray();
 
+        $providers = ServerProvider::where('company_id', $companyId)
+            ->where(function($query) {
+                $query->where('type', 'hosting')
+                      ->orWhere('type', 'both');
+            })
+            ->where('status', 'active')
+            ->get(['id', 'name', 'url'])
+            ->values();
+
         // Only create server domain records if users exist (required for foreign key constraints)
         if (!empty($users)) {
             ServerDomain::factory()
                 ->count(20)
                 ->make()
-                ->each(function (ServerDomain $domain) use ($companyId, $faker, $users, $projects, $clients) {
+                ->each(function (ServerDomain $domain) use ($companyId, $faker, $users, $projects, $clients, $providers) {
                     $domain->company_id = $companyId;
 
                     // Assign random user (users are guaranteed to exist at this point)
@@ -48,6 +58,11 @@ class ServerDomainSeeder extends Seeder
                     if (!empty($clients)) {
                         $domain->client_id = $faker->optional(0.6)->randomElement($clients);
                     }
+
+                     // Assign random provider from database (hosting_provider and provider_url)
+                     $selectedProvider = $providers->random();
+                     $domain->domain_provider = $selectedProvider->id;
+                     $domain->provider_url = $selectedProvider->url;
 
                     // Assign random hosting if available
                     $hostings = ServerHosting::where('company_id', $companyId)->pluck('id')->toArray();
