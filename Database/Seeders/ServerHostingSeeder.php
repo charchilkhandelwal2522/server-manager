@@ -34,9 +34,9 @@ class ServerHostingSeeder extends Seeder
 
                 // Assign random user if available
                 if (!empty($users)) {
-                    $hosting->assigned_to = $faker->randomElement($users);
+                    // $hosting->assigned_to = $faker->randomElement($users);
                     $hosting->created_by = $faker->randomElement($users);
-                    $hosting->updated_by = $faker->randomElement($users);
+                    // $hosting->updated_by = $faker->randomElement($users);
                 }
 
                 // Assign random project if available
