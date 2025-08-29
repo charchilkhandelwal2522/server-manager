@@ -40,12 +40,12 @@ class ServerHostingSeeder extends Seeder
 
                     // Assign random project if available
                     if (!empty($projects)) {
-                        $hosting->project_id = $faker->optional(0.7)->randomElement($projects);
+                        $hosting->project = $faker->optional(0.7)->randomElement($projects);
                     }
 
                     // Assign random client if available
                     if (!empty($clients)) {
-                        $hosting->client_id = $faker->optional(0.6)->randomElement($clients);
+                        $hosting->client = $faker->optional(0.6)->randomElement($clients);
                     }
 
                     $hosting->ssl_certificate = $faker->boolean();

@@ -52,9 +52,9 @@ class CreateServerHostingsTable extends Migration
             $table->boolean('ssl_certificate')->default(false);
             $table->date('ssl_expiry_date')->nullable();
             $table->string('ssl_type')->nullable();
-            $table->text('backup_info')->nullable();
-            $table->string('backup_frequency')->default('daily'); // daily, weekly, monthly
-            $table->date('last_backup_date')->nullable();
+            // $table->text('backup_info')->nullable();
+            // $table->string('backup_frequency')->default('daily'); // daily, weekly, monthly
+            // $table->date('last_backup_date')->nullable();
             $table->boolean('expiry_notification')->default(false);
             $table->integer('notification_days_before')->nullable();
             $table->enum('notification_time_unit', ['days', 'weeks', 'months'])->default('days');

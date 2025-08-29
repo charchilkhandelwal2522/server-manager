@@ -14,15 +14,21 @@ class ServerHostingObserver
      */
     public function created(ServerHosting $serverHosting): void
     {
-        // Log the creation
-        ServerLog::create([
-            'company_id' => company() ? company()->id : $serverHosting->company_id,
-            'entity_type' => ServerHosting::class,
-            'entity_id' => $serverHosting->id,
-            'action' => 'created',
-            'performed_by' => user() ? user()->id : null,
-            'description' => 'Hosting "' . $serverHosting->name . '" was created',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : ($serverHosting->created_by ?? null);
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the creation
+            ServerLog::create([
+                'company_id' => company() ? company()->id : $serverHosting->company_id,
+                'entity_type' => ServerHosting::class,
+                'entity_id' => $serverHosting->id,
+                'action' => 'created',
+                'performed_by' => $performedBy,
+                'description' => 'Hosting "' . $serverHosting->name . '" was created',
+            ]);
+        }
 
         // Dispatch event
         event(new HostingCreated($serverHosting));
@@ -33,15 +39,21 @@ class ServerHostingObserver
      */
     public function updated(ServerHosting $serverHosting): void
     {
-        // Log the update
-        ServerLog::create([
-            'company_id' => company() ? company()->id : $serverHosting->company_id,
-            'entity_type' => ServerHosting::class,
-            'entity_id' => $serverHosting->id,
-            'action' => 'updated',
-            'performed_by' => user() ? user()->id : null,
-            'description' => 'Hosting "' . $serverHosting->name . '" was updated',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : ($serverHosting->updated_by ?? null);
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the update
+            ServerLog::create([
+                'company_id' => company() ? company()->id : $serverHosting->company_id,
+                'entity_type' => ServerHosting::class,
+                'entity_id' => $serverHosting->id,
+                'action' => 'updated',
+                'performed_by' => $performedBy,
+                'description' => 'Hosting "' . $serverHosting->name . '" was updated',
+            ]);
+        }
 
         // Get changes
         $changes = $serverHosting->getChanges();
@@ -56,15 +68,21 @@ class ServerHostingObserver
      */
     public function deleted(ServerHosting $serverHosting): void
     {
-        // Log the deletion
-        ServerLog::create([
-            'company_id' => company() ? company()->id : $serverHosting->company_id,
-            'entity_type' => ServerHosting::class,
-            'entity_id' => $serverHosting->id,
-            'action' => 'deleted',
-            'performed_by' => user() ? user()->id : null,
-            'description' => 'Hosting "' . $serverHosting->name . '" was deleted',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the deletion
+            ServerLog::create([
+                'company_id' => company() ? company()->id : $serverHosting->company_id,
+                'entity_type' => ServerHosting::class,
+                'entity_id' => $serverHosting->id,
+                'action' => 'deleted',
+                'performed_by' => $performedBy,
+                'description' => 'Hosting "' . $serverHosting->name . '" was deleted',
+            ]);
+        }
     }
 
     /**
@@ -72,15 +90,21 @@ class ServerHostingObserver
      */
     public function restored(ServerHosting $serverHosting): void
     {
-        // Log the restoration
-        ServerLog::create([
-            'company_id' => company() ? company()->id : $serverHosting->company_id,
-            'entity_type' => ServerHosting::class,
-            'entity_id' => $serverHosting->id,
-            'action' => 'restored',
-            'performed_by' => user() ? user()->id : null,
-            'description' => 'Hosting "' . $serverHosting->name . '" was restored',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the restoration
+            ServerLog::create([
+                'company_id' => company() ? company()->id : $serverHosting->company_id,
+                'entity_type' => ServerHosting::class,
+                'entity_id' => $serverHosting->id,
+                'action' => 'restored',
+                'performed_by' => $performedBy,
+                'description' => 'Hosting "' . $serverHosting->name . '" was restored',
+            ]);
+        }
     }
 
     /**
@@ -88,14 +112,20 @@ class ServerHostingObserver
      */
     public function forceDeleted(ServerHosting $serverHosting): void
     {
-        // Log the force deletion
-        ServerLog::create([
-            'company_id' => company() ? company()->id : $serverHosting->company_id,
-            'entity_type' => ServerHosting::class,
-            'entity_id' => $serverHosting->id,
-            'action' => 'force_deleted',
-            'performed_by' => user() ? user()->id : null,
-            'description' => 'Hosting "' . $serverHosting->name . '" was force deleted',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the force deletion
+            ServerLog::create([
+                'company_id' => company() ? company()->id : $serverHosting->company_id,
+                'entity_type' => ServerHosting::class,
+                'entity_id' => $serverHosting->id,
+                'action' => 'force_deleted',
+                'performed_by' => $performedBy,
+                'description' => 'Hosting "' . $serverHosting->name . '" was force deleted',
+            ]);
+        }
     }
 }

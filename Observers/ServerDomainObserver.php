@@ -14,15 +14,22 @@ class ServerDomainObserver
      */
     public function created(ServerDomain $serverDomain): void
     {
-        // Log the creation
-        ServerLog::create([
-            'company_id' => company()->id,
-            'entity_type' => ServerDomain::class,
-            'entity_id' => $serverDomain->id,
-            'action' => 'created',
-            'performed_by' => user()->id,
-            'description' => 'Domain "' . $serverDomain->domain_name . '" was created',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : ($serverDomain->created_by ?? null);
+        $companyId = company() ? company()->id : $serverDomain->company_id;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the creation
+            ServerLog::create([
+                'company_id' => $companyId,
+                'entity_type' => ServerDomain::class,
+                'entity_id' => $serverDomain->id,
+                'action' => 'created',
+                'performed_by' => $performedBy,
+                'description' => 'Domain "' . $serverDomain->domain_name . '" was created',
+            ]);
+        }
 
         // Dispatch event
         event(new DomainCreated($serverDomain));
@@ -33,15 +40,22 @@ class ServerDomainObserver
      */
     public function updated(ServerDomain $serverDomain): void
     {
-        // Log the update
-        ServerLog::create([
-            'company_id' => company()->id,
-            'entity_type' => ServerDomain::class,
-            'entity_id' => $serverDomain->id,
-            'action' => 'updated',
-            'performed_by' => user()->id,
-            'description' => 'Domain "' . $serverDomain->domain_name . '" was updated',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : ($serverDomain->updated_by ?? null);
+        $companyId = company() ? company()->id : $serverDomain->company_id;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the update
+            ServerLog::create([
+                'company_id' => $companyId,
+                'entity_type' => ServerDomain::class,
+                'entity_id' => $serverDomain->id,
+                'action' => 'updated',
+                'performed_by' => $performedBy,
+                'description' => 'Domain "' . $serverDomain->domain_name . '" was updated',
+            ]);
+        }
 
         // Get changes
         $changes = $serverDomain->getChanges();
@@ -56,15 +70,22 @@ class ServerDomainObserver
      */
     public function deleted(ServerDomain $serverDomain): void
     {
-        // Log the deletion
-        ServerLog::create([
-            'company_id' => company()->id,
-            'entity_type' => ServerDomain::class,
-            'entity_id' => $serverDomain->id,
-            'action' => 'deleted',
-            'performed_by' => user()->id,
-            'description' => 'Domain "' . $serverDomain->domain_name . '" was deleted',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+        $companyId = company() ? company()->id : $serverDomain->company_id;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the deletion
+            ServerLog::create([
+                'company_id' => $companyId,
+                'entity_type' => ServerDomain::class,
+                'entity_id' => $serverDomain->id,
+                'action' => 'deleted',
+                'performed_by' => $performedBy,
+                'description' => 'Domain "' . $serverDomain->domain_name . '" was deleted',
+            ]);
+        }
     }
 
     /**
@@ -72,15 +93,22 @@ class ServerDomainObserver
      */
     public function restored(ServerDomain $serverDomain): void
     {
-        // Log the restoration
-        ServerLog::create([
-            'company_id' => company()->id,
-            'entity_type' => ServerDomain::class,
-            'entity_id' => $serverDomain->id,
-            'action' => 'restored',
-            'performed_by' => user()->id,
-            'description' => 'Domain "' . $serverDomain->domain_name . '" was restored',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+        $companyId = company() ? company()->id : $serverDomain->company_id;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the restoration
+            ServerLog::create([
+                'company_id' => $companyId,
+                'entity_type' => ServerDomain::class,
+                'entity_id' => $serverDomain->id,
+                'action' => 'restored',
+                'performed_by' => $performedBy,
+                'description' => 'Domain "' . $serverDomain->domain_name . '" was restored',
+            ]);
+        }
     }
 
     /**
@@ -88,14 +116,21 @@ class ServerDomainObserver
      */
     public function forceDeleted(ServerDomain $serverDomain): void
     {
-        // Log the force deletion
-        ServerLog::create([
-            'company_id' => company()->id,
-            'entity_type' => ServerDomain::class,
-            'entity_id' => $serverDomain->id,
-            'action' => 'force_deleted',
-            'performed_by' => user()->id,
-            'description' => 'Domain "' . $serverDomain->domain_name . '" was force deleted',
-        ]);
+        // Get the user who performed the action
+        $performedBy = user() ? user()->id : null;
+        $companyId = company() ? company()->id : $serverDomain->company_id;
+
+        // Only create log if we have a valid user
+        if ($performedBy) {
+            // Log the force deletion
+            ServerLog::create([
+                'company_id' => $companyId,
+                'entity_type' => ServerDomain::class,
+                'entity_id' => $serverDomain->id,
+                'action' => 'force_deleted',
+                'performed_by' => $performedBy,
+                'description' => 'Domain "' . $serverDomain->domain_name . '" was force deleted',
+            ]);
+        }
     }
 }

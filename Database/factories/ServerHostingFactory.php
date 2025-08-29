@@ -67,7 +67,7 @@ class ServerHostingFactory extends Factory
             'GlobalSign', 'Thawte', 'Symantec', 'GoDaddy SSL'
         ];
 
-        $backupFrequencies = ['daily', 'weekly', 'monthly', 'on-demand'];
+        // $backupFrequencies = ['daily', 'weekly', 'monthly', 'on-demand'];
         $billingCycles = ['monthly', 'quarterly', 'semi-annually', 'annually'];
         $statuses = ['active', 'suspended', 'pending', 'cancelled', 'expired'];
 
@@ -106,9 +106,9 @@ class ServerHostingFactory extends Factory
             'ssl_certificate' => fake()->optional(0.8)->boolean(),
             'ssl_expiry_date' => fake()->optional(0.8)->dateTimeBetween('now', '+2 years'),
             'ssl_type' => fake()->optional(0.8)->randomElement($sslTypes),
-            'backup_info' => fake()->optional(0.6)->sentence(),
-            'backup_frequency' => fake()->optional(0.8)->randomElement($backupFrequencies),
-            'last_backup_date' => fake()->optional(0.7)->dateTimeBetween('-1 month', 'now'),
+            // 'backup_info' => fake()->optional(0.6)->sentence(),
+            // 'backup_frequency' => fake()->optional(0.8)->randomElement($backupFrequencies),
+            // 'last_backup_date' => fake()->optional(0.7)->dateTimeBetween('-1 month', 'now'),
             'expiry_notification' => fake()->boolean(),
             'notification_days_before' => fake()->randomElement([7, 14, 30, 60]),
             'notification_time_unit' => 'days',
