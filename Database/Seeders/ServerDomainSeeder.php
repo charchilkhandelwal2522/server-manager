@@ -35,9 +35,9 @@ class ServerDomainSeeder extends Seeder
                     $domain->company_id = $companyId;
 
                     // Assign random user (users are guaranteed to exist at this point)
-                    $domain->assigned_to = $faker->randomElement($users);
+                    // $domain->assigned_to = $faker->randomElement($users);
                     $domain->created_by = $faker->randomElement($users);
-                    $domain->updated_by = $faker->randomElement($users);
+                    // $domain->updated_by = $faker->randomElement($users);
 
                     // Assign random project if available
                     if (!empty($projects)) {
