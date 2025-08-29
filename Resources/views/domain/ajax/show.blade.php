@@ -186,8 +186,15 @@ $deleteDomainPermission = user()->permission('delete_domain');
                     <!-- Fallback to static DNS info if API fails -->
                     <div id="dns-fallback" style="display: none;">
                         <x-cards.data-row :label="__('servermanager::app.domain.dnsProvider')" :value="$domain->dns_provider" />
-                        <x-cards.data-row :label="__('servermanager::app.domain.nameservers')" :value="$domain->nameservers" />
-                        <x-cards.data-row :label="__('servermanager::app.domain.dnsRecords')" :value="$domain->dns_records" />
+                        <x-cards.data-row :label="__('servermanager::app.domain.nameservers')" :value="is_array($domain->nameservers) ? implode(', ', $domain->nameservers) : ($domain->nameservers ?: '--')" />
+                        <x-cards.data-row
+                            :label="__('servermanager::app.domain.dnsRecords')"
+                            :value="is_array($domain->dns_records)
+                                ? implode(', ', array_map(function($record) {
+                                    return is_array($record) ? json_encode($record) : $record;
+                                }, $domain->dns_records))
+                                : ($domain->dns_records ?: '--')"
+                        />
                         <x-cards.data-row :label="__('servermanager::app.domain.dnsStatus')" :value="ucfirst($domain->dns_status) ?: '--'" />
                     </div>
                 </div>
