@@ -5,8 +5,8 @@ namespace Modules\ServerManager\Database\Seeders;
 use App\Models\Company;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
-use Modules\ServerManager\Database\Seeders\ServerProviderSeeder;
-use Modules\ServerManager\Database\Seeders\ServerTypeSeeder;
+use Modules\ServerManager\Database\Seeders\ServerHostingSeeder;
+use Modules\ServerManager\Database\Seeders\ServerDomainSeeder;
 
 class ServerManagerDatabaseSeeder extends Seeder
 {
@@ -19,15 +19,17 @@ class ServerManagerDatabaseSeeder extends Seeder
     {
         config(['app.seeding' => true]);
 
-        $companies = Company::all();
+        if (! app()->environment('codecanyon')) {
+            $companies = Company::all();
 
-        foreach ($companies as $company) {
+            foreach ($companies as $company) {
 
-            if (! App::environment('codecanyon')) {
-                $this->call(ServerProviderSeeder::class, false, ['companyId' => $company->id]);
-                $this->call(ServerTypeSeeder::class, false, ['companyId' => $company->id]);
+                if (! App::environment('codecanyon')) {
+                    $this->call(ServerHostingSeeder::class, false, ['companyId' => $company->id]);
+                    $this->call(ServerDomainSeeder::class, false, ['companyId' => $company->id]);
+                }
+
             }
-
         }
 
         config(['app.seeding' => false]);

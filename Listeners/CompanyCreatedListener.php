@@ -6,8 +6,8 @@ use App\Events\NewCompanyCreatedEvent;
 use Modules\ServerManager\Entities\ServerSetting;
 use Modules\ServerManager\Database\Seeders\ServerProviderSeeder;
 use Modules\ServerManager\Database\Seeders\ServerTypeSeeder;
-// use Modules\ServerManager\Database\Seeders\ServerHostingSeeder;
-// use Modules\ServerManager\Database\Seeders\ServerDomainSeeder;
+use Modules\ServerManager\Database\Seeders\ServerHostingSeeder;
+use Modules\ServerManager\Database\Seeders\ServerDomainSeeder;
 
 class CompanyCreatedListener
 {
@@ -40,12 +40,14 @@ class CompanyCreatedListener
         $serverTypeSeeder = new ServerTypeSeeder();
         $serverTypeSeeder->seedServerTypesForCompany($company->id);
 
-        // Seed hosting data
-        // $hostingSeeder = new ServerHostingSeeder();
-        // $hostingSeeder->run($company->id);
+        if (! app()->environment('codecanyon')) {
+            // Seed hosting data
+            $hostingSeeder = new ServerHostingSeeder();
+            $hostingSeeder->run($company->id);
 
-        // Seed domain data
-        // $domainSeeder = new ServerDomainSeeder();
-        // $domainSeeder->run($company->id);
+            // Seed domain data
+            $domainSeeder = new ServerDomainSeeder();
+            $domainSeeder->run($company->id);
+        }
     }
 }
