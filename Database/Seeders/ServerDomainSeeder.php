@@ -3,6 +3,7 @@
 namespace Modules\ServerManager\Database\Seeders;
 
 use Modules\ServerManager\Entities\ServerDomain;
+use Modules\ServerManager\Entities\ServerHosting;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\ClientDetails;
@@ -50,7 +51,7 @@ class ServerDomainSeeder extends Seeder
                 }
 
                 // Assign random hosting if available
-                $hostings = \Modules\ServerManager\Entities\ServerHosting::where('company_id', $companyId)->pluck('id')->toArray();
+                $hostings = ServerHosting::where('company_id', $companyId)->pluck('id')->toArray();
                 if (!empty($hostings)) {
                     $domain->hosting_id = $faker->optional(0.8)->randomElement($hostings);
                 }
