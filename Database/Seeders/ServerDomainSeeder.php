@@ -19,7 +19,6 @@ class ServerDomainSeeder extends Seeder
      */
     public function run($companyId)
     {
-        $count = config('app.seed_record_count');
         $faker = \Faker\Factory::create();
 
         // Get available users, projects, and clients for this company
@@ -28,7 +27,7 @@ class ServerDomainSeeder extends Seeder
         $clients = ClientDetails::where('company_id', $companyId)->pluck('id')->toArray();
 
         ServerDomain::factory()
-            ->count((int)$count)
+            ->count(20)
             ->make()
             ->each(function (ServerDomain $domain) use ($companyId, $faker, $users, $projects, $clients) {
                 $domain->company_id = $companyId;
