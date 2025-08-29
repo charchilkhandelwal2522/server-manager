@@ -3,7 +3,7 @@
 namespace Modules\ServerManager\Database\factories;
 
 use Modules\ServerManager\Entities\ServerDomain;
-use Illuminate\Database\Eloquent\factories\Factory;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ServerDomainFactory extends Factory
 {
