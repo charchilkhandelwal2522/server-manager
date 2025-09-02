@@ -44,6 +44,8 @@ class ActivateModuleCommand extends Command
             ServerSetting::addModuleSetting($company);
         }
 
+        Artisan::call('cache:clear');
+
         $this->info('Server Manager Module activated successfully!');
 
         return Command::SUCCESS;
