@@ -155,7 +155,7 @@ class DomainController extends AccountBaseController
             'notification_days_before' => $request->notification_days_before,
             'notification_time_unit' => $request->notification_time_unit,
             'notes' => $request->notes,
-            'created_by' => Auth::id(),
+            'created_by' => user()->id,
         ]);
 
         return Reply::successWithData('Domain created successfully', ['redirectUrl' => route('domain.index')]);
@@ -283,7 +283,7 @@ class DomainController extends AccountBaseController
             'notification_days_before' => $request->notification_days_before,
             'notification_time_unit' => $request->notification_time_unit,
             'notes' => $request->notes,
-            'updated_by' => Auth::id(),
+            'updated_by' => user()->id,
         ];
 
         // Only update password fields if they are provided
