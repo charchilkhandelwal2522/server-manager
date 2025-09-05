@@ -158,7 +158,7 @@ class HostingController extends AccountBaseController
             'email_limit' => $request->email_limit,
             'ftp_username' => $request->ftp_username,
             'ftp_password' => $request->ftp_password ?: null,
-            'created_by' => Auth::id(),
+            'created_by' => user()->id,
             'company_id' => company()->id,
         ]);
         return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => route('hosting.index')]);
@@ -280,7 +280,7 @@ class HostingController extends AccountBaseController
             'database_limit' => $request->database_limit,
             'email_limit' => $request->email_limit,
             'ftp_username' => $request->ftp_username,
-            'updated_by' => Auth::id(),
+            'updated_by' => user()->id,
         ];
 
         // Only update password fields if they are provided
