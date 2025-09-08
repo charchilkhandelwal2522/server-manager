@@ -152,6 +152,11 @@ class ServerHosting extends Model
         return $this->belongsTo(Project::class, 'project');
     }
 
+    public function projectDetails(): BelongsTo
+    {
+        return $this->belongsTo(Project::class, 'project');
+    }
+
     /**
      * Get the client associated with this hosting.
      */

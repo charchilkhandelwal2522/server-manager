@@ -48,7 +48,7 @@ $deleteHostingPermission = user()->permission('delete_hosting');
                    <x-cards.data-row :label="__('servermanager::app.hosting.cpanelUrl')" :value="$hosting->cpanel_url ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.username')" :value="$hosting->username ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.ftpUsername')" :value="$hosting->ftp_username ?? '--'" />
-                    <x-cards.data-row :label="__('servermanager::app.hosting.project')" :value="$hosting->project?->project_name ?? '--'" />
+                    <x-cards.data-row :label="__('servermanager::app.hosting.project')" :value="$hosting?->projectDetails?->project_name ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.client')" :value="$hosting?->clientDetails?->company_name ?? '--'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.sslCertificate')" :value="$hosting->ssl_certificate ? 'Yes' : 'No'" />
                     <x-cards.data-row :label="__('servermanager::app.hosting.sslExpiryDate')" :value="$hosting->ssl_expiry_date ? $hosting->ssl_expiry_date->format(company()->date_format) : '--'" />

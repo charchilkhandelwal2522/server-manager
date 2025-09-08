@@ -49,6 +49,8 @@
 @php
     $viewHostingPermission = user()->permission('view_hosting');
     $viewDomainPermission = user()->permission('view_domain');
+    $today = now()->format('d-m-Y');
+    $thirtyDaysLater = now()->addDays(30)->format('d-m-Y');
 @endphp
 
 @section('content')
@@ -67,7 +69,7 @@
 
             @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('hosting.index') }}" class="widget-filter-status">
+                    <a href="{{ route('hosting.index', ['status' => 'active']) }}" class="widget-filter-status">
                         <x-cards.widget :title="__('servermanager::app.dashboard.activeHostings')"
                                         value="{{ $activeHostings }}" icon="check-circle" widgetId="activeHostings"/>
                     </a>
@@ -85,7 +87,7 @@
 
             @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('domain.index') }}" class="widget-filter-status">
+                    <a href="{{ route('domain.index', ['status' => 'active']) }}" class="widget-filter-status">
                         <x-cards.widget :title="__('servermanager::app.dashboard.activeDomains')"
                                         value="{{ $activeDomains }}" icon="link" widgetId="activeDomains"/>
                     </a>
@@ -94,7 +96,12 @@
 
             @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('hosting.index') }}" class="widget-filter-status">
+                    <a href="{{ route('hosting.index', [
+                        'status' => 'active',
+                        'startDate' => $today,
+                        'endDate' => $thirtyDaysLater,
+                        'date_filter_on' => 'renewal_date'
+                    ]) }}" class="widget-filter-status">
                         <x-cards.widget :title="__('servermanager::app.dashboard.expiringHostings')"
                                         value="{{ $expiringHostings }}" icon="exclamation-triangle" widgetId="expiringHostings" :info="__('servermanager::app.dashboard.next30Days')"/>
                     </a>
@@ -103,7 +110,12 @@
 
             @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('domain.index') }}" class="widget-filter-status">
+                    <a href="{{ route('domain.index', [
+                        'status' => 'active',
+                        'startDate' => $today,
+                        'endDate' => $thirtyDaysLater,
+                        'date_filter_on' => 'expiry_date'
+                    ]) }}" class="widget-filter-status">
                         <x-cards.widget :title="__('servermanager::app.dashboard.expiringDomains')"
                                         value="{{ $expiringDomains }}" icon="exclamation-triangle" widgetId="expiringDomains" :info="__('servermanager::app.dashboard.next30Days')"/>
                     </a>

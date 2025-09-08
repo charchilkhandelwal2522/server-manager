@@ -48,7 +48,7 @@
                                 </x-forms.text>
                             </div>
 
-                            {{-- <div class="col-lg-3 col-md-6">
+                            <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="domain_type" :fieldLabel="__('servermanager::app.domain.type')" fieldName="domain_type"
                                                 fieldRequired="true">
                                     <option value="">@lang('app.selectDomainType')</option>
@@ -72,7 +72,7 @@
                                     <option value="ws" {{ $domain->domain_type == 'ws' ? 'selected' : '' }}>.ws</option>
                                     <option value="other" {{ $domain->domain_type == 'other' ? 'selected' : '' }}>Other</option>
                                 </x-forms.select>
-                            </div> --}}
+                            </div>
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.select fieldId="hosting_id" :fieldLabel="__('servermanager::app.domain.hosting')" fieldName="hosting_id">

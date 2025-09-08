@@ -535,6 +535,56 @@
             })
         };
 
+        // Handle URL parameters for filtering
+        $(document).ready(function() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Set status filter if provided in URL
+            if (urlParams.get('status')) {
+                $('#status').val(urlParams.get('status')).trigger('change');
+            }
+
+            // Set provider filter if provided in URL
+            if (urlParams.get('provider')) {
+                $('#provider').val(urlParams.get('provider')).trigger('change');
+            }
+
+            // Set domain type filter if provided in URL
+            if (urlParams.get('domain_type')) {
+                $('#domain_type').val(urlParams.get('domain_type')).trigger('change');
+            }
+
+            // Set hosting filter if provided in URL
+            if (urlParams.get('hosting_id')) {
+                $('#hosting_id').val(urlParams.get('hosting_id')).trigger('change');
+            }
+
+            // Set date filter on if provided in URL
+            if (urlParams.get('date_filter_on')) {
+                $('#date_filter_on').val(urlParams.get('date_filter_on')).trigger('change');
+            }
+
+            // Set date range if provided in URL
+            if (urlParams.get('startDate') && urlParams.get('endDate')) {
+                const startDate = urlParams.get('startDate');
+                const endDate = urlParams.get('endDate');
+
+                // Initialize date range picker if it exists
+                if ($('#datatableRange').length) {
+                    $('#datatableRange').data('daterangepicker').setStartDate(startDate);
+                    $('#datatableRange').data('daterangepicker').setEndDate(endDate);
+                }
+            }
+
+            // Set search text if provided in URL
+            if (urlParams.get('searchText')) {
+                $('#search-text-field').val(urlParams.get('searchText'));
+            }
+
+            // Refresh select pickers
+            $('.select-picker').selectpicker('refresh');
+        });
+
         $('#domain-table').on('change', '.change-status', function() {
             var url = "{{ route('server-manager.domain.change_status') }}";
             var token = "{{ csrf_token() }}";

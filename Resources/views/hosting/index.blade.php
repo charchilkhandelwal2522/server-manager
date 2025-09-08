@@ -385,6 +385,51 @@
             });
         });
 
+        // Handle URL parameters for filtering
+        $(document).ready(function() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Set status filter if provided in URL
+            if (urlParams.get('status')) {
+                $('#status').val(urlParams.get('status')).trigger('change');
+            }
+
+            // Set provider filter if provided in URL
+            if (urlParams.get('provider')) {
+                $('#provider').val(urlParams.get('provider')).trigger('change');
+            }
+
+            // Set server type filter if provided in URL
+            if (urlParams.get('server_type')) {
+                $('#server_type').val(urlParams.get('server_type')).trigger('change');
+            }
+
+            // Set date filter on if provided in URL
+            if (urlParams.get('date_filter_on')) {
+                $('#date_filter_on').val(urlParams.get('date_filter_on')).trigger('change');
+            }
+
+            // Set date range if provided in URL
+            if (urlParams.get('startDate') && urlParams.get('endDate')) {
+                const startDate = urlParams.get('startDate');
+                const endDate = urlParams.get('endDate');
+
+                // Initialize date range picker if it exists
+                if ($('#datatableRange').length) {
+                    $('#datatableRange').data('daterangepicker').setStartDate(startDate);
+                    $('#datatableRange').data('daterangepicker').setEndDate(endDate);
+                }
+            }
+
+            // Set search text if provided in URL
+            if (urlParams.get('searchText')) {
+                $('#search-text-field').val(urlParams.get('searchText'));
+            }
+
+            // Refresh select pickers
+            $('.select-picker').selectpicker('refresh');
+        });
+
         const applyQuickAction = () => {
             var rowdIds = $("#hosting-table input:checkbox:checked").map(function() {
                 return $(this).val();

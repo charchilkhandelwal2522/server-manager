@@ -146,6 +146,7 @@ class HostingController extends AccountBaseController
             'server_location' => $request->server_location,
             'ip_address' => $request->ip_address,
             'annual_cost' => $request->annual_cost,
+            'billing_cycle' => $request->billing_cycle,
             'disk_space' => $request->disk_space,
             'bandwidth' => $request->bandwidth,
             'control_panel' => $request->control_panel,
@@ -170,7 +171,7 @@ class HostingController extends AccountBaseController
         abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $hosting = ServerHosting::where('company_id', company()->id)
-            ->with(['assignedTo', 'createdBy', 'domains', 'project', 'client.user', 'clientDetails'])
+            ->with(['assignedTo', 'createdBy', 'domains', 'projectDetails', 'client.user', 'clientDetails'])
             ->findOrFail($id);
 
         $this->hosting = $hosting;
@@ -270,6 +271,7 @@ class HostingController extends AccountBaseController
             'server_location' => $request->server_location,
             'ip_address' => $request->ip_address,
             'annual_cost' => $request->annual_cost,
+            'billing_cycle' => $request->billing_cycle,
             'disk_space' => $request->disk_space,
             'bandwidth' => $request->bandwidth,
             'control_panel' => $request->control_panel,
