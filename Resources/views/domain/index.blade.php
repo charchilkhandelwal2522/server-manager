@@ -307,6 +307,7 @@
         $('#domain-table').on('preXhr.dt', function(e, settings, data) {
             var dateRangePicker = $('#datatableRange').data('daterangepicker');
             var startDate = $('#datatableRange').val();
+            let endDate;
 
             if (startDate == '') {
                 startDate = null;
@@ -331,6 +332,10 @@
             data['domain_type'] = domain_type;
             data['hosting_id'] = hosting_id;
             data['date_filter_on'] = date_filter_on;
+            @if (!is_null(request('start')) && !is_null(request('end')))
+                data['startDate'] = '{{ request('start') }}';
+                data['endDate'] = '{{ request('end') }}';
+            @endif
         });
 
         const showTable = () => {
@@ -565,16 +570,16 @@
             }
 
             // Set date range if provided in URL
-            if (urlParams.get('startDate') && urlParams.get('endDate')) {
-                const startDate = urlParams.get('startDate');
-                const endDate = urlParams.get('endDate');
+            // if (urlParams.get('startDate') && urlParams.get('endDate')) {
+            //     const startDate = urlParams.get('startDate');
+            //     const endDate = urlParams.get('endDate');
 
-                // Initialize date range picker if it exists
-                if ($('#datatableRange').length) {
-                    $('#datatableRange').data('daterangepicker').setStartDate(startDate);
-                    $('#datatableRange').data('daterangepicker').setEndDate(endDate);
-                }
-            }
+            //     // Initialize date range picker if it exists
+            //     if ($('#datatableRange').length) {
+            //         $('#datatableRange').data('daterangepicker').setStartDate(startDate);
+            //         $('#datatableRange').data('daterangepicker').setEndDate(endDate);
+            //     }
+            // }
 
             // Set search text if provided in URL
             if (urlParams.get('searchText')) {
@@ -583,6 +588,16 @@
 
             // Refresh select pickers
             $('.select-picker').selectpicker('refresh');
+        });
+
+        $( document ).ready(function() {
+            @if (!is_null(request('start')) && !is_null(request('end')))
+            $('#datatableRange').val('{{ request('start') }}' +
+            ' @lang("app.to") ' + '{{ request('end') }}');
+            $('#datatableRange').data('daterangepicker').setStartDate("{{ request('start') }}");
+            $('#datatableRange').data('daterangepicker').setEndDate("{{ request('end') }}");
+                showTable();
+            @endif
         });
 
         $('#domain-table').on('change', '.change-status', function() {

@@ -49,8 +49,8 @@
 @php
     $viewHostingPermission = user()->permission('view_hosting');
     $viewDomainPermission = user()->permission('view_domain');
-    $today = now()->format('d-m-Y');
-    $thirtyDaysLater = now()->addDays(30)->format('d-m-Y');
+    $today = now()->format(company()->moment_date_format);
+    $thirtyDaysLater = now()->addDays(30)->format(company()->moment_date_format);
 @endphp
 
 @section('content')
@@ -96,12 +96,7 @@
 
             @if ($viewHostingPermission != 'none' && $viewHostingPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('hosting.index', [
-                        'status' => 'active',
-                        'startDate' => $today,
-                        'endDate' => $thirtyDaysLater,
-                        'date_filter_on' => 'renewal_date'
-                    ]) }}" class="widget-filter-status">
+                    <a href="javascript:;" class="widget-filter-status" id="expiry_hosting">
                         <x-cards.widget :title="__('servermanager::app.dashboard.expiringHostings')"
                                         value="{{ $expiringHostings }}" icon="exclamation-triangle" widgetId="expiringHostings" :info="__('servermanager::app.dashboard.next30Days')"/>
                     </a>
@@ -110,12 +105,7 @@
 
             @if ($viewDomainPermission != 'none' && $viewDomainPermission != '')
                 <div class="col mb-4">
-                    <a href="{{ route('domain.index', [
-                        'status' => 'active',
-                        'startDate' => $today,
-                        'endDate' => $thirtyDaysLater,
-                        'date_filter_on' => 'expiry_date'
-                    ]) }}" class="widget-filter-status">
+                    <a href="javascript:;" class="widget-filter-status" id="expiry_domain">
                         <x-cards.widget :title="__('servermanager::app.dashboard.expiringDomains')"
                                         value="{{ $expiringDomains }}" icon="exclamation-triangle" widgetId="expiringDomains" :info="__('servermanager::app.dashboard.next30Days')"/>
                     </a>
@@ -239,5 +229,35 @@ $(document).ready(function() {
         });
     }, 300000); // 5 minutes
 });
+
+    $('#expiry_domain').click(function() {
+        // Set startDate as today and endDate as 30 days later
+        var startDate = moment().format("{{ company()->moment_date_format }}");
+        var endDate = moment().add(30, 'days').format("{{ company()->moment_date_format }}");
+
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        var url = `{{ route('domain.index') }}`;
+
+        var string = `?status=active&startDate=${startDate}&endDate=${endDate}&date_filter_on=expiry_date`;
+        url += string;
+
+        window.location.href = url;
+    });
+
+    $('#expiry_hosting').click(function() {
+        // Set startDate as today and endDate as 30 days later
+        var startDate = moment().format("{{ company()->moment_date_format }}");
+        var endDate = moment().add(30, 'days').format("{{ company()->moment_date_format }}");
+
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        var url = `{{ route('hosting.index') }}`;
+
+        var string = `?status=active&startDate=${startDate}&endDate=${endDate}&date_filter_on=renewal_date`;
+        url += string;
+
+        window.location.href = url;
+    });
 </script>
 @endpush

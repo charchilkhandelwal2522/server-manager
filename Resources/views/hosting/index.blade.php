@@ -227,6 +227,10 @@
             data['provider'] = provider;
             data['server_type'] = server_type;
             data['date_filter_on'] = date_filter_on;
+            @if (!is_null(request('start')) && !is_null(request('end')))
+                data['startDate'] = '{{ request('start') }}';
+                data['endDate'] = '{{ request('end') }}';
+            @endif
         });
 
         const showTable = () => {
@@ -410,16 +414,16 @@
             }
 
             // Set date range if provided in URL
-            if (urlParams.get('startDate') && urlParams.get('endDate')) {
-                const startDate = urlParams.get('startDate');
-                const endDate = urlParams.get('endDate');
+            // if (urlParams.get('startDate') && urlParams.get('endDate')) {
+            //     const startDate = urlParams.get('startDate');
+            //     const endDate = urlParams.get('endDate');
 
-                // Initialize date range picker if it exists
-                if ($('#datatableRange').length) {
-                    $('#datatableRange').data('daterangepicker').setStartDate(startDate);
-                    $('#datatableRange').data('daterangepicker').setEndDate(endDate);
-                }
-            }
+            //     // Initialize date range picker if it exists
+            //     if ($('#datatableRange').length) {
+            //         $('#datatableRange').data('daterangepicker').setStartDate(startDate);
+            //         $('#datatableRange').data('daterangepicker').setEndDate(endDate);
+            //     }
+            // }
 
             // Set search text if provided in URL
             if (urlParams.get('searchText')) {
@@ -429,6 +433,8 @@
             // Refresh select pickers
             $('.select-picker').selectpicker('refresh');
         });
+
+        
 
         const applyQuickAction = () => {
             var rowdIds = $("#hosting-table input:checkbox:checked").map(function() {
