@@ -414,16 +414,17 @@
             }
 
             // Set date range if provided in URL
-            // if (urlParams.get('startDate') && urlParams.get('endDate')) {
-            //     const startDate = urlParams.get('startDate');
-            //     const endDate = urlParams.get('endDate');
+            if (urlParams.get('startDate') && urlParams.get('endDate')) {
+                const startDate = urlParams.get('startDate');
+                const endDate = urlParams.get('endDate');
 
-            //     // Initialize date range picker if it exists
-            //     if ($('#datatableRange').length) {
-            //         $('#datatableRange').data('daterangepicker').setStartDate(startDate);
-            //         $('#datatableRange').data('daterangepicker').setEndDate(endDate);
-            //     }
-            // }
+                // Initialize date range picker if it exists
+                if ($('#datatableRange').length) {
+                    $('#datatableRange').data('daterangepicker').setStartDate(startDate);
+                    $('#datatableRange').data('daterangepicker').setEndDate(endDate);
+                    $('#datatableRange').val(startDate + ' @lang("app.to") ' + endDate);
+                }
+            }
 
             // Set search text if provided in URL
             if (urlParams.get('searchText')) {
