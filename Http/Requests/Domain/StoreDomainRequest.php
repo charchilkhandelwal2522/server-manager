@@ -25,6 +25,7 @@ class StoreDomainRequest extends FormRequest
      */
     public function rules()
     {
+        $setting = company();
         return [
             'domain_name' => 'required|string|max:255',
             'domain_provider' => 'required|string|max:255',
@@ -35,9 +36,9 @@ class StoreDomainRequest extends FormRequest
             'registrar_username' => 'nullable|string|max:255',
             'registrar_password' => 'nullable|string|max:255',
             'registrar_status' => 'nullable|in:active,inactive,expired,suspended,transferred,pending',
-            'registration_date' => 'required|date',
-            'expiry_date' => 'required|date|after:registration_date',
-            'renewal_date' => 'nullable|date|after:registration_date',
+            'registration_date' => 'required|date_format:"' . $setting->date_format . '"',
+            'expiry_date' => 'required|date_format:"' . $setting->date_format . '"|after:registration_date',
+            'renewal_date' => 'nullable|date_format:"' . $setting->date_format . '"|after:registration_date',
             'username' => 'nullable|string|max:255',
             'password' => 'nullable|string|max:255',
             'annual_cost' => 'nullable|numeric|min:0|max:999999.99',
@@ -91,7 +92,7 @@ class StoreDomainRequest extends FormRequest
             'registrar_username' => __('servermanager::validation.attributes.registrar_username'),
             'registrar_password' => __('servermanager::validation.attributes.registrar_password'),
             'registrar_status' => __('servermanager::validation.attributes.registrar_status'),
-            'registration_date' => __('servermanager::validation.attributes.registration_date'),
+            'registration_date' => __('servermanager::validation.attributes.purchase_date'),
             'expiry_date' => __('servermanager::validation.attributes.expiry_date'),
             'renewal_date' => __('servermanager::validation.attributes.renewal_date'),
             'username' => __('servermanager::validation.attributes.username'),

@@ -25,6 +25,7 @@ class StoreHostingRequest extends FormRequest
      */
     public function rules()
     {
+        $setting = company();
         return [
             'name' => 'required|string|max:255',
             // 'domain_name' => 'required|string|max:255',
@@ -32,8 +33,8 @@ class StoreHostingRequest extends FormRequest
             'server_type' => 'required|integer|exists:server_types,id',
             'server_location' => 'nullable|string|max:255',
             'ip_address' => 'nullable|ip',
-            'purchase_date' => 'required|date',
-            'renewal_date' => 'required|date|after:purchase_date',
+            'purchase_date' => 'required|date_format:"' . $setting->date_format . '"',
+            'renewal_date' => 'required|date_format:"' . $setting->date_format . '"|after:purchase_date',
             'annual_cost' => 'nullable|numeric|min:0|max:999999.99',
             'billing_cycle' => 'required',
             'status' => 'required|in:active,inactive,expired,suspended,cancelled,pending',
