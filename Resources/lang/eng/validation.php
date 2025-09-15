@@ -198,8 +198,8 @@ return [
             'after' => 'Expiry date must be after registration date.',
         ],
         'renewal_date' => [
-            'date' => 'Renewal date must be a valid date.',
-            'after' => 'Renewal date must be after registration date.',
+            'date' => 'Expiry date must be a valid date.',
+            'after' => 'Expiry date must be after registration date.',
         ],
         'annual_cost' => [
             'numeric' => 'Annual cost must be a number.',
@@ -269,9 +269,9 @@ return [
             'date' => 'Purchase date must be a valid date.',
         ],
         'renewal_date' => [
-            'required' => 'Renewal date is required.',
-            'date' => 'Renewal date must be a valid date.',
-            'after' => 'Renewal date must be after purchase date.',
+            'required' => 'Expiry date is required.',
+            'date' => 'Expiry date must be a valid date.',
+            'after' => 'Expiry date must be after purchase date.',
         ],
         'disk_space' => [
             'max' => 'Disk space cannot be more than 100 characters.',
@@ -341,7 +341,7 @@ return [
         'registrar_status' => 'Registrar Status',
         'registration_date' => 'Registration Date',
         'expiry_date' => 'Expiry Date',
-        'renewal_date' => 'Renewal Date',
+        'renewal_date' => 'Expiry Date',
         'username' => 'Username',
         'password' => 'Password',
         'annual_cost' => 'Annual Cost',

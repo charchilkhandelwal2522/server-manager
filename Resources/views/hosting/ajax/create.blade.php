@@ -119,7 +119,7 @@
 
                             <div class="col-lg-3 col-md-6">
                                 <x-forms.datepicker fieldId="renewal_date" :fieldLabel="__('servermanager::app.hosting.expiryDate')" fieldName="renewal_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.renewalDate')">
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.expiryDate')">
                                 </x-forms.datepicker>
                             </div>
 

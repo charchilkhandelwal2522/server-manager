@@ -124,8 +124,8 @@
                         <div class="row">
 
                             <div class="col-lg-3 col-md-6">
-                                <x-forms.datepicker fieldId="registration_date" :fieldLabel="__('servermanager::app.domain.registrationDate')" fieldName="registration_date"
-                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.registrationDate')" :fieldValue="$domain->registration_date ? $domain->registration_date->format(company()->date_format) : ''">
+                                <x-forms.datepicker fieldId="registration_date" :fieldLabel="__('servermanager::app.domain.purchaseDate')" fieldName="registration_date"
+                                                    fieldRequired="true" :fieldPlaceholder="__('servermanager::placeholders.purchaseDate')" :fieldValue="$domain->registration_date ? $domain->registration_date->format(company()->date_format) : ''">
                                 </x-forms.datepicker>
                             </div>
 
