@@ -4,6 +4,7 @@ namespace Modules\ServerManager\Http\Requests\Domain;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class UpdateDomainRequest extends FormRequest
 {
@@ -56,11 +57,16 @@ class UpdateDomainRequest extends FormRequest
                     $query->where('company_id', company()->id);
                 }),
             ],
+            // The selected client id is invalid.
             'client_id' => [
                 'nullable',
-                Rule::exists('client_details', 'id')->where(function ($query) {
-                    $query->where('company_id', company()->id);
-                }),
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $exists = DB::table('client_details')->where('user_id', $value)->exists();
+                    if ($value !== null && !$exists) {
+                        $fail(__('The selected client id is invalid.'));
+                    }
+                },
             ],
             'dns_provider' => 'nullable|string|max:255',
             'dns_status' => 'nullable|in:enabled,disabled',

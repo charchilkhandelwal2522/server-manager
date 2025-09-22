@@ -194,13 +194,8 @@
                                 </x-forms.select>
                             </div>
 
-                            <div class="col-lg-3 col-md-6">
-                                <x-forms.select fieldId="client_id" :fieldLabel="__('servermanager::app.domain.client')" fieldName="client_id">
-                                    <option value="">@lang('servermanager::app.domain.selectClient')</option>
-                                    @foreach($clients as $client)
-                                        <option value="{{ $client->id }}">{{ $client->company_name ?: $client->user->name }}</option>
-                                    @endforeach
-                                </x-forms.select>
+                            <div class="col-lg-3 col-md-6 my-3">
+                                <x-client-selection-dropdown :clients="$clients" :fieldRequired="false" />
                             </div>
 
                             {{-- <div class="col-lg-3 col-md-6">
