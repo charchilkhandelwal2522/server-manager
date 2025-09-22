@@ -69,8 +69,8 @@ class HostingController extends AccountBaseController
 
     public function create()
     {
-        $addPermission = user()->permission('add_hosting');
-        abort_403(!in_array($addPermission, ['all']));
+        $this->addPermission = user()->permission('add_hosting');
+        abort_403(!in_array($this->addPermission, ['all']));
 
         $viewProviderPermission = user()->permission('view_provider');
 
@@ -85,10 +85,7 @@ class HostingController extends AccountBaseController
             ->orderBy('project_name')
             ->get();
 
-        $this->clients = ClientDetails::where('company_id', company()->id)
-            ->with('user')
-            ->orderBy('company_name')
-            ->get();
+        $this->clients = User::allClients(null, overRidePermission:($this->addPermission == 'all' ? 'all' : null));
 
         if ($viewProviderPermission == 'none') {
             $this->providers = collect([]);
@@ -154,7 +151,7 @@ class HostingController extends AccountBaseController
             'username' => $request->username,
             'password' => $request->password ?: null,
             'project' => $request->project,
-            'client' => $request->client,
+            'client' => $request->client_id,
             'database_limit' => $request->database_limit,
             'email_limit' => $request->email_limit,
             'ftp_username' => $request->ftp_username,
@@ -190,8 +187,8 @@ class HostingController extends AccountBaseController
 
     public function edit($id)
     {
-        $editPermission = user()->permission('edit_hosting');
-        abort_403(!in_array($editPermission, ['all', 'added']));
+        $this->editPermission = user()->permission('edit_hosting');
+        abort_403(!in_array($this->editPermission, ['all', 'added']));
 
         $viewProviderPermission = user()->permission('view_provider');
 
@@ -207,10 +204,7 @@ class HostingController extends AccountBaseController
             ->orderBy('project_name')
             ->get();
 
-        $this->clients = ClientDetails::where('company_id', company()->id)
-            ->with('user')
-            ->orderBy('company_name')
-            ->get();
+        $this->clients = User::allClients(null, overRidePermission:($this->editPermission == 'all' ? 'all' : null));
 
         if ($viewProviderPermission == 'none') {
             $this->providers = collect([]);
@@ -278,7 +272,7 @@ class HostingController extends AccountBaseController
             'cpanel_url' => $request->cpanel_url,
             'username' => $request->username,
             'project' => $request->project,
-            'client' => $request->client,
+            'client' => $request->client_id,
             'database_limit' => $request->database_limit,
             'email_limit' => $request->email_limit,
             'ftp_username' => $request->ftp_username,

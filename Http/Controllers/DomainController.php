@@ -67,8 +67,8 @@ class DomainController extends AccountBaseController
 
     public function create()
     {
-        $addPermission = user()->permission('add_domain');
-        abort_403(!in_array($addPermission, ['all']));
+        $this->addPermission = user()->permission('add_domain');
+        abort_403(!in_array($this->addPermission, ['all']));
 
         $viewProviderPermission = user()->permission('view_provider');
         $this->pageTitle = __('servermanager::app.domain.addDomain');
@@ -86,10 +86,7 @@ class DomainController extends AccountBaseController
             ->orderBy('project_name')
             ->get();
 
-        $this->clients = ClientDetails::where('company_id', company()->id)
-            ->with('user')
-            ->orderBy('company_name')
-            ->get();
+        $this->clients = User::allClients(null, overRidePermission:($this->addPermission == 'all' ? 'all' : null));
 
         if ($viewProviderPermission == 'none') {
             $this->providers = collect([]);
@@ -193,8 +190,8 @@ class DomainController extends AccountBaseController
 
     public function edit($id)
     {
-        $editPermission = user()->permission('edit_domain');
-        abort_403(!in_array($editPermission, ['all', 'added']));
+        $this->editPermission = user()->permission('edit_domain');
+        abort_403(!in_array($this->editPermission, ['all', 'added']));
 
         $viewProviderPermission = user()->permission('view_provider');
 
@@ -215,10 +212,7 @@ class DomainController extends AccountBaseController
             ->orderBy('project_name')
             ->get();
 
-        $this->clients = ClientDetails::where('company_id', company()->id)
-            ->with('user')
-            ->orderBy('company_name')
-            ->get();
+        $this->clients = User::allClients(null, overRidePermission:($this->editPermission == 'all' ? 'all' : null));
 
         if ($viewProviderPermission == 'none') {
             $this->providers = collect([]);
