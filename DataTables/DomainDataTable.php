@@ -65,6 +65,10 @@ class DomainDataTable extends BaseDataTable
             return $row->expiry_date->format(company()->date_format) ?? '--';
         });
 
+        $datatables->editColumn('client_id', function ($row) {
+            return $row->clientDetail ? view('components.client', ['user' => $row->clientDetail]) : '--';
+        });
+
         $datatables->editColumn('assigned_to', function ($row) {
             return $row->assignedTo ? $row->assignedTo->name : '-';
         });
@@ -143,7 +147,7 @@ class DomainDataTable extends BaseDataTable
 
         $domains = $model->withoutGlobalScope(CompanyScope::class)
             ->where('company_id', company()->id)
-            ->with(['assignedTo', 'createdBy', 'hosting', 'provider']);
+            ->with(['assignedTo', 'createdBy', 'hosting', 'provider', 'clientDetail']);
 
         if ($request->searchText != '' && $request->searchText !== null) {
             $domains->where(function ($query) use ($request) {
@@ -169,6 +173,10 @@ class DomainDataTable extends BaseDataTable
 
         if ($request->hosting_id != 'all' && $request->hosting_id != '' && $request->hosting_id !== null) {
             $domains->where('hosting_id', $request->hosting_id);
+        }
+
+        if (!is_null($request->client_id) && $request->client_id != 'all') {
+            $domains->where('client_id', $request->client_id);
         }
 
         if ($startDate !== null && $endDate !== null) {
@@ -258,6 +266,7 @@ class DomainDataTable extends BaseDataTable
             __('servermanager::app.domain.domainName') => ['data' => 'domain_name', 'name' => 'domain_name', 'title' => __('servermanager::app.domain.domainName'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.domain.provider') => ['data' => 'domain_provider', 'name' => 'domain_provider', 'title' => __('servermanager::app.domain.provider'), 'width' => '12%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.domain.domainType') => ['data' => 'domain_type', 'name' => 'domain_type', 'title' => __('servermanager::app.domain.domainType'), 'width' => '13%', 'orderable' => true, 'searchable' => true],
+            __('app.client') => ['data' => 'client_id', 'name' => 'client_id', 'width' => '10%', 'title' => __('app.client'), 'visible' => (!in_array('client', user_roles()) && in_array('clients', user_modules()))],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'width' => '13%', 'exportable' => false, 'title' => __('app.status'), 'orderable' => true, 'searchable' => false],
             __('servermanager::app.domain.purchaseDate') => ['data' => 'registration_date', 'name' => 'registration_date', 'title' => __('servermanager::app.domain.purchaseDate'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.domain.expiryDate') => ['data' => 'expiry_date', 'name' => 'expiry_date', 'title' => __('servermanager::app.domain.expiryDate'), 'width' => '15%', 'orderable' => true, 'searchable' => true],

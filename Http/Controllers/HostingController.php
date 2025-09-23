@@ -63,6 +63,7 @@ class HostingController extends AccountBaseController
             ->get();
 
         $this->data['pageTitle'] = $this->pageTitle;
+        $this->clients = User::allClients();
 
         return $dataTable->render('servermanager::hosting.index', $this->data);
     }

@@ -122,6 +122,20 @@
                 </div>
             </div>
             <div class="more-filter-items">
+                <label class="f-14 text-dark-grey mb-12 " for="usr">@lang('app.client')</label>
+                <div class="select-filter mb-4">
+                    <select class="form-control select-picker" data-live-search="true" name="client_id" id="client_id" data-container="body"
+                            data-size="8">
+                            @if (!in_array('client', user_roles()))
+                                <option selected value="all">@lang('app.all')</option>
+                            @endif
+                            @foreach ($clients as $client)
+                                <x-user-option :user="$client" />
+                            @endforeach
+                        </select>
+                </div>
+            </div>
+            <div class="more-filter-items">
                 <label class="f-14 text-dark-grey mb-12 " for="usr">@lang('servermanager::app.domain.domainType')</label>
                 <div class="select-filter mb-4">
                     <select class="form-control select-picker" name="domain_type" id="domain_type" data-container="body">
@@ -321,6 +335,7 @@
             var status = $('#status').val();
             var provider = $('#provider').val();
             var domain_type = $('#domain_type').val();
+            var client_id = $('#client_id').val();
             var hosting_id = $('#hosting_id').val();
             var date_filter_on = $('#date_filter_on').val();
 
@@ -330,6 +345,7 @@
             data['status'] = status;
             data['provider'] = provider;
             data['domain_type'] = domain_type;
+            data['client_id'] = client_id;
             data['hosting_id'] = hosting_id;
             data['date_filter_on'] = date_filter_on;
             @if (!is_null(request('start')) && !is_null(request('end')))
@@ -342,13 +358,14 @@
             window.LaravelDataTables["domain-table"].draw(true);
         }
 
-        $('#search-text-field, #status, #provider, #domain_type, #hosting_id, #date_filter_on')
+        $('#search-text-field, #status, #provider, #domain_type, #hosting_id, #date_filter_on, #client_id')
             .on('change keyup',
             function() {
                 var searchText = $('#search-text-field').val();
                 var status = $('#status').val();
                 var provider = $('#provider').val();
                 var domain_type = $('#domain_type').val();
+                var client_id = $('#client_id').val();
                 var hosting_id = $('#hosting_id').val();
                 var date_filter_on = $('#date_filter_on').val();
 
@@ -363,6 +380,8 @@
                 } else if (hosting_id != "all") {
                     $('#reset-filters').removeClass('d-none');
                 } else if (date_filter_on != "created_at") {
+                    $('#reset-filters').removeClass('d-none');
+                } else if (client_id != "all") {
                     $('#reset-filters').removeClass('d-none');
                 } else {
                     $('#reset-filters').addClass('d-none');
@@ -557,6 +576,11 @@
             // Set domain type filter if provided in URL
             if (urlParams.get('domain_type')) {
                 $('#domain_type').val(urlParams.get('domain_type')).trigger('change');
+            }
+
+            // Set client filter if provided in URL
+            if (urlParams.get('client_id')) {
+                $('#client_id').val(urlParams.get('client_id')).trigger('change');
             }
 
             // Set hosting filter if provided in URL
