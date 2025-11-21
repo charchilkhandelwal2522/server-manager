@@ -132,6 +132,20 @@
                     </select>
                 </div>
             </div>
+            <div class="more-filter-items">
+                <label class="f-14 text-dark-grey mb-12 " for="usr">@lang('app.client')</label>
+                <div class="select-filter mb-4">
+                    <select class="form-control select-picker" data-live-search="true" name="client_id" id="client_id" data-container="body"
+                            data-size="8">
+                            @if (!in_array('client', user_roles()))
+                                <option selected value="all">@lang('app.all')</option>
+                            @endif
+                            @foreach ($clients as $client)
+                                <x-user-option :user="$client" />
+                            @endforeach
+                        </select>
+                </div>
+            </div>
         </x-filters.more-filter-box>
         <!-- MORE FILTERS END -->
     </x-filters.filter-box>
@@ -218,6 +232,7 @@
             var status = $('#status').val();
             var provider = $('#provider').val();
             var server_type = $('#server_type').val();
+            var client_id = $('#client_id').val();
             var date_filter_on = $('#date_filter_on').val();
 
             data['startDate'] = startDate;
@@ -226,6 +241,7 @@
             data['status'] = status;
             data['provider'] = provider;
             data['server_type'] = server_type;
+            data['client_id'] = client_id;
             data['date_filter_on'] = date_filter_on;
             @if (!is_null(request('start')) && !is_null(request('end')))
                 data['startDate'] = '{{ request('start') }}';
@@ -238,7 +254,7 @@
 
         }
 
-        $('#status, #provider, #server_type, #date_filter_on')
+        $('#status, #provider, #server_type, #date_filter_on, #client_id')
             .on('change keyup',
                 function() {
                     if ($('#status').val() != "all") {
@@ -248,6 +264,8 @@
                     } else if ($('#server_type').val() != "all") {
                         $('#reset-filters').removeClass('d-none');
                     } else if ($('#date_filter_on').val() != "renewal_date") {
+                        $('#reset-filters').removeClass('d-none');
+                    } else if ($('#client_id').val() != "all") {
                         $('#reset-filters').removeClass('d-none');
                     } else {
                         $('#reset-filters').addClass('d-none');
@@ -408,6 +426,11 @@
                 $('#server_type').val(urlParams.get('server_type')).trigger('change');
             }
 
+            // Set client filter if provided in URL
+            if (urlParams.get('client_id')) {
+                $('#client_id').val(urlParams.get('client_id')).trigger('change');
+            }
+
             // Set date filter on if provided in URL
             if (urlParams.get('date_filter_on')) {
                 $('#date_filter_on').val(urlParams.get('date_filter_on')).trigger('change');
@@ -435,7 +458,7 @@
             $('.select-picker').selectpicker('refresh');
         });
 
-        
+
 
         const applyQuickAction = () => {
             var rowdIds = $("#hosting-table input:checkbox:checked").map(function() {

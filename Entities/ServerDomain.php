@@ -142,6 +142,11 @@ class ServerDomain extends Model
         return $this->belongsTo(ClientDetails::class, 'client_id');
     }
 
+    public function clientDetail(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'client_id')->withoutGlobalScope(ActiveScope::class);
+    }
+
     /**
      * Check if domain is expiring soon.
      */

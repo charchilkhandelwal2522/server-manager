@@ -61,6 +61,11 @@ class HostingDataTable extends BaseDataTable
             return '<span class="badge ' . $row->getStatusBadgeClass() . '">' . ucfirst($row->status) . '</span>';
         });
 
+        $datatables->editColumn('client_id', function ($row) {
+
+            return $row->clientDetail ? view('components.client', ['user' => $row->clientDetail]) : '--';
+        });
+
         $datatables->editColumn('purchase_date', function ($row) {
             return $row->purchase_date ? $row->purchase_date->format(company()->date_format) : '-';
         });
@@ -140,7 +145,7 @@ class HostingDataTable extends BaseDataTable
 
         $hostings = $model->withoutGlobalScope(CompanyScope::class)
             ->where('company_id', company()->id)
-            ->with(['assignedTo', 'createdBy', 'provider']);
+            ->with(['assignedTo', 'createdBy', 'provider', 'clientDetail']);
 
         if ($request->searchText != '' && $request->searchText !== null) {
             $hostings->where(function ($query) use ($request) {
@@ -158,6 +163,10 @@ class HostingDataTable extends BaseDataTable
 
         if ($request->provider != 'all' && $request->provider != '' && $request->provider !== null) {
             $hostings->where('hosting_provider', $request->provider);
+        }
+
+        if (!is_null($request->client_id) && $request->client_id != 'all') {
+            $hostings->where('client', $request->client_id);
         }
 
         if ($request->server_type != 'all' && $request->server_type != '' && $request->server_type !== null) {
@@ -254,10 +263,11 @@ class HostingDataTable extends BaseDataTable
                 'width' => '5%'
             ],
             '#' => ['data' => 'id', 'name' => 'id', 'title' => '#', 'width' => '5%', 'orderable' => true, 'searchable' => false, 'visible' => false],
-            __('servermanager::app.hosting.name') => ['data' => 'name', 'name' => 'name', 'title' => __('servermanager::app.hosting.name'), 'width' => '20%', 'orderable' => true, 'searchable' => true],
+            __('servermanager::app.hosting.name') => ['data' => 'name', 'name' => 'name', 'title' => __('servermanager::app.hosting.name'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
             // __('servermanager::app.hosting.domainName') => ['data' => 'domain_name', 'name' => 'domain_name', 'title' => __('servermanager::app.hosting.domainName'), 'width' => '20%', 'orderable' => true, 'searchable' => true],
-            __('servermanager::app.hosting.provider') => ['data' => 'hosting_provider', 'name' => 'hosting_provider', 'title' => __('servermanager::app.hosting.provider'), 'width' => '20%', 'orderable' => true, 'searchable' => true],
+            __('servermanager::app.hosting.provider') => ['data' => 'hosting_provider', 'name' => 'hosting_provider', 'title' => __('servermanager::app.hosting.provider'), 'width' => '15%', 'orderable' => true, 'searchable' => true],
             __('servermanager::app.hosting.serverType') => ['data' => 'server_type', 'name' => 'server_type', 'title' => __('servermanager::app.hosting.serverType'), 'width' => '10%', 'orderable' => true, 'searchable' => true],
+            __('app.client') => ['data' => 'client_id', 'name' => 'client_id', 'width' => '10%', 'title' => __('app.client'), 'visible' => (!in_array('client', user_roles()) && in_array('clients', user_modules()))],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'width' => '10%', 'exportable' => false, 'title' => __('app.status'), 'orderable' => true, 'searchable' => false],
             __('servermanager::app.hosting.purchaseDate') => ['data' => 'purchase_date', 'name' => 'purchase_date', 'title' => __('servermanager::app.hosting.purchaseDate'), 'width' => '20%'],
             __('servermanager::app.hosting.expiryDate') => ['data' => 'renewal_date', 'name' => 'renewal_date', 'title' => __('servermanager::app.hosting.expiryDate'), 'width' => '20%'],

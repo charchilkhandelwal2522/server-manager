@@ -61,6 +61,7 @@ class DomainController extends AccountBaseController
             ->get();
 
         $this->data['pageTitle'] = $this->pageTitle;
+        $this->clients = User::allClients();
 
         return $dataTable->render('servermanager::domain.index', $this->data);
     }

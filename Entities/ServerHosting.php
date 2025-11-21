@@ -11,6 +11,7 @@ use App\Models\Company;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\ClientDetails;
+use App\Scopes\ActiveScope;
 
 class ServerHosting extends Model
 {
@@ -168,6 +169,11 @@ class ServerHosting extends Model
     public function clientDetails(): BelongsTo
     {
         return $this->belongsTo(ClientDetails::class, 'client');
+    }
+
+    public function clientDetail(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'client')->withoutGlobalScope(ActiveScope::class);
     }
 
     /**
