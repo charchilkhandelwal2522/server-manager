@@ -23,7 +23,7 @@ $deleteDomainPermission = user()->permission('delete_domain');
                                     aria-labelledby="dropdownMenuLink" tabindex="0">
                                     @if ($editDomainPermission == 'all' || ($editDomainPermission == 'added' && $domain->created_by == user()->id))
                                         <a class="dropdown-item" href="{{ route('domain.edit', $domain->id) }}"
-                                            ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
+                                            ><i class="mr-2 fa fa-edit"></i>@lang('app.edit')</a>
                                     @endif
                                     @if ($deleteDomainPermission == 'all' || ($deleteDomainPermission == 'added' && $domain->created_by == user()->id))
                                     <a class="dropdown-item delete-domain" href="javascript:;" data-domain-id="{{ $domain->id }}">
