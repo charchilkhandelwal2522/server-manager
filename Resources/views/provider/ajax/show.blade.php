@@ -23,7 +23,7 @@ $deleteProviderPermission = user()->permission('delete_provider');
                                     aria-labelledby="dropdownMenuLink" tabindex="0">
                                     @if ($editProviderPermission == 'all' || ($editProviderPermission == 'added' && $provider->created_by == user()->id))
                                     <a class="dropdown-item" href="{{ route('provider.edit', $provider->id) }}"
-                                        ><i class="mr-2 fa fa-eye"></i>@lang('app.edit')</a>
+                                        ><i class="mr-2 fa fa-edit"></i>@lang('app.edit')</a>
                                     @endif
                                     @if ($deleteProviderPermission == 'all' || ($deleteProviderPermission == 'added' && $provider->created_by == user()->id))
                                     <a class="dropdown-item delete-provider" href="javascript:;" data-provider-id="{{ $provider->id }}">
